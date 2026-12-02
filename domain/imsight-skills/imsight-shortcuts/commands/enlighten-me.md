@@ -12,7 +12,7 @@ metadata:
     Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
 ---
 
-# Elighten Me
+# Enlighten Me
 
 ## Workflow
 
