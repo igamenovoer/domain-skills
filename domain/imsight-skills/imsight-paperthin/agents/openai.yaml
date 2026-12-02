@@ -1,0 +1,6 @@
+interface:
+  display_name: "imsight-paperthin"
+  short_description: "Manually invoke Paperthin's 44 bundled restraint-first and RSI subskills"
+  default_prompt: "Use $imsight-paperthin to invoke a Paperthin subskill (for example imsight-paperthin->re0-workflow or imsight-paperthin->sip) or use imsight-paperthin->help() to list all 44 bundled subskills."
+policy:
+  allow_implicit_invocation: false
