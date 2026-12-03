@@ -30,11 +30,13 @@ Create the development workspace around functional branch checkouts. Use the [re
 
 For cross-cutting requests, plan a sequence of these routines; do not turn every routine into a compulsory setup phase.
 
+If the request does not match this workflow, use the native planning tool to plan and execute it within these constraints.
+
 ## Subcommands
 
 | Subcommand | Use for | Detail |
 | --- | --- | --- |
-| `init-meta-project` | Initialize a Pixi-managed metaproj with a selected set of realwork branch submodules; defaults to `main`. | [init-meta-project.md](commands/init-meta-project.md) |
+| `init-meta-project` | Initialize the default directory scaffolds, shared Pixi setup and selected realwork branch submodules; defaults to `main`. | [init-meta-project.md](commands/init-meta-project.md) |
 | `migrate-project` | Lift development out of an existing combined project while preserving source and local state. | [migrate-project.md](commands/migrate-project.md) |
 | `manage-realworks` | List, inspect, create/register, restore a pin, record a pin, integrate commits, or remove an explicit checkout. | [manage-realworks.md](commands/manage-realworks.md) |
 | `configure-workspace` | Reconcile environments, explicit command dispatch, agent routing, and resource variables. | [configure-workspace.md](commands/configure-workspace.md) |
@@ -43,7 +45,7 @@ For cross-cutting requests, plan a sequence of these routines; do not turn every
 
 `manage-realworks` takes an action argument; it is not a nested command generator. The bundled [launcher template](assets/workspace.py) supports read-only listing and explicit execution, not Git mutation. Native Git procedures own creation, integration, pinning, and removal.
 
-For a new workspace, invoke `imsight-project-mgr->meta-project-mgr->init-meta-project()` with the desired branch set. It creates the meta Pixi setup and selected realworks together, defaulting to `main` only when no set is supplied; it does not invoke the standalone realwork Pixi initializer.
+For a new workspace, invoke `imsight-project-mgr->meta-project-mgr->init-meta-project()` with the desired branch set. It creates the default meta and functional directory scaffolds, meta Pixi setup and selected realworks together, defaulting to `main` only when no set is supplied; it does not invoke the standalone realwork Pixi initializer. Existing same-name directories are preserved. Only `history/` and `.imsight-arts/` are optional meta scaffold homes. OpenSpec is outside the default scaffold and is initialized through its CLI only on an explicit user request.
 
 ## Guardrails
 
@@ -52,3 +54,4 @@ For a new workspace, invoke `imsight-project-mgr->meta-project-mgr->init-meta-pr
 - DO NOT overwrite dirty checkout state, existing branch history, environment values, or resource directories during migration or registration.
 - DO NOT treat shared meta files as independently writable by every parallel worker.
 - DO NOT conflate restoring a gitlink, integrating code, recording a pin, and publishing revisions.
+- DO NOT create OpenSpec directories or initialization files manually or infer OpenSpec adoption from a Pixi setup request.

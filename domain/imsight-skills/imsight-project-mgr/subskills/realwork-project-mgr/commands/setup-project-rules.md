@@ -10,6 +10,8 @@
 
 For a cross-owner request, plan both instruction files together rather than copying the same rule block into every checkout.
 
+If the request does not match this workflow, use the native planning tool to plan and execute it within these constraints.
+
 ## Rule Catalog
 
 | ID | Rule | Evidence |

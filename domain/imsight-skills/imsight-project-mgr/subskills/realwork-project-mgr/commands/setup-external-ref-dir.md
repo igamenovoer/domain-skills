@@ -10,6 +10,8 @@
 
 For unusual resources, plan the smallest explicit acquisition/binding contract that preserves the current consumer interfaces.
 
+If the request does not match this workflow, use the native planning tool to plan and execute it within these constraints.
+
 ## Resource Contract
 
 Each managed resource may contain a README, bootstrap entrypoint, small stable metadata, and ignored `source-data`/`derived` paths. Track source identity, version or checksum, required files, initialization command, binding variable, and cleanup semantics. Do not store secrets or machine-specific paths in committed defaults.

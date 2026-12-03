@@ -13,11 +13,12 @@ dependency_paths = ["extern/tracked/required-lib/src"]
 
 [resources]
 CONTEXT_ROOT = "context"
-OPENSPEC_ROOT = "openspec"
 TEST_DATA_ROOT = "data/test-data"
 ```
 
 Remove the example dependency entry when the product has none. Source and dependency paths are relative to the selected realwork and must exist inside it; resource defaults are relative to meta. Do not add unsupported language paths. The prefix defines `EXAMPLE_META_ROOT`, `EXAMPLE_WORKTREE_ROOT`, `EXAMPLE_WORKTREE_KEY` and `EXAMPLE_DEV_<PURPOSE>`. It must be adapted to the project and documented in realwork `env.example`.
+
+OpenSpec is not a default resource or directory. Add an `OPENSPEC_ROOT` binding only for an existing configured root or after the user explicitly requests setup and the OpenSpec CLI initializes it, following the [OpenSpec contract](../../../references/project-responsibilities.md#explicit-openspec-initialization).
 
 Invoke from a provisioned meta environment, naming its root and a realwork explicitly:
 

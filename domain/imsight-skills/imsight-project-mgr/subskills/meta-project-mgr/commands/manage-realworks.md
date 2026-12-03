@@ -10,6 +10,8 @@
 
 If scope is unclear, perform the safe inspection first and ask only for the specific missing destructive or semantic decision.
 
+If the request does not match this workflow, use the native planning tool to plan and execute it within these constraints.
+
 ## Actions
 
 | Action | Required inputs | Behavior |

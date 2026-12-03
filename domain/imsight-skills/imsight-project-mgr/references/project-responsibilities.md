@@ -17,7 +17,7 @@ A **realwork** is the functional project at a selected revision. A **metaproj** 
 
 Classify by purpose, not directory name, maturity, language, or inclusion in a wheel. Split mixed files: keep public/functional contracts and verification beside the product while lifting internal design or repository-policy checks. Do not relocate all `scripts/`, `docs/`, or `tests/` wholesale. Functional dependency submodules remain pinned and independently obtainable from the realwork; meta reference clones do not satisfy product dependencies.
 
-## Standard Layout
+## Default Meta Layout
 
 ```text
 project/                         branch: metaproj
@@ -26,23 +26,49 @@ project/                         branch: metaproj
 |-- .gitmodules                  branch mappings and exact gitlinks
 |-- pixi.toml or pyproject.toml   shared development environment
 |-- pixi.lock
-|-- meta_src/                    maintained development tools; own tests below it
+|-- env.example                  shared resource-variable documentation
+|-- meta_src/                    maintained development tools
+|   `-- tests/                   tests of meta tools and policies
 |-- meta_scripts/                experimental development tooling
-|-- meta_configs/                tooling policy, task definitions, environment templates
-|-- context/                     plans, designs, decisions, reports
+|-- meta_configs/                tooling policy and task definitions
+|   |-- environments/            environment definitions and manual setup templates
+|   `-- ci/                      shared CI, lint and type-check configuration
+|-- meta_web/                    browser-based development tools and explainers
+|-- context/                     durable project working knowledge
+|   |-- plans/                   roadmaps and implementation plans
+|   |-- decisions/               architecture and project decisions
+|   |-- campaigns/               organized investigations and experiments
+|   `-- reports/                 cross-task findings and engineering reports
 |-- docs/                        engineering documentation
-|-- openspec/                    specs, changes, archives with implementation targets
 |-- skillset/                    project-specific agent skills
-|-- history/                     superseded material
-|-- extern/                      documented development references
-|-- data/                        shared payloads, normally ignored
-|-- tmp/                         ignored; checkout key then purpose/run
+|-- extern/
+|   `-- orphan/                  inspection-only external checkouts and snapshots
+|-- data/                        shared payloads; payload bytes normally ignored
+|-- tmp/                         ignored run outputs; checkout key then purpose/run
 `-- realworks/
     |-- main/                    functional main branch submodule
     `-- feature/example/         independent feature branch submodule
 ```
 
-The layout illustrates a selection containing main and a feature branch. Initialization can take an explicit branch set, which need not include `main`; only an omitted selection defaults to it. Create only useful directories and control documents. Do not copy this repository's package names, dependency set, host aliases, credentials, model caches, or lifecycle inventories into another project. Metaproj has no root `src/` and is not a package to publish. Product `src/` always refers to the selected realwork. Existing language-specific product layouts remain valid.
+Every meta directory above is part of the default initialization scaffold. Create it even when its first implementation, report or payload has not been written. The realwork names illustrate a selection containing main and a feature branch: register exactly the requested branch set, defaulting to `main` only when the set is omitted. Git creates each independent checkout below `realworks/`; do not substitute an empty directory for a registered realwork. Apply the [functional directory scaffold](../subskills/realwork-project-mgr/commands/structure-project.md#functional-layout) inside each selected realwork.
+
+Only `history/` and `.imsight-arts/` are optional meta scaffold homes. Create them when requested or needed for their owning operation; preserve them when already present. `history/` holds superseded material and `.imsight-arts/` holds skill-owned artifacts. Neither directory is a prerequisite for ordinary initialization. Installed environments such as `.pixi/` and local state such as `.env` are generated or configured separately, not fabricated as evidence of readiness.
+
+Do not copy this repository's package names, dependency set, host aliases, credentials, model caches, or lifecycle inventories into another project. Metaproj has no root product `src/`, `scripts/`, `configs/`, `tests/` or `web/` and is not a package to publish. Product source and feature tests always belong to the selected realwork; `meta_src/tests/` tests development tooling.
+
+## Directory Creation and Verification
+
+Evaluate each required directory path independently. If a same-name directory already exists, record it as existing and skip its creation; preserve its files and layout and do not insert or overwrite a README inside it merely to scaffold it. Continue checking the other required paths, including missing listed child directories. A file occupying a required directory path is a conflict to report, not something to replace. Preserve existing symlinks, and do not follow one outside the selected owner to create directories or markers. This rule governs scaffold creation; separately authorized configuration or migration still follows its own scope.
+
+Create each missing default directory and give it a short tracked `README.md` describing its intended use. No feature implementation or sample dependency is required merely to establish a directory. Keep payload bytes and run outputs ignored while allowing their scaffold README files to remain tracked, including `data/`, `tmp/` and `extern/orphan/`; do not replace broad existing ignore rules without checking their other consumers. Existing directories count as satisfied without marker changes. If their existence depends on untracked or ignored local state, report that limitation rather than claiming the directory will survive a clean clone.
+
+Initialization reports a directory checklist for meta and every selected realwork: created, existing, optional omitted, or blocked. A missing default directory prevents scaffold completion. Check the directory list independently of imports and test execution; an empty test scaffold contains no passing test cases. Creation does not download data, install models, start services, initialize external dependencies that were not requested, or publish commits.
+
+## Explicit OpenSpec Initialization
+
+`openspec/` is excluded from the default scaffold. Create a new OpenSpec root only when the user explicitly requests OpenSpec setup, and use the installed OpenSpec CLI from the meta root. Check the CLI's supported initialization options and invoke `openspec init`; do not substitute `mkdir`, copied templates or a first artifact write for CLI initialization. The CLI also owns scaffolding new changes when those are requested. Authoring later artifact content follows the selected OpenSpec workflow.
+
+An existing OpenSpec root is preserved and remains meta-owned. An authorized migration can relocate that existing root without initializing another one. Ordinary Pixi setup, directory creation, a sample resource binding, or a reference to specifications is not authorization to initialize OpenSpec. If the CLI is unavailable, report the requested OpenSpec step as incomplete and retain the rest of the setup; do not hand-create its directories or initialization files. Verify OpenSpec setup only when requested, and omit its default resource binding when it has not been selected.
 
 ## Agent and Environment Boundaries
 

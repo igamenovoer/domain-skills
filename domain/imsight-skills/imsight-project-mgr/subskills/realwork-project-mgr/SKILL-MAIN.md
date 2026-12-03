@@ -34,7 +34,7 @@ If the request does not match one command, use the native planning tool to combi
 
 | Subcommand | Use for | Detail |
 | --- | --- | --- |
-| `structure-project` | Create or reconcile functional source, tests, metadata, and usage documentation. | [structure-project.md](commands/structure-project.md) |
+| `structure-project` | Create missing default functional directories, source, tests, metadata and usage guidance while preserving existing directories. | [structure-project.md](commands/structure-project.md) |
 | `init-pixi-project` | Explicitly provision a standalone functional Python checkout with Pixi; attached checkouts use meta instead. | [init-pixi-project.md](commands/init-pixi-project.md) |
 | `setup-external-ref-dir` | Maintain functional model/dataset/source acquisition controls without committing payloads. | [setup-external-ref-dir.md](commands/setup-external-ref-dir.md) |
 | `setup-project-rules` | Select relevant agent rules and place them at the correct owner. | [setup-project-rules.md](commands/setup-project-rules.md) |
@@ -46,7 +46,7 @@ If the request does not match one command, use the native planning tool to combi
 | `github-release` | Prepare and publish a verified release of an explicit functional revision. | [github-release.md](commands/github-release.md) |
 | `help` | Explain these commands, topology detection, and the development-workspace boundary. | This entrypoint |
 
-`structure-project` owns functional layout; shared Pixi setup and `realworks/` submodule checkouts belong to `meta-project-mgr`. Temporary in-repo worktrees (`create-in-repo-worktree`, `impl-in-repo-worktree`, `inspect-worktrees`, `retire-worktree`) provide parallel isolation when a repository is a `standalone-realwork` checkout rather than a `meta-project` or `attached-realwork`.
+`structure-project` owns the default functional directory scaffold; `init-pixi-project` applies it as part of standalone initialization. Existing same-name directories are preserved, and only `models/`, `datasets/` and `dockers/` are optional functional homes. Shared Pixi setup and `realworks/` submodule checkouts belong to `meta-project-mgr`. Temporary in-repo worktrees (`create-in-repo-worktree`, `impl-in-repo-worktree`, `inspect-worktrees`, `retire-worktree`) provide parallel isolation when a repository is a `standalone-realwork` checkout rather than a `meta-project` or `attached-realwork`.
 
 ## Project Topology Detection
 

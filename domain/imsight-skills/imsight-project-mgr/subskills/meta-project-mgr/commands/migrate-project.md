@@ -13,6 +13,8 @@
 
 If interrupted, resume by comparing the ledger and actual source/destination states. Do not restart destructive moves or treat an existing partial destination as safe to overwrite.
 
+If the request does not match this workflow, use the native planning tool to plan and execute it within these constraints.
+
 ## Content Decisions
 
 - Package metadata, runtime/optional dependencies, distributed assets and required source dependency declarations remain functional. Shared development manifests, lockfiles and test/lint/build orchestration move to meta; functional verification dependencies and suite configuration stay with tests.

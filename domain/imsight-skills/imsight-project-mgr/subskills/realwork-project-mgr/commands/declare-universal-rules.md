@@ -9,6 +9,8 @@
 
 If the requested target cannot own a rule, explain the owner mismatch and plan the smallest correction within the authorized scope.
 
+If the request does not match this workflow, use the native planning tool to plan and execute it within these constraints.
+
 ## Contract
 
 A request for shared guidance does not authorize adopting a type checker, a release policy, a breaking-change policy, or automatic commits. Do not infer those behaviors from generic rule text. Standalone realworks may retain essential local development guidance until a deliberate migration supplies the meta owner.

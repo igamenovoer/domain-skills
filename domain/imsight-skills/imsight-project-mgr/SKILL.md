@@ -65,7 +65,7 @@ If the request crosses several capabilities, use the native planning tool to ord
 | --- | --- |
 | `help` | Explain the ownership split and available children; perform no setup. |
 
-Invoke `imsight-project-mgr->meta-project-mgr->init-meta-project()` to initialize a Pixi-managed meta workspace with a selected set of branch submodules, defaulting to `realworks/main`, or `imsight-project-mgr->meta-project-mgr->migrate-project()` for an existing combined project. Standalone functional project setup and temporary in-repo worktrees belong to `realwork-project-mgr`.
+Invoke `imsight-project-mgr->meta-project-mgr->init-meta-project()` to initialize a Pixi-managed meta workspace with a selected set of branch submodules, defaulting to `realworks/main`, or `imsight-project-mgr->meta-project-mgr->migrate-project()` for an existing combined project. Initialization includes the complete default meta and realwork directory scaffolds from the responsibility contract, with existing same-name directories preserved. A new OpenSpec root requires an explicit user request and OpenSpec CLI initialization. Standalone functional project setup and temporary in-repo worktrees belong to `realwork-project-mgr`.
 
 ## Output and External Routes
 

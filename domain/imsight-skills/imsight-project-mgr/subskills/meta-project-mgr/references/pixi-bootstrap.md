@@ -1,6 +1,6 @@
 # Pixi Bootstrap for Metaproj
 
-This procedure supplies the environment half of `init-meta-project`. It assumes the selected functional branches and their `realworks/<key>` submodules have been prepared as described by that command. The default selection is `main`; an explicit set may omit it. Keep environment and launcher definitions in metaproj; each realwork retains user-facing package/build metadata and declared feature dependencies.
+This procedure supplies the environment half of `init-meta-project`. It assumes the selected functional branches, their `realworks/<key>` submodules and the default directory scaffolds have been prepared as described by that command. The default selection is `main`; an explicit set may omit it. Keep environment and launcher definitions in metaproj; each realwork retains user-facing package/build metadata and declared feature dependencies. Environment readiness does not replace the directory checklist in the [responsibility contract](../../../references/project-responsibilities.md#directory-creation-and-verification).
 
 ## Manifest and Requirements
 
@@ -39,10 +39,9 @@ dependency_paths = []
 
 [resources]
 CONTEXT_ROOT = "context"
-OPENSPEC_ROOT = "openspec"
 ```
 
-Use the selected project prefix instead of `EXAMPLE`, add only relevant resources, and initialize OpenSpec in meta only when the project adopts it. Source/dependency paths must exist inside each selected realwork. If layouts differ, adapt the project launcher to select explicit per-checkout paths rather than importing a missing dependency from another branch. Required source dependencies have their own pinned submodules and independent working files. Non-Python product commands can use the same explicit cwd/resource launcher with language-specific setup described separately.
+Use the selected project prefix instead of `EXAMPLE` and add only selected resource bindings. The default template deliberately omits OpenSpec. If the user explicitly requests OpenSpec setup, use the OpenSpec CLI from the meta root and then add `OPENSPEC_ROOT = "openspec"` after successful initialization; preserve an already configured OpenSpec root. Do not create its directories or initialization files manually. Source/dependency paths must exist inside each selected realwork. If layouts differ, adapt the project launcher to select explicit per-checkout paths rather than importing a missing dependency from another branch. Required source dependencies have their own pinned submodules and independent working files. Non-Python product commands can use the same explicit cwd/resource launcher with language-specific setup described separately.
 
 Each realwork's tracked `env.example` documents the resource variables and checkout-relative defaults. Examples are `<PREFIX>_DEV_TMP_ROOT=../../tmp/main` for key `main`, and `../../../tmp/feature/rendering` for key `feature/rendering`. Meta resource prefixes likewise depend on the key's depth. Preserve an existing `.env`; otherwise prepare local settings without credentials and ignore the file. Do not copy main's settings verbatim into a deeper checkout. The launcher reads literal values and supplies defaults, so users do not need a shell-sourced file for ordinary meta commands. See [launcher-contract.md](launcher-contract.md) for precedence and isolation.
 
@@ -64,12 +63,12 @@ Then execute a safe product import and the selected functional tests. For the il
 pixi run --manifest-path pixi.toml worktree --worktree main -- python -m pytest tests/unit tests/integration
 ```
 
-Repeat the applicable smoke and functional tests for every selected branch in its assigned environment. Use actual existing suite paths and package imports; do not claim a template or nonexistent test suite was exercised. Verify that commands without `--worktree` are rejected, each selected cwd and source resolve to `realworks/<key>`, and temporary output stays under meta `tmp/<key>/`. Neither realwork `.pixi/` nor root product `src/` should be created. Check a standalone functional smoke with provisioned dependencies, and use two distinct checkout fixtures to verify the reusable launcher as required by workspace verification.
+Repeat the applicable smoke and functional tests for every selected branch in its assigned environment. Use actual existing suite paths and package imports; do not claim a template, an empty test scaffold or a nonexistent suite passed. Verify the complete default directory checklist separately. Verify that commands without `--worktree` are rejected, each selected cwd and source resolve to `realworks/<key>`, and temporary output stays under meta `tmp/<key>/`. Neither realwork `.pixi/` nor root product `src/` should be created. Check a standalone functional smoke with provisioned dependencies, and use two distinct checkout fixtures to verify the reusable launcher as required by workspace verification.
 
 ## Completion States
 
-- **Initialized:** every selected branch/submodule, the meta manifest and lock, assigned installed environments, launcher, guidance and bindings are present, and the applicable smoke/tests pass for the complete selection.
+- **Initialized:** all default meta and selected realwork directories are created or already present, every selected branch/submodule, the meta manifest and lock, assigned installed environments, launcher, guidance and bindings are present, and the applicable smoke/tests pass for the complete selection. Optional homes and unrequested OpenSpec are not prerequisites.
 - **Prepared, installation deferred:** the user requested setup files only; report the exact install/check commands still needed.
-- **Incomplete:** installation, required dependency resolution, Git identity or verification failed; retain the useful scaffold and report the concrete failure.
+- **Incomplete:** a default directory is missing or blocked, or installation, required dependency resolution, Git identity or verification failed; retain the useful scaffold and report the concrete failure. Track a failed explicitly requested OpenSpec initialization separately instead of hand-scaffolding it.
 
 Do not call a directory tree alone a ready Pixi workspace. Do not initialize another realwork environment as a fallback for a failed shared installation. Creating the workspace does not publish branches, models, secrets, or releases.

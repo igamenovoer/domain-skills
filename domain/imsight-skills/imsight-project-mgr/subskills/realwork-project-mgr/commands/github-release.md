@@ -12,6 +12,8 @@
 
 If the project uses a different hosting or release mechanism, plan the equivalent exact-revision workflow and state unsupported capabilities rather than fabricating publication.
 
+If the request does not match this workflow, use the native planning tool to plan and execute it within these constraints.
+
 ## Evidence and Boundaries
 
 An explicit release-publication request includes necessary release preparation commits and pushes, subject to repository policy. Preparation-only requests stop before publication. Use the available service connector where sufficient; otherwise use an authenticated CLI such as `gh`. Check the target repository, previous releases and permissions without exposing credentials.
