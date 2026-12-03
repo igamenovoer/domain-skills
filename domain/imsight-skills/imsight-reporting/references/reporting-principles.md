@@ -46,7 +46,7 @@ Allocate space and prominence according to how directly each outcome advances *t
 
 **Do:** Spotlight the four-agent CUDA evaluation harness and long-turn group-chat queues as the week's main deliverables, and either omit incidental upstream housekeeping or fold it into one brief milestone sentence.
 
-**Judgment:** When a weekly report or multi-repo day has many competing workstreams and the user has not yet picked a focus, rank candidate additions and live verifications by relevance to the project's goal and let the user choose which themes to highlight before writing.
+**Judgment:** In interactive reporting, presenting a concise goal-ranked candidate list—and letting the user pick which themes to spotlight, compress, or drop before drafting—is the default opening step. Automate focus selection only when the user explicitly asks you to decide on your own, supplies the exact scope, or invokes an unattended run.
 
 ### r3 — lead-with-what-is-done
 
@@ -145,7 +145,7 @@ Re-read the project's reporting guide on every run and adopt its exact filename,
 
 **Do:** Follow `1 实验调查 → 2 功能实现 → 3 下一步` verbatim, keep `skill` in English, and refer to services by role and release version rather than private endpoints or secrets.
 
-**Judgment:** A project contract governs structure, ordering, and style; it never overrides evidence honesty (`r4`), scope accuracy (`r5`), or secret redaction.
+**Judgment:** A project contract governs structure, ordering, and style; explicit user instructions during interactive scoping or on-demand revisions (such as adding diagrams, links, citations, or restricting comparison axes) override contract style defaults, while neither a contract nor a formatting edit ever overrides evidence honesty (`r4`), scope accuracy (`r5`), or secret redaction.
 
 ## Composing With Other Mentalities
 

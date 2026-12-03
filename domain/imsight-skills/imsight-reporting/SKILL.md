@@ -18,7 +18,7 @@ metadata:
 
 ## Overview
 
-Turn repository activity and project evidence into a clear, readable daily or weekly work report for stakeholders who did not follow the implementation and will not open the repository. Instead of checking off a rigid writing recipe, internalize the reporting mentality in [references/reporting-principles.md](references/reporting-principles.md) and apply those principles directly while selecting focus, weighing evidence, and writing.
+Turn repository activity and project evidence into a clear, readable daily or weekly work report for stakeholders who did not follow the implementation and will not open the repository. By default, work interactively: inspect evidence first, present a concise goal-ranked list of important changes for the user to pick and discuss, then draft and revise on demand. Automate selection and draft directly only when the user asks you to decide on your own or runs an unattended workflow. Instead of checking off a rigid writing recipe, internalize the reporting mentality in [references/reporting-principles.md](references/reporting-principles.md) and apply those principles directly while selecting focus, weighing evidence, drafting, and revising.
 
 ## When to Use
 
@@ -31,11 +31,11 @@ Turn repository activity and project evidence into a clear, readable daily or we
 
 When this skill is invoked, execute the following steps in order.
 
-1. **Resolve the reporting context**. Identify the target date or period, timezone, repository scope, requested language, and output destination.
+1. **Resolve the reporting context and mode**. Identify the target date or period, timezone, repository scope, requested language, output destination, and execution mode (interactive by default; automated only when requested). See **Interactive Reporting Loop**.
 2. **Select a subcommand** from **Subcommands**. Use `write-day-log()` for one day, `write-week-report()` for a multi-day period, or `help()` when no actionable reporting request is given.
 3. **Load the project report contract**. Check for the project's own reporting instructions and honor its structure, section order, language, naming, and terminology. See **Project Report Contract**.
-4. **Internalize the reporting mentality**. Read [references/reporting-principles.md](references/reporting-principles.md) (`r1`–`r9`), remember those principles, and apply them directly while gathering evidence, choosing focus, and drafting.
-5. **Execute the selected subcommand** and deliver the report using **Output Contract**, noting the written path if saved.
+4. **Internalize the reporting mentality**. Read [references/reporting-principles.md](references/reporting-principles.md) (`r1`–`r9`), remember those principles, and apply them directly while gathering evidence, ranking candidates, drafting, and revising.
+5. **Execute the selected subcommand** using **Interactive Reporting Loop** (pitch goal-ranked changes, discuss and align, draft, then update on demand—or run end-to-end when automated mode is requested) and deliver using **Output Contract**, noting the written path if saved.
 
 If the user's request does not map cleanly to these steps, use the native planning tool to build a bounded reporting plan grounded in the project contract, the reporting principles, and the available evidence, then execute the plan.
 
@@ -43,16 +43,27 @@ If the user's request does not map cleanly to these steps, use the native planni
 
 - Preferred daily form: `$imsight-reporting use write-day-log() to prepare the report for <date>`.
 - Preferred weekly form: `$imsight-reporting use write-week-report() for <week>`.
+- Automated form: add an explicit delegation instruction such as `make decisions on your own`, `pick the focus yourself`, or `draft directly`.
 - Task-only form: `$imsight-reporting <reporting request>` routes to the matching subcommand with the supplied scope and constraints.
-- Bare invocation with no actionable task runs `help()`, explaining the reporting mentality, subcommands, contract precedence, and output defaults.
+- Bare invocation with no actionable task runs `help()`, explaining the reporting mentality, interactive default, automated opt-in, subcommands, contract precedence, and output defaults.
 
 ## Subcommands
 
 | Subcommand | Use For | Detail |
 | --- | --- | --- |
-| `write-day-log` | Gather one day's evidence and write a stakeholder-ready daily report | [commands/write-day-log.md](commands/write-day-log.md) |
-| `write-week-report` | Synthesize a multi-day period by project-relevant outcomes and write a weekly report | [commands/write-week-report.md](commands/write-week-report.md) |
-| `help` | Explain this reporting skill, its mentality principles, and its defaults | This entrypoint |
+| `write-day-log` | Gather one day's evidence, align on focus, and write or revise a stakeholder-ready daily report | [commands/write-day-log.md](commands/write-day-log.md) |
+| `write-week-report` | Synthesize a multi-day period by project-relevant outcomes, align on focus, and write or revise a weekly report | [commands/write-week-report.md](commands/write-week-report.md) |
+| `help` | Explain this reporting skill, its mentality principles, interactive workflow, and defaults | This entrypoint |
+
+## Interactive Reporting Loop
+
+Reporting is **interactive by default**. Do not jump straight to a finished report on the first turn unless automated mode is requested.
+
+1. **Inspect first and pitch goal-ranked changes (no draft yet)**. Gather all period evidence and present a concise, scannable candidate menu grouped by major workstream and ranked by relevance to this project's core goal (`r2`). Give each item a short selectable ID (for example `E1`, `H1`, `S1`), state its strongest proof tier (live-verified run or benchmark, implemented code, theoretical/survey note, draft, or stopped early), summarize the completed outcome or key measured result, and flag any period or revision boundaries (such as an external or orphan checkout lagging behind the reporting cutoff, or late work after the prior report's cutoff). Stop and invite the user to pick what to spotlight, compress, or omit, or to ask questions before drafting.
+2. **Discuss and align, then draft**. When the user asks follow-up questions about a candidate item (for example, how an infrastructure change helps upcoming experiments), answer concisely from primary artifacts without prematurely writing the report. Once the user confirms the items, depth, and comparison framing, draft and deliver or save the report.
+3. **Update on demand**. Treat the delivered report as a living draft during the session. Apply follow-up user edits surgically—dropping or merging sections or comparison arms, changing comparison axes, simplifying or expanding points, adding requested diagrams (prefer standalone SVG assets linked via Markdown image syntax over raw inline `<svg>` so GitHub and Markdown viewers render them reliably), links, English titles, or user-supplied next steps and citations—without rewriting untouched sections unnecessarily. Whenever an edit removes an item, drops an arm, or changes a comparison axis, **propagate the change consistently** across the summary, background, tables (totals, denominators, and highlighted leaders), section numbering, and Next Steps while keeping evidence honesty (`r4`, `r5`, `r7`) intact.
+
+**Automated mode (on request).** Skip the Stage 1 pause and select focus autonomously only when the user explicitly asks you to decide on your own (for example, "make decisions on your own", "pick the focus yourself", "write it directly", or "auto"), supplies an already-complete item list and framing, or runs the skill in an unattended or scheduled context. Even in automated mode, still rank strictly by project goal (`r2`), omit routine developer hygiene (`r1`), and remain ready for on-demand revisions afterward.
 
 ## Project Report Contract
 
@@ -79,6 +90,8 @@ Default filenames are `YYYY-MM-DD.md` for daily reports and `YYYY-Www.md` for we
 
 ## Guardrails
 
+- DO NOT draft a full report before presenting goal-ranked candidates and aligning with the user, unless the user explicitly asks you to decide on your own, supplies the exact scope, or invokes an automated run.
+- DO NOT leave stale totals, denominators, table highlights, summary claims, or section numbering out of sync after an on-demand revision.
 - DO NOT report routine developer hygiene—unit tests, test counts, lint, typecheck, docs builds, spec validation, or internal code-debt scores—as management progress unless the user explicitly asks for an engineering audit.
 - DO NOT present a commit-by-commit inventory, file list, or concatenation of daily reports as the report.
 - DO NOT claim completion, validation, or higher-level research goals from proposals, draft files, or low-level building blocks alone.
