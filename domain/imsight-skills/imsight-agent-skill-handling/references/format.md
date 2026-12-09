@@ -33,6 +33,7 @@ Apply these checks to the resolved target entrypoint and any subcommand-like Mar
 - Guardrails do not contain positive requirements, operation steps, workflow repetitions, or a second procedural checklist; those instructions appear in substantive skill sections.
 - If the skill bundles subskills under `subskills/`, each subskill has its own `SKILL-MAIN.md` entrypoint, has no sibling `SKILL.md`, follows the same structural rules as a top-level skill, and is listed in the parent's role-canonical entrypoint (in the `## Subcommands` table or a `## Subskills` section).
 - Every direct subskill row has one substantive `When to Route Here` sentence that uses the parent context, distinguishes sibling routes, and is not copied verbatim from the child frontmatter description or agent short description.
+- Every subskill, subcommand, and callable-operation table includes `Question it answers` immediately after the name or route column. Each row contains one concise, scope-accurate question ending in `?`, following [Routing-table questions (required)](imsight-skill-style-guide.md#routing-table-questions-required). Check nested inventories, reference indexes, design templates, and examples too.
 - Every Imsight `SKILL.md` and `SKILL-MAIN.md` declares `metadata.skill_invocation_notation` in its YAML frontmatter; any other page that uses object-style invocation designators such as `X->Y`, `X->Y->cmd()`, or `X->parent()->child()` does the same.
 - The generic invocation-notation guideline exists only in YAML frontmatter, not in the Markdown body; skill-specific invocation examples and routing contracts may remain in the body.
 - Skill and subskill entrypoint designators are bare object paths such as `X` or `X->Y`; they never use `X()` or `X->Y()`.
@@ -94,6 +95,7 @@ When `create` or `format` edits a skill, task-specific detail is welcome but mus
 - Preserve all domain-specific content: examples, guardrails, success criteria, and output templates. Only the structure should change, not the substance.
 - Normalize guardrails into negative-action prevention: rewrite each retained prohibition as one `DO NOT ...` bullet, and move positive requirements or operation steps into the workflow, procedure, contract, or another substantive section without changing their meaning.
 - Repair parent subskill inventories that lack usable routing guidance: add one `When to Route Here` sentence per direct child, and rewrite phrase-only, parent-redundant, stale, or directly copied descriptions from the parent entrypoint's selection context while preserving the child's authoritative trigger boundary.
+- Add a missing `Question it answers` column and write a specific user or caller question for every route. Preserve existing purpose, routing-condition, invocation, resource-owner, and detail-link cells.
 - Normalize a parent-scoped child from legacy `SKILL.md` to `SKILL-MAIN.md`, update direct local links, and do not leave a nested compatibility copy. Stop if both filenames exist.
 - Normalize object designators using the declared route kind: rewrite a skill or subskill entrypoint to its bare path, add `()` to every command component, preserve intermediate generator commands, and reject a command chain that returns to a bare component.
 - When examples expose hidden reasoning or thinking process, revise them into observable response contracts: decisions, commands, diagnostics, files, validation, or next-step guidance.
@@ -137,6 +139,7 @@ After validation, inspect changed files for:
 - positive requirements or operation steps presented as guardrails,
 - accidental changes to trigger or output semantics,
 - missing, phrase-only, parent-redundant, stale, multi-sentence, or directly copied `When to Route Here` guidance for any direct subskill,
+- missing `Question it answers` columns or empty, generic, scope-inaccurate, or non-question entries in subskill, subcommand, and callable-operation tables,
 - a parent-scoped child that lacks `SKILL-MAIN.md`, retains nested `SKILL.md`, or contains both entrypoint candidates,
 - skill or subskill entrypoints written with `()`, any subcommand component written without `()`, undeclared parent-to-child command edges, command chains that return to bare components, same-name subskill and subcommand routes that use the wrong component form, or subcommands that claim private bundled-resource roots,
 - AI response examples that expose hidden reasoning or thinking process without an explicit user request,

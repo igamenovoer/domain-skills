@@ -52,6 +52,8 @@ The skill type determines how you test and harden it.
 
 If the skill needs subcommands, choose the structure from the skill's functionality.
 
+Every subskill, subcommand, and callable-operation table must include `Question it answers` immediately after the name or route column. Give each row a concise question about the user or caller's need, following [Routing-table questions (required)](imsight-skill-style-guide.md#routing-table-questions-required). Preserve the separate purpose, routing-condition, invocation, and resource columns. Apply the pattern to nested tables and examples as well as the main entrypoint.
+
 Use the collection-of-routines flavor when subcommands are peer routines, tools, or functions and their calling order is absent, flexible, or task-specific. Write one plain `## Subcommands` section with a table.
 
 Use the complex-procedure flavor when the skill describes a multi-step procedure, each step may have its own sub-workflow or reference page, and some steps depend on artifacts produced by earlier steps. Split `## Subcommands` into:
@@ -173,7 +175,7 @@ Validate the skill before finishing:
 4. Confirm the overview, when-to-use, and workflow/core-pattern sections exist. Confirm a guardrails section exists, every guardrail starts with "DO NOT ...", and the section contains no positive requirements or operation steps.
 5. Confirm the workflow is a concise numbered list with a freeform fallback.
 6. Confirm long detail has been moved out of the workflow into dedicated sections or reference pages.
-7. If subcommands exist, confirm the selected subcommand structure flavor matches the skill functionality.
+7. If subcommands exist, confirm the selected subcommand structure flavor matches the skill functionality. Check every subskill, subcommand, and callable-operation table for a `Question it answers` column immediately after the name or route, with one specific, scope-accurate question ending in `?` per row; include nested inventories, reference indexes, and examples.
 8. If the skill bundles subskills, confirm each `subskills/<subskill-name>/SKILL-MAIN.md` exists with valid frontmatter, no sibling `SKILL.md`, and follows this same checklist; confirm the parent's role-canonical entrypoint lists every direct subskill in its `## Subcommands` table or a `## Subskills` section, explicitly loads the selected child's `SKILL-MAIN.md`, and gives every row one context-aware `When to Route Here` sentence that distinguishes sibling routes without copying child metadata.
 9. If a subcommand owns children, confirm its page declares each direct child in `## Subcommands`, links the child detail page, defines terminal behavior for invoking the parent without a child, and keeps all child support resources within the containing skill or subskill's resource boundary.
 10. Confirm every skill and subskill entrypoint declares `metadata.skill_invocation_notation`; if any other page uses object-style invocation designators such as `X->Y`, `X->Y->cmd()`, or `X->parent()->child()`, confirm it declares the same metadata. Confirm the generic notation text does not appear in Markdown bodies.

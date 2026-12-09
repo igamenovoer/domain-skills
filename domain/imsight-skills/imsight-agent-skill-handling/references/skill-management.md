@@ -31,14 +31,14 @@ This page covers the common operations, but asm evolves. When in doubt — an un
 
 ## Operations
 
-| Operation | Use For | Command Shape |
-| --- | --- | --- |
-| Install from registry | Install a published skill by name | `install <skill-name>` |
-| Install from remote repo | Install from a GitHub repository | `install github:<user>/<repo>` |
-| Install from local repo | Copy a local skill into a provider | `install <local-path>` |
-| Link for development | Symlink a local skill so edits apply immediately | `link <local-path>` |
-| Inventory | List or inspect installed skills | `list`, `inspect <skill-name>` |
-| Uninstall | Remove an installed skill | `uninstall <skill-name>` |
+| Operation | Question it answers | Use For | Command Shape |
+| --- | --- | --- | --- |
+| Install from registry | How do I install a published skill by name? | Install a published skill by name | `install <skill-name>` |
+| Install from remote repo | How do I install a skill from a GitHub repository? | Install from a GitHub repository | `install github:<user>/<repo>` |
+| Install from local repo | How do I install a skill from this local checkout? | Copy a local skill into a provider | `install <local-path>` |
+| Link for development | How do I make local skill edits available immediately? | Symlink a local skill so edits apply immediately | `link <local-path>` |
+| Inventory | Which skills are installed, and what do they contain? | List or inspect installed skills | `list`, `inspect <skill-name>` |
+| Uninstall | How do I remove this installed skill? | Remove an installed skill | `uninstall <skill-name>` |
 
 Common flags:
 

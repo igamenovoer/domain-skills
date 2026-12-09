@@ -40,19 +40,19 @@ If the user's task does not map cleanly to these steps, use your native planning
 
 ## Subcommands
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `help` | Explain this skill and list available subcommands | This entrypoint |
-| `analyze` | Default path when the user wants to understand a given skill's working logic; writes Mermaid-based Markdown reports and returns a brief ASCII workflow summary in chat | `references/analyze.md` |
-| `deep-inspect` | Generate one self-contained skill-process design document for a given skill, with concepts, high-level process, skill call graph, formal process, explanation, and evidence handoffs | `references/deep-inspect.md` |
-| `design` | Generate a self-contained design overview document for a proposed skill from a user task, defaulting to a multi-subcommand skill with `help`; intended for human review before `create` | `references/design.md` |
-| `create` | Create a new skill from a user request; pressure testing is handled by the explicit `test` subcommand | `references/create.md` |
-| `modify` | Amend an existing format-conforming skill; requires consent before formatting a nonconforming target unless the user delegates unattended judgment | `references/modify.md` |
-| `refactor-migrate` | Migrate or refactor skill logic from a source skill path into a target skill path, including in-place self-migration, while preserving source provenance and rewriting runtime instructions into Imsight style | `references/refactor-migrate.md` |
-| `test` | Run pressure scenarios with subagents to baseline or verify a skill | `references/test.md` |
-| `harden` | Add rationalization tables, red flags, and explicit counters to a discipline skill | `references/harden.md` |
-| `format` | Revise a given skill so its structure conforms to the bundled style guide and its description is optimized for discovery | `references/format.md` |
-| `skill-management` | Install, link (symlink for development), inventory, and uninstall skills across agent providers using asm (`agent-skill-manager`) via `npx -y agent-skill-manager` | `references/skill-management.md` |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `help` | Which skill-handling operation fits my task? | Explain this skill and list available subcommands | This entrypoint |
+| `analyze` | How does this existing skill work? | Default path when the user wants to understand a given skill's working logic; writes Mermaid-based Markdown reports and returns a brief ASCII workflow summary in chat | `references/analyze.md` |
+| `deep-inspect` | What is this skill's complete process and evidence flow? | Generate one self-contained skill-process design document for a given skill, with concepts, high-level process, skill call graph, formal process, explanation, and evidence handoffs | `references/deep-inspect.md` |
+| `design` | How should a new skill solve this task? | Generate a self-contained design overview document for a proposed skill from a user task, defaulting to a multi-subcommand skill with `help`; intended for human review before `create` | `references/design.md` |
+| `create` | How do I turn this task into a usable skill? | Create a new skill from a user request; pressure testing is handled by the explicit `test` subcommand | `references/create.md` |
+| `modify` | How do I amend this existing skill? | Amend an existing format-conforming skill; requires consent before formatting a nonconforming target unless the user delegates unattended judgment | `references/modify.md` |
+| `refactor-migrate` | How do I transfer this skill's logic while preserving its provenance? | Migrate or refactor skill logic from a source skill path into a target skill path, including in-place self-migration, while preserving source provenance and rewriting runtime instructions into Imsight style | `references/refactor-migrate.md` |
+| `test` | How does this skill perform in realistic pressure scenarios? | Run pressure scenarios with subagents to baseline or verify a skill | `references/test.md` |
+| `harden` | How do I strengthen this skill against rationalized rule-breaking? | Add rationalization tables, red flags, and explicit counters to a discipline skill | `references/harden.md` |
+| `format` | How do I make this skill follow the required format? | Revise a given skill so its structure conforms to the bundled style guide and its description is optimized for discovery | `references/format.md` |
+| `skill-management` | How do I install, link, inspect or remove skills? | Install, link (symlink for development), inventory, and uninstall skills across agent providers using asm (`agent-skill-manager`) via `npx -y agent-skill-manager` | `references/skill-management.md` |
 
 ## Target Skill Folder
 

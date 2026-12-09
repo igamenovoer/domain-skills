@@ -42,6 +42,8 @@ Choose the type that best matches the skill's purpose. The type influences how t
 
 Default to a **multi-subcommand** skill that includes a `help` subcommand. This shape is general enough to handle procedural workflows, collections of routines, and mixed skills.
 
+Every proposed subskill, subcommand, and callable-operation table must include `Question it answers` immediately after the name or route column. Write one concise question about the user or caller's need for every entry, including helpers, nested parent commands, and `help`, following [Routing-table questions (required)](imsight-skill-style-guide.md#routing-table-questions-required).
+
 Use the **collection-of-routines** flavor when subcommands are peer routines, tools, or functions and their calling order is absent, flexible, or task-specific. Under `## Subcommands Design`, write one plain table.
 
 Use the **complex-procedure** flavor when the skill describes a multi-step procedure, each step may have its own sub-workflow or reference page, and some steps depend on artifacts produced by earlier steps. Under `## Subcommands Design`, split subcommands into:
@@ -145,7 +147,7 @@ Validate the design document before writing the output file:
 4. Confirm the design document includes `Purpose`, `Concepts`, `Core Workflow`, `Subcommands Design`, `Core Workflow Diagram`, `Calls To External Skills`, examples, and open questions.
 5. Confirm the core workflow is a concise numbered list with a freeform fallback.
 6. Confirm long procedural detail has been moved out of the workflow into dedicated sections or future reference pages.
-7. If subcommands exist, confirm the selected subcommand structure flavor matches the proposed skill functionality and the subcommands are listed in the correct table(s).
+7. If subcommands exist, confirm the selected subcommand structure flavor matches the proposed skill functionality and the subcommands are listed in the correct table(s). Confirm all subskill, subcommand, and callable-operation tables contain `Question it answers` immediately after the name or route, and every row has a specific, scope-accurate question ending in `?`.
 8. If the design includes nested subcommands, confirm every child has an immediate parent, full parenthesized invocation chain, detail-page owner, inherited-context contract, containing resource owner, and parent terminal behavior.
 9. Confirm every capability that needs a private bundled-resource tree is designed as a subskill, and every direct or nested subcommand uses resources owned by its containing skill or subskill.
 10. If the design includes subskills, confirm every direct child uses `SKILL-MAIN.md`, has one `When to Route Here` sentence that distinguishes it from sibling routes, omits parent-established context, remains separate from private-resource justification, and is explicitly loaded only after parent selection.
