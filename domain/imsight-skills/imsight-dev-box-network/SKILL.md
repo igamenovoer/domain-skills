@@ -2,16 +2,7 @@
 name: imsight-dev-box-network
 description: Use when explicitly invoking imsight-dev-box-network, routing from another Imsight skill, or using Imsight context to configure, audit, repair, or document dev-box networking, SSH tunnels, proxy access, relay access, exposed ports, remote Playwright browser control, headless NVIDIA VNC/RDP hybrid consoles, systemd user tunnel services, or host-to-host access. Do not use for generic networking tasks without Imsight context.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Dev Box Network
@@ -63,14 +54,14 @@ This contract does not replace intentional operational destinations such as copi
 
 ## Subcommands
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `help` | Explain this dev-box networking skill and list available subcommands | This entrypoint |
-| `ssh-tunnels` | Set up, inspect, repair, or remove SSH reverse/forward tunnels | `references/ssh-tunnels.md` |
-| `proxy-setup` | Set up proxy access, install proxy environment scripts, or scan proxy candidates | `references/proxy-setup.md` |
-| `chrome-start-for-remote-control` | Launch visible local Chrome through a native Playwright endpoint and prepare secure remote client access | `commands/chrome-start-for-remote-control.md` |
-| `chrome-attach-for-remote-control` | Attach a local Playwright client or CLI to a remotely run Chrome instance | `commands/chrome-attach-for-remote-control.md` |
-| `setup-vnc-rdp-hybrid` | Configure GDM bootstrap VNC plus mutually exclusive desktop VNC/RDP access to the GPU-rendered physical console on a headless NVIDIA host | `commands/setup-vnc-rdp-hybrid.md` |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain this dev-box networking skill and list available subcommands | This entrypoint |
+| `ssh-tunnels` | How do I set up or repair the requested SSH tunnel? | Set up, inspect, repair, or remove SSH reverse/forward tunnels | `references/ssh-tunnels.md` |
+| `proxy-setup` | How do I provide proxy access in this environment? | Set up proxy access, install proxy environment scripts, or scan proxy candidates | `references/proxy-setup.md` |
+| `chrome-start-for-remote-control` | How do I launch Chrome for authorized remote control? | Launch visible local Chrome through a native Playwright endpoint and prepare secure remote client access | `commands/chrome-start-for-remote-control.md` |
+| `chrome-attach-for-remote-control` | How do I attach a client to the remote Chrome instance? | Attach a local Playwright client or CLI to a remotely run Chrome instance | `commands/chrome-attach-for-remote-control.md` |
+| `setup-vnc-rdp-hybrid` | How do I configure VNC and RDP access to the physical console? | Configure GDM bootstrap VNC plus mutually exclusive desktop VNC/RDP access to the GPU-rendered physical console on a headless NVIDIA host | `commands/setup-vnc-rdp-hybrid.md` |
 
 ## Bundled Scripts
 

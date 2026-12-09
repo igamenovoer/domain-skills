@@ -2,16 +2,7 @@
 name: ponytail
 description: Use when an Imsight mentality request names Ponytail, applicable coding work has effective Ponytail rules, or the user explicitly requests a Ponytail simplification review. Supports independent simplification intensity and edit scope. Do not use for unrelated prose, automatic repository cleanup, or global persona activation.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Ponytail Mentality
@@ -31,18 +22,18 @@ For other requests, use the native planning tool without enlarging the task or a
 
 Shared actions inherit the parent contract.
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `deploy` | Publish the complete catalog without enabling rules or choosing axes. | [Shared definition](../../references/actions.md#deploy) |
-| `configure-project` | Replace project intensity and/or set project edit scope. | [Configure Project](references/state.md#configure-project) |
-| `configure-memory` | Replace this agent's intensity and/or set its edit-scope override. | [Configure Memory](references/state.md#configure-memory) |
-| `enable-project` | Add named individual rules to project selection. | [Shared definition](../../references/actions.md#enable-project) |
-| `disable-project` | Remove named individual rules from project selection. | [Shared definition](../../references/actions.md#disable-project) |
-| `enable-memory` | Remember enabled rule overrides; omitted selectors mean all current rules. | [Shared definition](../../references/actions.md#enable-memory) |
-| `disable-memory` | Remember disabled rule overrides; omitted selectors mean all current rules. | [Shared definition](../../references/actions.md#disable-memory) |
-| `recall` | Report selected rules, intensity, edit scope, and their provenance. | [Recall](references/state.md#recall) |
-| `review` | Find supported simplifications within the selected criteria and edit boundary. | [Review](references/review.md) |
-| `help` | Explain actions, axes, and rule IDs without changing state. | This entrypoint |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `deploy` | How do I publish these principle catalogs without enabling them? | Publish the complete catalog without enabling rules or choosing axes. | [Shared definition](../../references/actions.md#deploy) |
+| `configure-project` | What intensity and edit scope should this project use? | Replace project intensity and/or set project edit scope. | [Configure Project](references/state.md#configure-project) |
+| `configure-memory` | What intensity and edit-scope overrides should this agent use? | Replace this agent's intensity and/or set its edit-scope override. | [Configure Memory](references/state.md#configure-memory) |
+| `enable-project` | Which principles should apply to this project's work? | Add named individual rules to project selection. | [Shared definition](../../references/actions.md#enable-project) |
+| `disable-project` | Which project principles should stop applying? | Remove named individual rules from project selection. | [Shared definition](../../references/actions.md#disable-project) |
+| `enable-memory` | Which principle overrides should this agent remember? | Remember enabled rule overrides; omitted selectors mean all current rules. | [Shared definition](../../references/actions.md#enable-memory) |
+| `disable-memory` | Which principle overrides should this agent remember as disabled? | Remember disabled rule overrides; omitted selectors mean all current rules. | [Shared definition](../../references/actions.md#disable-memory) |
+| `recall` | Which principles and overrides currently apply? | Report selected rules, intensity, edit scope, and their provenance. | [Recall](references/state.md#recall) |
+| `review` | What issues does the selected review guidance identify? | Find supported simplifications within the selected criteria and edit boundary. | [Review](references/review.md) |
+| `help` | Which operation fits this task? | Explain actions, axes, and rule IDs without changing state. | This entrypoint |
 
 ## Intensity and Edit Scope
 

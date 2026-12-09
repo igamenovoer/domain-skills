@@ -1,18 +1,13 @@
 ---
 name: factchk
-description: "Verify reality-grounded claims against external sources in both directions before they ship: could the 'absurd' be real, could the 'obvious' be false or long-established? Use whenever an artifact, or the sentence you are about to write, asserts something as plausible, realistic, absurd, novel, or impossible from intuition rather than a checked source; before relying on a factual claim in prose, a design rationale, a research claim, or a plan. Fires on metacognitive doubt: when you can't actually know, verify instead of trusting the feeling. Scans read-only, then fixes the clear errors or flags the judgment calls; leaves deliberate fiction alone."
+description: "Use when reality-grounded claims need verification against independent external sources."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# factchk
+
+## Overview
 
 Check claims against reality in both directions before they ship.
 
@@ -27,6 +22,8 @@ The author's judgment of what is plausible, absurd, or novel is the least reliab
 3. **Fix or flag:** correct mechanically clear errors, such as wrong dates, misattributed sources, or falsified numbers, with a cited source. Surface contested or interpretive claims as judgment calls; do not silently rewrite them.
 4. Report each claim, its verdict, the source, and which direction a failed claim failed.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - Target claims asserted **as reality-grounded**, never deliberate fiction ("in our world, boxes float" is a declared choice). If it is unclear whether a claim is an in-world choice or a real-world assertion, **flag, don't fix**.
@@ -39,3 +36,7 @@ The author's judgment of what is plausible, absurd, or novel is the least reliab
 ## Verification
 
 Before finishing, confirm that every verdict traces to a citable external source. The report distinguishes fixes from flags; it does not restate prior intuitions.
+
+## Guardrails
+
+- DO NOT present intuition as an externally verified fact.

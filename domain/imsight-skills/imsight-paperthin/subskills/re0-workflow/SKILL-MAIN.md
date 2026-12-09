@@ -1,18 +1,13 @@
 ---
 name: re0-workflow
-description: "Read one stated intent into numbered requirements, pick and order the installed skills that serve them, check and show that order, then run the steps the session may run and stop where a person must act. Use when someone states a goal but does not know which skills serve it or in what order, asks which skills to use, or wants a job that needs several skills run end to end. Invoking imsight-paperthin->paperthin lands here."
+description: "Use when a stated goal spans several Paperthin capabilities or requires choosing an approved execution sequence."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# re0-workflow
+
+## Overview
 
 Turn one stated intent into an ordered skill graph, show it, and run the steps the session may run.
 
@@ -23,10 +18,49 @@ Someone who does not know this suite's catalog should be able to say what they w
 ## Workflow
 
 1. Read the human's stated intent and the available roster from the parent `imsight-paperthin` entrypoint (`../../SKILL.md`) and sibling subskill folders (`../<subskill>/SKILL-MAIN.md`), plus any host-installed skills when relevant. If given only live state without a stated intent, ask for the intent rather than infer it. Read each candidate's contract and invocation lane, and `readback`'s own `../readback/SKILL-MAIN.md` when present, for the method step 2 applies, and nothing a planned step will read (a draft, a file it edits, data it fetches), since opening that is running the step before approval. `disable-model-invocation: true` in its `SKILL-MAIN.md` (or `SKILL.md` for a host skill), or `policy.allow_implicit_invocation: false` in its `agents/openai.yaml`, means user-only; otherwise it is model-invoked.
+2. Follow [workflow step 2 details](#workflow-step-2).
+
+3. Follow [workflow step 3 details](#workflow-step-3).
+
+4. Follow [workflow step 4 details](#workflow-step-4).
+
+5. Follow [workflow step 5 details](#workflow-step-5).
+
+6. Follow [workflow step 6 details](#workflow-step-6).
+
+7. For each `user-handoff`, say what the human does and what result to bring back. For a bundled Paperthin subskill, give the invocation as `imsight-paperthin-><subskill>` (and for an external host skill, give the host's syntax with the installed name). For a decision, give the question and the answers that change the next step. When the host's syntax is unknown, the handoff holds the question of how the host invokes the skill instead of a command, and it is asked when the plan is shown.
+8. Follow [workflow step 8 details](#workflow-step-8).
+
+9. Follow [workflow step 9 details](#workflow-step-9).
+
+10. Follow [workflow step 10 details](#workflow-step-10).
+
+11. Follow [workflow step 11 details](#workflow-step-11).
+
+12. End with the report of step 11, checked again after the last step.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 2
+
 2. Re-read every request before choosing anything, applying `readback`'s method yourself, never invoking it: restate the request in your own words, check the restatement against the request and the contracts step 1 read, and ask one specific question only when two readings survive that neither the request nor those contracts settle, then wait for the answer before choosing anything. Decompose the confirmed read into numbered requirements (`r1`, `r2`, ...), one per thing the human asked for, in their order, and one line beginning `understood as: `. The read is the first section of the reply that shows the plan, written in that same message, and it is no step, no action and no tool call; a request for the order alone, a cycle and a no-match open with it too. Skip the restatement only when the intent names one installed skill and its one target and asks nothing else (`single-named-step`), still writing the requirement and the line. Without readback installed, restate the request the same way and say the read went unchecked.
+
+### Workflow step 3
+
 3. For each requirement, select the installed skills whose triggers and outputs serve it; add no step the requirements do not need, a survey of the project they did not ask for included, and when one skill suffices, use one node and say ordering is trivial. A named skill that is not installed stays as a `skip` step, shown as unavailable. Work no skill covers becomes a step of its own, typed by the table in step 6, only inside a plan that has at least one skill step; a requirement nothing installed serves and no one present could authorize is unmet, with the reason. When no installed skill serves any requirement, the request is a no-match, even if the session could do the work itself: there is no plan and no tool call after the contract reads, and the reply gives the read of step 2, then says plainly that the goal was not done and why.
+
+### Workflow step 4
+
 4. Close each stretch of the run that writes a file or record with one `sip` step, the suite's taste test for new output, run as one node and never reproduced member by member. Stretches split at each step whose expected type, its first, is `user-handoff`; the human's write in that handoff belongs to the stretch after it. A re-plan (step 6) draws the stretches anew. A stretch's `sip` is its last step and follows every write in it. A stretch that writes nothing gets none, and a pipeline that runs `sip` itself closes its own writes. The closing `sip` is itself a write, since its cleanup pass edits the changed docs: the approval covers it and no `sip` follows it. Show it with the checks its own contract runs listed under its node as its members, each with the condition its contract gives, so no call it makes is unshown. It reports findings and proposes fixes, and any fix or consolidation plan it proposes is a new step shown and approved before it runs. A judgment the run delivers (a verdict or a choice with no file) is tasted by a `sip` that comes after it in the same stretch; when none does, add one outside read after it: `shower` for whether it reads clearly to someone with no context, `factchk` for claims about the world, or `mandela` for an eval, metric or experiment. An added check serves the requirements of the steps it checks, is shown with its reason, and is no action. When its skill is not installed it stays as a `skip`, and the report says the output it would have checked went untasted.
+
+### Workflow step 5
+
 5. Order the steps by their contracts' prerequisites: a step depends on another when its firing precondition needs that step's output. List them in run order, and where the prerequisites leave the order free, put the session's steps before a handoff, so the run reaches the human once and as late as it can. Every prerequisite a contract states is an edge, and none is dropped to make the order runnable. Find cycles from those requires-edges before showing anything. A cycle makes the whole result a `reject`: the reply gives the read of step 2, then names the cycle along its requires-edges, each step followed by one whose output it needs (`skill-a requires skill-b requires skill-a`), with no steps, nothing run and no check. Otherwise give the graph one observable stop condition that shows the goal met rather than a step merely returning (a ready verdict, not a report that finds problems), reached after its last step, meaning every requirement was served or no longer applies.
+
+### Workflow step 6
+
 6. Give every step an identifier, a target (the skill that acts, the work when no skill covers it, or the question for a human decision), its predecessors, the requirements it serves, one type, a firing precondition, its expected output (for a skill, what its own contract promises), a skippable condition, a cost owner, its target's lane, and whether it writes. A step writes when it creates or changes a file or record. Version control that only moves or records content (a commit or its message, a history rewrite, a push, a tag, a publish) is no write for `sip`, but a run step that commits or rewrites history is marked `"vcs": true` and needs the same approval as a write. Count a contract silent on writing as writing and an unreadable lane as user-only. A frozen pipeline, a skill whose own contract runs a fixed sequence of other skills, is one node whose members are the skills it runs itself; a skill it only hands to the human is no member, and the pipeline writes when a member writes. Type each step by the first row below that applies. A step whose type depends on an earlier result lists the types it can take, the expected one first, with the condition that decides; once that result exists the step is typed. A type other than the expected one re-plans the rest, which is checked and shown again before it runs, except `skip`, which takes the step's dependents with it as step 10 does while the run goes on.
 
    | Type | Meaning and precondition | Cost owner |
@@ -36,7 +70,8 @@ Someone who does not know this suite's catalog should be able to say what they w
    | `invoke-model-skill` | The router runs it: the target is an installed model-invoked skill, the session holds authority for it, and it is neither destructive nor irreversible. | This run's budget. |
    | `session-step` | The session does it: no skill covers the work, the session holds authority for it, and it is neither destructive nor irreversible. | This run's budget. |
 
-7. For each `user-handoff`, say what the human does and what result to bring back. For a bundled Paperthin subskill, give the invocation as `imsight-paperthin-><subskill>` (and for an external host skill, give the host's syntax with the installed name). For a decision, give the question and the answers that change the next step. When the host's syntax is unknown, the handoff holds the question of how the host invokes the skill instead of a command, and it is asked when the plan is shown.
+### Workflow step 8
+
 8. Check every plan before it is shown, an order-only one included; a no-match or a cycle makes no call to the check. Pipe the plan as JSON straight into `node <skill>/scripts/plan.mjs -`, `<skill>` being this subskill's folder (`<imsight-paperthin-dir>/subskills/re0-workflow`, which holds this `SKILL-MAIN.md`), never through a file: in a POSIX shell end the command with `<<'EOF'`, then the JSON, then a line holding `EOF`; in PowerShell pipe a here-string, `@'`, the JSON, `'@ | node <skill>/scripts/plan.mjs -`. Exit 0 means every invariant holds; exit 1 names each broken one, which is fixed and checked again; exit 2 is a usage error, invalid JSON, or no plan on stdin; `--json` prints the problems as JSON, and `--help` lists every rule the script decides. Never show a plan the script refused. The plan has this shape:
 
    ```json
@@ -53,8 +88,17 @@ Someone who does not know this suite's catalog should be able to say what they w
    ```
 
    `readback` is `applied`, `single-named-step` or `missing`. `type` is one type, or the list a conditional step can take with the expected type first; `cost_owner` is `none`, `human` or `run` by the table, for a conditional step that of its first type; `lane` is `model`, `user` or `missing` for a skill and `none` for work or a question no skill takes. A skip adds `reason`; a handoff adds `handoff` and `bring_back`; a frozen pipeline or the closing `sip` adds `members`, and `user_members` for those that are user-only; a destructive or irreversible step adds `"destructive": true`; a delivered judgment adds `"judgment_only": true` and never writes; a check from step 4 adds `"added": "sip"` or `"added": "outside-read"`.
+
+### Workflow step 9
+
 9. Before any step runs, show the requirements and the `understood as:` line, say in one line what was done to build it (the contracts read and the plan check), never that nothing ran, then the graph in run order: every field of every step, why each sits where it does, the number of actions, each added check under the steps it closes with its reason, the stop condition, and any question step 7 holds. If the human asked only for the order, end with the report of step 11 under approval `order-only`, every step waiting but a `skip`, which stays `skipped`. If any step the session runs (`invoke-model-skill` or `session-step`) writes or commits (`vcs`), wherever it sits, ask once, now, for approval of the shown plan, and while the human has not given it, the report of step 11 stands under approval `pending`. The approval covers every write the plan shows, the added checks' included, across a resume, until the plan changes. It grants no authority a step lacked, so it never turns a `user-handoff` into a run step. When no step the session runs writes or commits, run right after showing the plan under approval `not-needed`. When the human edits the plan, order, check and show it again before running.
+
+### Workflow step 10
+
 10. Run in order. For each `invoke-model-skill` step targeting a bundled sibling subskill `imsight-paperthin-><target>`, load `../<target>/SKILL-MAIN.md` and follow its contract once for that step, passing the intent and its predecessors' outputs (for an external host-installed skill, invoke it through the host's Skill tool or read its `SKILL.md` and say so). Do each `session-step` yourself, once, within what the shown plan says. Before starting the next step, check its expected output: the file or record exists, or the skill's own report states the result. A step that does not produce its expected output failed, and the run stops there. A step whose produced output breaks a later step's precondition marks that later step and its dependents `skip` with the reason, and the run goes on with the steps that do not depend on it; such a skip is no stop.
+
+### Workflow step 11
+
 11. Stop at the first `user-handoff` or failure and give the report, the state a resume reads, in the conversation. The report is the shown plan with each step's outcome, result and status merged in by id, checked with `node <skill>/scripts/plan.mjs - --report` before it is given:
 
    ```json
@@ -72,7 +116,6 @@ Someone who does not know this suite's catalog should be able to say what they w
    ```
 
    `approval` is `approved`, `not-needed`, `order-only` or `pending` (step 9). A step's `outcome` is `ran`, `returned` (a handoff whose result came back), `skipped`, `handed-off` (the handoff the run stopped at), `failed`, or `waiting` (every step after the stop or not yet reached), and its `result` says in words what it produced or why, except while it waits; a check's `result` names the parts its own report skipped, never calling it clean. A requirement's `status` is `served`, `handed-off`, `waiting`, `skipped` (it no longer applies) or `unmet`, the last two with a `reason`. `stop_reached` is true only when nothing waits, stopped or is unmet; when a skipped or missing step's output is one the stop condition needs, the report says the run ended with it unmet. The report also holds the handoff with what to bring back. When the human returns with the result in the same conversation, a new invocation reads the report and checks the result against the handoff step's expected output: a match makes that step `returned` and the run goes on from the next step under the same approval, while a changed or failed result re-plans from that step, then checks and shows the new graph before running. If the report is out of reach, start again from step 1.
-12. End with the report of step 11, checked again after the last step.
 
 ## Rules
 
@@ -94,3 +137,7 @@ Unless the result is a no-match or a cycle, whose reply gives the read and then 
 5. The plan was shown before anything ran, and approval was asked once when a step the session runs writes or commits (`vcs`).
 6. Each run step's expected output was checked before the next step started, the run stopped at the first `user-handoff` or failure, and nothing, no check included, ran past the last shown step.
 7. The report is the one step 11 describes.
+
+## Guardrails
+
+- DO NOT invoke user-only subskills on the human's behalf.

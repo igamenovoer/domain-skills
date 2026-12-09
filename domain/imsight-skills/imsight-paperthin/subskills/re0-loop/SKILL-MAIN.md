@@ -1,18 +1,13 @@
 ---
 name: re0-loop
-description: "Run repeated cycles of build, QA, re0-memo and re0-work while preserving learning and letting code die. Use for long agentic projects where progress must be measured by quality-cleared templates, reusable modules, and eliminated anti-patterns rather than hours spent or features accumulated."
+description: "Use when a long project needs repeated build, verification and learning cycles measured by quality-cleared results."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# re0-loop
+
+## Overview
 
 Run a long project through repeated laps of the coil cycle so learning compounds and code is free to die.
 
@@ -38,6 +33,8 @@ Run the steps in this order.
 6. **Kill the plan.** Attack the next plan before building it. Use the project's adversarial review skill. When that skill is user-invoked only, as `imsight-paperthin->hate` is, the attack is the human's to fire: tell the human to run it, and never call it yourself.
 7. **Version.** Put a version label only on the templates or modules that cleared their gates. The next lap builds again from what survived.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - Tests support; they are not the gate. Every lap needs a real-surface proof sized to the artifact.
@@ -57,3 +54,7 @@ Before closing each lap:
 2. The re0-memo names at least one lesson, anti-pattern, or gate that affects the next pass.
 3. The keep / iterate / re0-work decision is explicit.
 4. Any version label sits only on a quality-cleared template or module.
+
+## Guardrails
+
+- DO NOT count unverified activity as quality-cleared progress.

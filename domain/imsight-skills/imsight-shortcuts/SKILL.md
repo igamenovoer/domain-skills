@@ -2,19 +2,12 @@
 name: imsight-shortcuts
 description: Use when the user invokes imsight-shortcuts or requests a maintained shortcut such as enlighten-me, graph-it for ASCII diagrams, or a local OpenSpec one-pass run.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Shortcuts
+
+## Overview
 
 Use shortcuts for chat explanations and workflows that combine Imsight skills, subskills, and subcommands.
 
@@ -32,12 +25,12 @@ Invoke a command directly, such as `imsight-shortcuts->openspec-one-pass()` with
 
 ## Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `help` | List the available shortcuts and what they do. | This entrypoint |
-| `enlighten-me` | Explain a supplied subject or the previous substantive reply using a selected mentality. | [Enlighten Me](commands/enlighten-me.md) |
-| `graph-it` | Explain a supplied subject or the previous substantive reply with ASCII diagrams. | [Graph It](commands/graph-it.md) |
-| `openspec-one-pass` | Run a development request through the OpenSpec lifecycle in the target workspace. | [OpenSpec One-Pass](commands/openspec-one-pass.md) |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | List the available shortcuts and what they do. | This entrypoint |
+| `enlighten-me` | How can this subject be explained clearly? | Explain a supplied subject or the previous substantive reply using a selected mentality. | [Enlighten Me](commands/enlighten-me.md) |
+| `graph-it` | How can an ASCII diagram explain this subject? | Explain a supplied subject or the previous substantive reply with ASCII diagrams. | [Graph It](commands/graph-it.md) |
+| `openspec-one-pass` | How do I complete this request through one OpenSpec lifecycle? | Run a development request through the OpenSpec lifecycle in the target workspace. | [OpenSpec One-Pass](commands/openspec-one-pass.md) |
 
 ## Maintenance
 

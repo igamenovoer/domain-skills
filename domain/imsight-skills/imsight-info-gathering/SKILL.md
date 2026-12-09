@@ -2,16 +2,7 @@
 name: imsight-info-gathering
 description: Use when explicitly invoking imsight-info-gathering, routing from another Imsight skill, requesting Imsight-style research or reporting, or using Imsight context for online search, source extraction or download, LibGen link finding, source ledgers, source packs, or cited synthesis.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Info Gathering
@@ -57,16 +48,16 @@ When this skill writes hints, downloaded source corpora, source packs, reports, 
 
 ## Subcommands
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `help` | Explain this information-gathering skill and list available subcommands | This entrypoint |
-| `search` | Discover relevant online sources and decide source classes | `references/source-handling.md` |
-| `download-sources` | Download or extract durable source material into a local corpus | `references/source-handling.md` |
-| `source-ledger` | Build or maintain a source ledger with source metadata, use, and reliability notes | `references/source-handling.md` |
-| `source-pack` | Produce a local source pack with raw files, processed notes, and a manifest | `references/source-handling.md` and `references/report-synthesis.md` |
-| `synthesize-report` | Produce a synthesized cited report, comparison, recommendation, market scan, or literature scan | `references/report-synthesis.md` |
-| `find-hint` | Research a problem or topic and create a durable hint guide with source links and concise snippets | `references/find-hint.md` |
-| `find-libgen` | Search a provided LibGen-style mirror and produce direct download links or wget commands using the bundled stdlib script | `commands/find-libgen.md` |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain this information-gathering skill and list available subcommands | This entrypoint |
+| `search` | Which sources can answer this research question? | Discover relevant online sources and decide source classes | `references/source-handling.md` |
+| `download-sources` | How do I preserve the selected sources in a local corpus? | Download or extract durable source material into a local corpus | `references/source-handling.md` |
+| `source-ledger` | Which sources were used, and how reliable are they? | Build or maintain a source ledger with source metadata, use, and reliability notes | `references/source-handling.md` |
+| `source-pack` | How do I package the collected sources and their notes? | Produce a local source pack with raw files, processed notes, and a manifest | `references/source-handling.md` and `references/report-synthesis.md` |
+| `synthesize-report` | What conclusion does the collected evidence support? | Produce a synthesized cited report, comparison, recommendation, market scan, or literature scan | `references/report-synthesis.md` |
+| `find-hint` | Which documented approaches may help solve this problem? | Research a problem or topic and create a durable hint guide with source links and concise snippets | `references/find-hint.md` |
+| `find-libgen` | Which direct download links does the supplied mirror expose? | Search a provided LibGen-style mirror and produce direct download links or wget commands using the bundled stdlib script | `commands/find-libgen.md` |
 
 ## Routing
 

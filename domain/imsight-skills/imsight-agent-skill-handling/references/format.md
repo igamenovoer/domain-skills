@@ -1,3 +1,8 @@
+---
+metadata:
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
+---
+
 # Format Skill
 
 ## Workflow
@@ -35,6 +40,7 @@ Apply these checks to the resolved target entrypoint and any subcommand-like Mar
 - Every direct subskill row has one substantive `When to Route Here` sentence that uses the parent context, distinguishes sibling routes, and is not copied verbatim from the child frontmatter description or agent short description.
 - Every subskill, subcommand, and callable-operation table includes `Question it answers` immediately after the name or route column. Each row contains one concise, scope-accurate question ending in `?`, following [Routing-table questions (required)](imsight-skill-style-guide.md#routing-table-questions-required). Check nested inventories, reference indexes, design templates, and examples too.
 - Every Imsight `SKILL.md` and `SKILL-MAIN.md` declares `metadata.skill_invocation_notation` in its YAML frontmatter; any other page that uses object-style invocation designators such as `X->Y`, `X->Y->cmd()`, or `X->parent()->child()` does the same.
+- Each `skill_invocation_notation` value is a quoted YAML scalar on one physical line, with no newline or carriage-return characters in the decoded string.
 - The generic invocation-notation guideline exists only in YAML frontmatter, not in the Markdown body; skill-specific invocation examples and routing contracts may remain in the body.
 - Skill and subskill entrypoint designators are bare object paths such as `X` or `X->Y`; they never use `X()` or `X->Y()`.
 - Parentheses appear on every subcommand component, including intermediate object generators such as `parent()` in `X->parent()->child()`, and are never omitted from an object-style subcommand designator.
@@ -98,6 +104,7 @@ When `create` or `format` edits a skill, task-specific detail is welcome but mus
 - Add a missing `Question it answers` column and write a specific user or caller question for every route. Preserve existing purpose, routing-condition, invocation, resource-owner, and detail-link cells.
 - Normalize a parent-scoped child from legacy `SKILL.md` to `SKILL-MAIN.md`, update direct local links, and do not leave a nested compatibility copy. Stop if both filenames exist.
 - Normalize object designators using the declared route kind: rewrite a skill or subskill entrypoint to its bare path, add `()` to every command component, preserve intermediate generator commands, and reject a command chain that returns to a bare component.
+- Normalize `skill_invocation_notation` to the standard single-line quoted value in entrypoints, executable references, and examples. Preserve unrelated metadata, including provider-specific invocation restrictions.
 - When examples expose hidden reasoning or thinking process, revise them into observable response contracts: decisions, commands, diagnostics, files, validation, or next-step guidance.
 
 The goal is a skill that is both well-formatted and rich enough to execute the user's task correctly.

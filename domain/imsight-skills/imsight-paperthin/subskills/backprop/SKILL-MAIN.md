@@ -1,18 +1,13 @@
 ---
 name: backprop
-description: "Feed what a finished cycle taught back through the sources that produced it: measure the lesson, question the requirements it touches, land it in one owner, refresh that owner to a clean v0, cut its padding and realign its listings, each pass only when it applies. Use after a correction, a request the user had to repeat, a failed or disappointing cycle, or a cleanup pass over a repository's docs, rules or skills, when the lesson has to change the sources rather than sit in a memo."
+description: "Use when a correction or failed cycle needs to change the instructions or sources that produced it."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# backprop
+
+## Overview
 
 Carry a lesson from the output back into the sources that produced it, then leave those sources clean.
 
@@ -32,6 +27,8 @@ A correction says the output was wrong; the fix belongs in what produced it. Bac
 8. **Hand off punctuation.** If the changed text has em-dashes or look-alikes, ask the user to run `imsight-paperthin->dedash` on it; if it has Korean prose or label rows joined by middle dots, `imsight-paperthin->dedot`. Name the files to pass.
 9. **Report** each step as ran, skipped with its reason, or handed off, and name each lesson with the owner it landed in.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - Keep the order. The lesson comes first because every later pass carries it; requirements are questioned before anything is consolidated, so nothing is moved that should have been deleted; `ssotize` precedes `re0` because `re0` repairs from the canonical source; `re0` precedes `debloat` because `debloat` tightens prose that is already current; `re0-order` follows both because they may cut or merge the items it moves; punctuation comes last because every rewrite regenerates dashes.
@@ -47,3 +44,7 @@ A correction says the output was wrong; the fix belongs in what produced it. Bac
 2. Every lesson `re0-memo` produced either landed in its owner or is reported with why it did not.
 3. Every edit lies inside the pinned scope, and the passes ran in the stated order.
 4. Each changed owner reads as its clean current version, with no lesson appended to a neighboring sentence.
+
+## Guardrails
+
+- DO NOT stage, commit or push during this lesson-update pass.

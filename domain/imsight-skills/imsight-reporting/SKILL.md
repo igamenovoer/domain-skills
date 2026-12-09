@@ -2,16 +2,7 @@
 name: imsight-reporting
 description: Use when explicitly invoking imsight-reporting, routing from another Imsight skill, or using Imsight context to produce a daily or weekly work report from Git history, uncommitted changes, nested repositories, research-topic artifacts, build records, specifications, or a project's own reporting instructions.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Reporting
@@ -49,11 +40,11 @@ If the user's request does not map cleanly to these steps, use the native planni
 
 ## Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `write-day-log` | Gather one day's evidence, align on focus, and write or revise a stakeholder-ready daily report | [commands/write-day-log.md](commands/write-day-log.md) |
-| `write-week-report` | Synthesize a multi-day period by project-relevant outcomes, align on focus, and write or revise a weekly report | [commands/write-week-report.md](commands/write-week-report.md) |
-| `help` | Explain this reporting skill, its mentality principles, interactive workflow, and defaults | This entrypoint |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `write-day-log` | What happened today, and what should the stakeholder report emphasize? | Gather one day's evidence, align on focus, and write or revise a stakeholder-ready daily report | [commands/write-day-log.md](commands/write-day-log.md) |
+| `write-week-report` | Which outcomes and decisions matter in this week's report? | Synthesize a multi-day period by project-relevant outcomes, align on focus, and write or revise a weekly report | [commands/write-week-report.md](commands/write-week-report.md) |
+| `help` | Which operation fits this task? | Explain this reporting skill, its mentality principles, interactive workflow, and defaults | This entrypoint |
 
 ## Interactive Reporting Loop
 

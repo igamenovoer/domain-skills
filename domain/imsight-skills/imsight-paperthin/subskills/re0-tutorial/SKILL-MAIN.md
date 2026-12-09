@@ -1,19 +1,14 @@
 ---
 name: re0-tutorial
-description: "Learn one skill of the suite through three graded levels whose completion rests on the learner's own submission, never on an invocation trace."
+description: "Use when the user explicitly requests a graded hands-on exercise for practicing a Paperthin skill."
 disable-model-invocation: true
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# re0-tutorial
+
+## Overview
 
 Advance a human-chosen exercise through three levels, grade the learner's submitted work, and append a private attempt record.
 
@@ -27,6 +22,19 @@ Teach one skill's best practice, reasoning about combinations, and application t
 2. Define the level using the table below. Explain the task and its trigger without performing the learner's steps, producing their submission, or supplying the L3 combination. Wait for the learner's work.
 3. On resume, from this subskill's folder (`<imsight-paperthin-dir>/subskills/re0-tutorial`) run `node scripts/attempt.mjs --exercise <id> --skills <skill folders...> [--json]` with the exercise's subskill folders (under `<imsight-paperthin-dir>/subskills/<name>`). It digests them with line endings normalized, reads the exercise's records under `.re0/tutorial/<exercise>/`, compares the latest with the current installation, and prints a status (`fresh`, `match`, `version-only`, `content-difference`, `stale` or `unreadable`) with the next unused attempt path. Exit codes: 0 fresh, match or version-only, 3 content-difference or stale, 4 unreadable, 2 a usage error, which is a broken run: fix the command and run again. Apply the resume rules below to that status; do not silently substitute a renamed dependency.
 4. Check that the submission is present and establish authorship, then grade against the level's criteria. Record the decisive evidence and reason. An invocation, actor label, or host trace supplies context only; it cannot establish learner performance or settle ambiguous authorship.
+5. Follow [workflow step 5 details](#workflow-step-5).
+
+1. A required artifact or account is absent: `not-completed`, no badge.
+2. The agent produced the required work: `not-completed`, no badge; never "completed with help".
+3. The submission is present but inconclusive, or learner authorship is unknown or ambiguous: `not-completed` with a `pending-clarification` note naming the specific learner evidence that would settle it, no badge. Do not infer an answer from traces.
+4. Follow [workflow step 4 details](#workflow-step-4).
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 5
+
 5. Write one new, immutable attempt record at the `next path` step 3 printed (`.re0/tutorial/<exercise>/<version>-<attempt>.local.md`); the script prints that path for a first attempt too. Report the grade, any clarification needed, and the record path. Only a `completed` grade earns an exercise-completion badge.
 
 | Level | Learner's task and required submission | Grading criterion |
@@ -39,9 +47,8 @@ Teach one skill's best practice, reasoning about combinations, and application t
 
 Apply these decisions in order so each submission receives exactly one grade:
 
-1. A required artifact or account is absent: `not-completed`, no badge.
-2. The agent produced the required work: `not-completed`, no badge; never "completed with help".
-3. The submission is present but inconclusive, or learner authorship is unknown or ambiguous: `not-completed` with a `pending-clarification` note naming the specific learner evidence that would settle it, no badge. Do not infer an answer from traces.
+### Workflow step 4
+
 4. Learner authorship is established and all level criteria pass: `completed`; the badge means only this exercise was completed. A conclusive failure of any criterion is `not-completed`, with its reason and no badge.
 
 ### Local record and resume
@@ -80,3 +87,7 @@ Check these seven disjoint scenarios against the rules before finishing. Resume 
 | Content-only dependency difference: ordinary resume, dependency name unchanged but installed content differs from the recorded skill-set digest, whether or not the version differs. | If the quoted Verification passage still appears verbatim in the current skill body, resume and grade against that passage; otherwise the prior attempt is `stale` under the existing stale rule because the required text is missing, and a new version-marked attempt opens without a badge. | Write one new linked attempt record noting the content difference and whether the quoted passage remains verbatim or is absent, marking the predecessor stale if absent while preserving its file intact. |
 
 Confirm every record uses an unused path, includes the required fields, and leaves earlier records intact. Report the actual grading or resume result without claiming a human completed or transferred learning during validation.
+
+## Guardrails
+
+- DO NOT fabricate attempt results or expose the learner's private attempt records.

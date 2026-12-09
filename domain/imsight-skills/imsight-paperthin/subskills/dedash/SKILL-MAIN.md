@@ -1,19 +1,14 @@
 ---
 name: dedash
 disable-model-invocation: true
-description: "Remove the em and en dashes an agent drops into running prose where a comma, colon, parentheses or a sentence break belongs, from a user-owned scope, keeping hyphens, ranges and dashes that separate a label from its text."
+description: "Use when the user explicitly requests removal of inappropriate prose dashes in a named text scope."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# dedash
+
+## Overview
 
 Remove the em and en dashes standing in for other punctuation inside running prose, one occurrence at a time, and leave every hyphen, range and label separator alone.
 
@@ -24,11 +19,8 @@ An agent overuses the em dash inside ordinary sentences, where a writer would ha
 ## Workflow
 
 1. **FIND**: Take the exact scope from the user. From this subskill's folder (`<imsight-paperthin-dir>/subskills/dedash`) run `node scripts/find.mjs <paths...> [--json]` over it. Input: files or directories. Output: every em and en dash with its file, line, column, code point, slot and line text, then a count per slot that sums to the total; `--json` prints one object with `counts` and `dashes`. Exit codes: 0 no in-sentence dash, 3 one or more, 2 a usage error, which is a broken run: fix the command and run again. A hyphen never appears in the list.
-2. **READ each slot**: The script labels a dash by where it sits; the label is a lead, and the sentence decides.
-   - *sentence*: a dash inside running prose. Replace it (step 3) unless the context proves it a label the script could not see, which you report.
-   - *label*: a separator after a bold lead in a list item or table cell, after the first segment of a heading, or between a short name and its tagline in alt, title or aria-label text. Keep it. When a label line has a further dash inside its sentence, that later dash is labeled *sentence* on its own.
-   - *range*: an en dash between two numbers, or unspaced between two words such as a London to Paris route. Keep it.
-   - *protected*: code fences, inline code, URLs, other attribute values, and quoted words in a prose file. Keep it; a quotation keeps the dash its source wrote.
+2. **READ each slot**: Follow [workflow step 2 details](#workflow-step-2).
+
 3. **REPLACE per role**: For each in-sentence dash, choose by grammatical role:
    - *Parenthetical aside*: commas or parentheses when the dashed material can be lifted out of the sentence.
    - *Appositive*: a colon or comma when the dashed material renames, defines or expands the noun before it.
@@ -36,6 +28,18 @@ An agent overuses the em dash inside ordinary sentences, where a writer would ha
    - *False-conjunction break*: rewrite the sentence when the dash stands in for a missing "and", "but", "because", "so" or another real connective.
 4. **RE-READ**: Read every changed sentence in place. Fix awkward rhythm, dangling punctuation, doubled spaces and lost connectors introduced by the replacement. If punctuation alone cannot solve it, rewrite the smallest clause that can. Run step 1 again: the in-sentence count is zero or each remaining one is a reported judgment call.
 5. **REPORT**: State the scope checked, the per-slot counts before and after, replacements by role, and anything left as a judgment call.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 2
+
+2. **READ each slot**: The script labels a dash by where it sits; the label is a lead, and the sentence decides.
+   - *sentence*: a dash inside running prose. Replace it (step 3) unless the context proves it a label the script could not see, which you report.
+   - *label*: a separator after a bold lead in a list item or table cell, after the first segment of a heading, or between a short name and its tagline in alt, title or aria-label text. Keep it. When a label line has a further dash inside its sentence, that later dash is labeled *sentence* on its own.
+   - *range*: an en dash between two numbers, or unspaced between two words such as a London to Paris route. Keep it.
+   - *protected*: code fences, inline code, URLs, other attribute values, and quoted words in a prose file. Keep it; a quotation keeps the dash its source wrote.
 
 ## Rules
 
@@ -54,3 +58,7 @@ Before finishing, confirm:
 2. Every replacement was an in-sentence dash, chosen per occurrence by grammatical role.
 3. Label, range and protected dashes are unchanged, and the slot counts after the pass show it.
 4. The report includes the counts and any judgment calls.
+
+## Guardrails
+
+- DO NOT change hyphens, ranges or protected separators as though they were prose dashes.

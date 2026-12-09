@@ -1,18 +1,13 @@
 ---
 name: readback
-description: "Verify the model's understanding of a user's instruction before spending non-trivial work. Use when a request is long, bundled, high-stakes, hard to undo, or has ambiguous scope or referents such as this, that, it, the other one, whatever is cleaner, or whichever order makes sense. Restate internally, numbering every ask of a bundled request so none is dropped, cross-check against available context, proceed silently when resolved, and surface only a genuine surviving fork."
+description: "Use when an instruction has ambiguous scope, bundled requirements or high-stakes referents that need clarification."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# readback
+
+## Overview
 
 Restate an instruction in your own words and check it against context before work starts on it.
 
@@ -28,6 +23,8 @@ Catch a misread instruction before work starts on the wrong target. A bundled in
 4. If the context settles it, proceed without saying anything. Do not ask the requester to confirm what the context already answered.
 5. If a fork survives, ask one specific clarifying question that is tied to your restated understanding and names the choice, never a vague "does this look right?". The requester decides: wait for the answer before the shape-changing work proceeds.
 6. Before substantial work, record the confirmed read durably, so a later reader can check the work against it: one line beginning `understood as: ` that states the read, followed for a bundled instruction by its numbered asks, one per line, so the check covers each ask rather than a summary that merged the small ones away. Keep it in the plan or task file the work already has; with none, put it in the commit message or pull request body that delivers the work.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
 
 ## Rules
 
@@ -46,3 +43,7 @@ Before proceeding, confirm:
 - The recorded read of a bundled instruction numbers every ask in the requester's order, including asks made in passing, asks meant for later and open options with their conditions.
 - Every surfaced fork is truly unresolved by the available context.
 - No substantial work starts without either a silent pass or a resolved fork.
+
+## Guardrails
+
+- DO NOT request confirmation when the existing context already settles the meaning.

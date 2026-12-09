@@ -1,3 +1,8 @@
+---
+metadata:
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
+---
+
 # Analyze Agent Skill
 
 ## Workflow
@@ -20,6 +25,8 @@ Use this reference to analyze a given agent skill from the skill files themselve
 14. **Return a brief in-chat response** using `references/chat-response-template.md`.
 
 If a skill has multiple subcommands or modes, write `ENTRYPOINT.md` for the top-level routing flow, then write one Markdown file for each analyzed direct or nested subcommand or mode. If no specific subcommand is requested, analyze all public subcommands at a concise level while preserving their parent-child hierarchy.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
 
 ## Output Contract
 

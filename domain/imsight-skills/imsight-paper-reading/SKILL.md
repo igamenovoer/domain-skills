@@ -2,16 +2,7 @@
 name: imsight-paper-reading
 description: Use when explicitly invoking imsight-paper-reading, routing from another Imsight skill, or using Imsight context to read an academic paper and produce a structured, citation-grounded reading note, optionally cross-referencing explicitly provided or repository-resident reference source code.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Paper Reading
@@ -47,10 +38,10 @@ If the user's task does not map cleanly to these steps, use the native planning 
 
 ## Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `make-note` | Read one paper and write the full structured reading note with figures and citations | [commands/make-note.md](commands/make-note.md) |
-| `help` | Explain this paper-reading skill and its contracts | This entrypoint |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `make-note` | What should a complete, evidence-linked reading note say about this paper? | Read one paper and write the full structured reading note with figures and citations | [commands/make-note.md](commands/make-note.md) |
+| `help` | Which operation fits this task? | Explain this paper-reading skill and its contracts | This entrypoint |
 
 ## Input Resolution
 

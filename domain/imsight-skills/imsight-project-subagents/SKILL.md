@@ -2,16 +2,7 @@
 name: imsight-project-subagents
 description: Use when the user explicitly invokes imsight-project-subagents or another loaded skill routes the creation, teaching, or standardization of project-level coding-agent subagent definitions (custom reviewer, coder, or task-specific sub-agents) for a specific agent runtime, including model-agnostic definitions and a user-owned model-binding handoff. Do not invoke implicitly for generic coding or delegation tasks.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Project Subagents
@@ -48,9 +39,9 @@ If the user's task does not map cleanly to these steps, use your native planning
 
 ## Subskills
 
-| Subskill | When to Route Here | Entrypoint |
-| --- | --- | --- |
-| `kimi-code-subagents` | Route here when the target runtime is Kimi Code CLI and the deliverable is model-agnostic Markdown agent definition files, including a ready-to-adapt default-coder, expert-coder, planner, and reviewer roster, and a suggested model-binding handoff for the user's Kimi `AGENTS.md`. | `subskills/kimi-code-subagents/SKILL-MAIN.md` |
+| Subskill | Question it answers | When to Route Here | Entrypoint |
+| --- | --- | --- | --- |
+| `kimi-code-subagents` | How do I define the requested Kimi Code subagent roster? | Route here when the target runtime is Kimi Code CLI and the deliverable is model-agnostic Markdown agent definition files, including a ready-to-adapt default-coder, expert-coder, planner, and reviewer roster, and a suggested model-binding handoff for the user's Kimi `AGENTS.md`. | `subskills/kimi-code-subagents/SKILL-MAIN.md` |
 
 Load only the selected subskill's `SKILL-MAIN.md` and the local resources it explicitly requires.
 

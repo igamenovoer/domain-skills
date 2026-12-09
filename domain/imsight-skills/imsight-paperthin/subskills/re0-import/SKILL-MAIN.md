@@ -1,19 +1,14 @@
 ---
 name: re0-import
-description: "Land handed-over material of any shape (a note, a link, a dump, a correction) in the document of an existing knowledge base that owns it: read the base's own routing documents first, edit in each document's own grammar, hash files before writing, and report what cannot be placed instead of guessing. User-invoked. Not for researching the subject or designing a new structure."
+description: "Use when supplied notes, links, dumps or corrections need placement in an existing knowledge base."
 disable-model-invocation: true
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# re0-import
+
+## Overview
 
 Land handed-over material in the document of an existing knowledge base that owns it, by rules read from that base.
 
@@ -30,6 +25,19 @@ The skill is user-invoked because landing material in a base is a deliberate hum
 Phases 1 to 4 run in order. No destination is named before phase 1 completes, and no byte is written before phase 4; a dry run (phase 5) runs phases 1 to 3 and skips phase 4.
 
 1. **Read the map.** Find the target's routing documents: the agent-facing map at its root and the map at each tier. Extract each tier's definition with the test that separates it from the others, the ownership rows saying which document owns which subject, and any stated anti-pattern. This is the candidate tier list; a run that skips it is guessing at a structure it never read.
+2. **Classify.** Follow [workflow step 2 details](#workflow-step-2).
+
+3. **Place.** For each claim, name the owning document and quote the phase 1 rule that puts it there; a placement with no quoted rule is not a placement. Apply the [confidence floor](references/grammars.md#confidence-floor) and write nothing below it. Create a new file only when the run can state why no existing tier holds the claim, and emit that reason. When a claim's subject already lives in two or more documents of the base, report the scatter and invoke sibling subskill `imsight-paperthin->ssotize` (load `../ssotize/SKILL-MAIN.md`); do not add a third copy. When the human wants a claim checked before it lands, invoke sibling subskill `imsight-paperthin->factchk` (load `../factchk/SKILL-MAIN.md`); this skill itself never researches.
+4. **Write.** Before the first byte changes, from this subskill's folder (`<imsight-paperthin-dir>/subskills/re0-import`), run `node scripts/guard.mjs <target-root> <files-to-edit...> [--create <new-file>]... --json` (exit 3 when a path is refused): it returns each file's SHA-256 and the refused paths with reasons. Edit each document in the grammar it already uses, per [the grammars reference](references/grammars.md), then emit the [result block](references/grammars.md#result-block): **Touched** (file and pre-edit SHA-256), **Placed** (claim, destination, quoted rule), **Unplaced** (claim, rejected candidates, reason each failed), **Created** (new file, reason no tier holds it). All four fields are written every run, empty ones included.
+5. **Dry run.** When the human asks for one, emit the claim list and the result block and edit nothing.
+6. **Stop.** The diff and the result block go to the human, who decides whether the change is committed. Any claim under the confidence floor stays unplaced for the human to route by hand. When the owning document has drifted beyond the one claim being landed, invoke sibling subskill `imsight-paperthin->re0` (load `../re0/SKILL-MAIN.md`) after the import, as a separate pass.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 2
+
 2. **Classify.** Give the material one of four shapes:
    - **new information**: a subject the target does not carry yet;
    - **a correction**: it contradicts the headline of a live line whose evidence still stands;
@@ -37,10 +45,6 @@ Phases 1 to 4 run in order. No destination is named before phase 1 completes, an
    - **a raw dump**: several separable claims in one body.
 
    Split a dump into claims before scoring any destination and route each independently; a claim still carrying two grammars after the split is two claims. Emit the claim list. Material that is one whole item (a skill, module, script or doc section) rather than a set of claims is not a fifth shape: when its fit in the base is in question, invoke sibling subskill `imsight-paperthin->scopechk` (load `../scopechk/SKILL-MAIN.md`) before placing it, and place it whole only where that verdict allows.
-3. **Place.** For each claim, name the owning document and quote the phase 1 rule that puts it there; a placement with no quoted rule is not a placement. Apply the [confidence floor](references/grammars.md#confidence-floor) and write nothing below it. Create a new file only when the run can state why no existing tier holds the claim, and emit that reason. When a claim's subject already lives in two or more documents of the base, report the scatter and invoke sibling subskill `imsight-paperthin->ssotize` (load `../ssotize/SKILL-MAIN.md`); do not add a third copy. When the human wants a claim checked before it lands, invoke sibling subskill `imsight-paperthin->factchk` (load `../factchk/SKILL-MAIN.md`); this skill itself never researches.
-4. **Write.** Before the first byte changes, from this subskill's folder (`<imsight-paperthin-dir>/subskills/re0-import`), run `node scripts/guard.mjs <target-root> <files-to-edit...> [--create <new-file>]... --json` (exit 3 when a path is refused): it returns each file's SHA-256 and the refused paths with reasons. Edit each document in the grammar it already uses, per [the grammars reference](references/grammars.md), then emit the [result block](references/grammars.md#result-block): **Touched** (file and pre-edit SHA-256), **Placed** (claim, destination, quoted rule), **Unplaced** (claim, rejected candidates, reason each failed), **Created** (new file, reason no tier holds it). All four fields are written every run, empty ones included.
-5. **Dry run.** When the human asks for one, emit the claim list and the result block and edit nothing.
-6. **Stop.** The diff and the result block go to the human, who decides whether the change is committed. Any claim under the confidence floor stays unplaced for the human to route by hand. When the owning document has drifted beyond the one claim being landed, invoke sibling subskill `imsight-paperthin->re0` (load `../re0/SKILL-MAIN.md`) after the import, as a separate pass.
 
 ## Rules
 
@@ -67,3 +71,7 @@ Before finishing, confirm:
 4. No new file exists without its stated reason.
 5. The target's version control status shows only the modifications the result block names; any refused path appears as an unplaced claim.
 6. Read the diff as a person would: each entry matches the template its neighbours use, the run's own reading stays in the field that holds it, a dump whose claims had different grammars landed in more than one place, every filled field asserts only an act the run performed, and each sentence the run wrote about its own reading is checked against the material (one already there was transcribed, and the entry says so).
+
+## Guardrails
+
+- DO NOT invent a knowledge-base tier or placement rule absent from the target's own sources.

@@ -1,18 +1,13 @@
 ---
 name: shower
-description: "Cold-read the artifact you're focused on from a fresh, zero-context sub-session to confirm it stands on its own: a shower-thought reset for accumulated session bias. Use when a long session has worn away your fresh eyes and you can no longer tell whether the artifact in focus is clear to someone with no prior context; before a handoff, publish, or merge; or when you want a clean-room comprehension smoke test. Spawns a separate context-free reviewer; it diagnoses, it does not fix."
+description: "Use when an artifact needs an independent cold read to reveal gaps hidden by the authoring conversation."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# shower
+
+## Overview
 
 Have a reader outside the session check whether the artifact stands on its own.
 
@@ -31,6 +26,8 @@ A long session makes it hard to notice what the artifact leaves unsaid. A separa
 4. Compare its blind understanding with the private intent from step 1. Treat every mismatch as an artifact defect, not a reader error.
 5. Report defects and concrete fixes in order of how badly they block a fresh reader.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - The read must come from a separate, context-free sub-session. Never substitute self-assessment in the author session; its context cannot be unseen.
@@ -46,3 +43,7 @@ Before finishing:
 
 1. The read came from a fresh sub-session blind to your intent.
 2. Report the verdict (stands on its own / minor gaps / needs work) and hand the fixes to the main session.
+
+## Guardrails
+
+- DO NOT give the cold reader the prior conversation or the intended answer.

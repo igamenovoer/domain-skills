@@ -1,19 +1,14 @@
 ---
 name: re0-plan
-description: "Open a paperthin iteration's casebook before re0-loop's first turn, seeded with real content the moment the folder exists, never an empty directory. User-invoked, paperthin-only: assumes the full skill package installed. Run when opening a new build cycle in this repo."
+description: "Use when the user explicitly requests a new iteration plan before a build-and-verification cycle."
 disable-model-invocation: true
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# re0-plan
+
+## Overview
 
 Open `.re0/iteration/active/<version>-<workname>/` and write into it in the same motion, before a single line of `re0-loop`'s cycle runs.
 
@@ -32,6 +27,8 @@ A written thesis, gate list, and step plan keep a cycle from drifting toward its
 5. Add the cycle's entry to the repository root's `TODO.local.md`, linking the folder's path.
 6. Keep reference material flat as `REF-<topic>.local.md`; promote to a `refs/` subfolder only once it multiplies past a couple of files.
 7. For an `active/` cycle, hand off by invoking sibling subskill `imsight-paperthin->re0-loop` (load `../re0-loop/SKILL-MAIN.md`); a `planned/` cycle stops here. Do not call it with `re0-work` here: a from-scratch restart is `re0-loop`'s mid-cycle call, surfaced by `nba` when warranted, never a setup step.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
 
 ## Rules
 
@@ -52,3 +49,7 @@ Before finishing:
 3. Lightweight path: `RETRO.local.md` is seeded with the task and reason, one paragraph.
 4. Reference material stayed flat unless it earned a `refs/` subfolder.
 5. Report which path was taken and why.
+
+## Guardrails
+
+- DO NOT start the build cycle before its planning and approval gates are complete.

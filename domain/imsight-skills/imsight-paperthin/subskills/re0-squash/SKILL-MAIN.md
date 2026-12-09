@@ -1,19 +1,14 @@
 ---
 name: re0-squash
-description: "Republish a GitHub repository as one signed commit: squash its whole history into one commit with the same tree, then delete the remote and recreate it under the same name and settings, because a force push leaves the old commits reachable by hash, in forks and in pull requests. User-invoked, and the deletion cannot be undone."
+description: "Use when the user explicitly requests replacing the full repository history and recreating its remote."
 disable-model-invocation: true
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# re0-squash
+
+## Overview
 
 Squash one repository's history into one signed commit with the same tree, then delete its GitHub remote, recreate it with the settings the script records (step 4) and push that one commit.
 
@@ -38,9 +33,27 @@ The inputs are a clean checkout on the default branch, the commit message the hu
 Each prints one JSON object. Exit codes: 0 done (audit: no blockers; republish: pushed head matches and no setting drifted); 1 refused or failed (dirty tree, detached HEAD, wrong --confirm, unaccepted blockers, more than one commit, a git or gh call that failed, a pushed head that differs, or a restored setting that drifted); 2 usage; 3 audit found blockers.
 
 1. **Audit.** Run `node scripts/squash.mjs audit [--repo <owner/name>]` on the checkout. Its JSON lists the local state (`local`), every remote item the delete takes (`remote`), the settings republish will restore (`settings`), `blockers` and `notes`. Read every blocker; a remote list gh cannot read is one, since its loss cannot be ruled out. A public fork keeps the old commits after the delete and is out of this skill's reach. **Stop: the human decides.** Brief the human on each blocker, and they accept or decline each loss; one declined loss ends the run here, with nothing squashed. A request to squash is not acceptance of a loss nobody has seen.
-2. **Write the message.** When the human wants the squash message to follow the repository's commit standard from an existing message, tell the human to run `imsight-paperthin->re0-git` before this step; it is user-invoked, so this skill never calls it. Read the repository's documented commit convention and its log first. Write one subject naming what the repository is, a blank line, then one `-` bullet per durable capability on a single unwrapped line saying what it does now. Leave out process history, reverts and renames, which the squash is meant to drop, and any co-author trailer. **Stop: the human decides.** Show the human the message before squashing, and squash only once they approve it; then save the approved message to a file.
+2. **Write the message.** Follow [workflow step 2 details](#workflow-step-2).
+
 3. **Squash.** Run `node scripts/squash.mjs squash --message-file <file> [--bundle <path>]` on the clean checkout. It writes the old history to a verified bundle (in the home folder unless --bundle names a path), the only copy you hold once the remote is gone, and replaces the branch with one commit of the same tree, signed and dated now; its JSON gives the old tip (`old`), the new commit (`new`), `commits`, `signature` and `bundle`. Stop unless `commits` is 1 and `signature` is `G`: the script does not check the signature, and an unsigned or multi-commit result must not be republished.
+4. **Republish. This step deletes the GitHub repository, and the deletion cannot be undone.** Follow [workflow step 4 details](#workflow-step-4).
+
+5. **Close.** Follow [workflow step 5 details](#workflow-step-5).
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 2
+
+2. **Write the message.** When the human wants the squash message to follow the repository's commit standard from an existing message, tell the human to run `imsight-paperthin->re0-git` before this step; it is user-invoked, so this skill never calls it. Read the repository's documented commit convention and its log first. Write one subject naming what the repository is, a blank line, then one `-` bullet per durable capability on a single unwrapped line saying what it does now. Leave out process history, reverts and renames, which the squash is meant to drop, and any co-author trailer. **Stop: the human decides.** Show the human the message before squashing, and squash only once they approve it; then save the approved message to a file.
+
+### Workflow step 4
+
 4. **Republish. This step deletes the GitHub repository, and the deletion cannot be undone.** Every remote item the audit listed goes with it, and from here the bundle from step 3 is the only copy of the old history you hold; forks and other clones still carry it, outside this skill's reach. **Stop: the human decides.** Delete only on an explicit request from the human naming this repository's owner/name in this conversation. To confirm the human's reading of which repository and which losses before the delete, invoke sibling subskill `imsight-paperthin->readback` (load `../readback/SKILL-MAIN.md`) on the owner/name and the list of accepted losses, and delete only once the human confirms that restatement. Run `node scripts/squash.mjs audit` once more and compare its blockers with the ones the human accepted, since republish re-audits but with --accept-loss lets a new blocker pass unreported; a new one goes back to the human. Then run `node scripts/squash.mjs republish --confirm <owner/name> [--accept-loss] [--repo <owner/name>]`, with --confirm repeating owner/name exactly and --accept-loss only when the human accepted every blocker. It audits again, deletes and recreates the repository, restores the recorded settings and pushes the one commit as the default branch; its JSON gives the pushed head (`pushed`), `matchesLocal`, the settings that drifted (`settingsDrift`), what was not restored (`notRestored`) and `ok`.
+
+### Workflow step 5
+
 5. **Close.** Watch the first CI run; if it fails or never starts, report that with its log and treat the republish as incomplete. Tell the human where the bundle is, that it is the only copy of the old history they hold and that it stays until they delete it; that secrets, variables, webhooks, rulesets, deploy keys and collaborators were not restored and must be recreated by hand if kept; and that every other clone must `git fetch` and `git reset --hard origin/<branch>` before it can push again.
 
 When the audit shows blockers the human does not accept, or the human declines at any stop, nothing is squashed or deleted: report the audit and stop. That is a successful run.
@@ -60,3 +73,7 @@ When the audit shows blockers the human does not accept, or the human declines a
 3. The bundle exists and verifies (`git bundle verify <bundle>`).
 4. The republish output shows `matchesLocal` true, `settingsDrift` empty, `ok` true, and the first CI run passed.
 5. The human was told the bundle path, what was not restored, and how other clones recover.
+
+## Guardrails
+
+- DO NOT replace history or the remote before the full-loss audit and explicit approvals succeed.

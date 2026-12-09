@@ -2,16 +2,7 @@
 name: coding-agent
 description: Use when an Imsight dev-box task configures Codex CLI, third-party Codex providers, Claude Code launchers for Kimi, GAC, OpenLux, or DeepSeek, Reasonix YOLO launchers, Antigravity CLI launchers for OpenLux, Gemini CLI launchers for OpenLux with arbitrary (including unadvertised) relay model ids, Kimi Code OpenLux Gemini provider configuration including thinking-effort setup, Kimi Code OpenLux OpenAI-compatible GPT provider configuration with discovery-driven model selection and thinking-effort setup, Kimi Code DeepSeek provider configuration including thinking-effort setup, generic Kimi Code provider and model registration for newly released or unadvertised models including managed-entry override and derived-model effort rules, Kimi Code CLI multi-credential launchers with an isolated KIMI_CODE_HOME, or the Kimi Code account manager that deploys isolated homes into project-scope homes.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Coding Agent Setup
@@ -37,26 +28,26 @@ If the task does not map cleanly to these steps, use the native planning tool to
 
 ## Subcommands
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `codex-cli-setup` | Configure Imsight-preferred Codex CLI behavior. | `references/codex-cli-setup.md` |
-| `codex-cli-3rd-party` | Configure Codex CLI for third-party OpenAI-compatible APIs. | `references/codex-cli-3rd-party.md` |
-| `codex-gac-launcher` | Create or repair `codex-gac` or `codex-gac-<suffix>` with a separate GAC profile in the normal Codex home and an embedded key while leaving plain `codex` official. | `references/codex-gac-launcher.md` |
-| `codex-openlux-launcher` | Create or repair `codex-openlux` or `codex-openlux-<suffix>` with a separate OpenLux profile in the normal Codex home and an embedded key while leaving plain `codex` official. | `references/codex-openlux-launcher.md` |
-| `claude-kimi-launcher` | Create or repair `claude-kimi` or `claude-kimi-<suffix>`, including Kimi Coding Plan thinking effort. | `references/claude-kimi-launcher.md` |
-| `claude-gac-launcher` | Create or repair `claude-gac` or `claude-gac-<suffix>` with the endpoint and key embedded, without Claude JSON changes. | `references/claude-gac-launcher.md` |
-| `claude-openlux-launcher` | Create or repair `claude-openlux` or `claude-openlux-<suffix>`, replacing the retired Yunwu relay. | `references/claude-openlux-launcher.md` |
-| `claude-deepseek-launcher` | Create or repair `claude-deepseek` or `claude-deepseek-<suffix>` with selectable Flash and Pro models, Flash by default, and explicit thinking-effort behavior. | `references/claude-deepseek-launcher.md` |
-| `reasonix-skip-all-launcher` | Create or repair `reasonix-skip-all` or `reasonix-skip-all-<suffix>` with YOLO sessions and inherited stderr. | `references/reasonix-skip-all-launcher.md` |
-| `agy-openlux-launcher` | Create or repair a Windows, Linux, or macOS Antigravity launcher named `agy-openlux` or `agy-openlux-<suffix>` that uses OpenLux without changing plain `agy`. | `references/agy-openlux-launcher.md` |
-| `gemini-openlux-launcher` | Create or repair `gemini-openlux` or `gemini-openlux-<suffix>` with an isolated home and arbitrary relay model ids, including models OpenLux serves but does not advertise, while leaving plain `gemini` on OAuth. | `references/gemini-openlux-launcher.md` |
-| `kimi-openlux-gemini-provider` | Add OpenLux's Gemini-native provider and `gemini-4-argon` model to a Kimi Code home, including thinking-effort settings, without changing the default Kimi route. | `references/kimi-openlux-gemini-provider.md` |
-| `kimi-openlux-gpt-provider` | Add OpenLux's OpenAI-compatible provider and a user-specified or explicitly requested Codex-supported GPT model set to a Kimi Code home, including discovery-driven model selection and thinking-effort settings, without changing the default Kimi route. | `references/kimi-openlux-gpt-provider.md` |
-| `kimi-deepseek-provider` | Add DeepSeek's official OpenAI-compatible provider and `deepseek-flash` to a Kimi Code home with API-key authentication, catalog-derived context and output limits, and `max` thinking effort by default, without changing the default Kimi route. | `references/kimi-deepseek-provider.md` |
-| `kimi-code-model-registration` | Register any provider or model in a Kimi Code home — including newly released, unreleased, or unadvertised ids — through the generic discovery, ownership, and effort procedure, with the provider-specific pages as dated worked examples. | `references/kimi-code-model-registration.md` |
-| `kimi-multi-credential` | Create Kimi Code CLI launchers named `kimi-<suffix>`, each with an isolated OAuth credential home and `--auto` startup default unless no-auto mode is explicitly requested. | `references/kimi-multi-credential.md` |
-| `create-kimi-manager` | Deploy or repair the `kimi-project.py` Kimi Code account manager (invoked through the `kimi-project.sh` launcher): plant independent OAuth auth sessions (identified per login by `(user_id, device_id)`, so same-account logins stay distinct) from isolated homes into project-scope homes, merging `config.toml` key-wise so project-only settings survive session swaps, manage session aliases and private slots, audit per-session credential freshness live, rescue fresher copies back to slots holding the same session, collect the freshest copy back to a seat on demand, return sessions home on `undeploy`, and back up or restore a home's auth state. | `references/create-kimi-manager.md` |
-| `help` | Explain this subskill and list its commands. | This entrypoint |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `codex-cli-setup` | How do I configure Codex CLI for this development environment? | Configure Imsight-preferred Codex CLI behavior. | `references/codex-cli-setup.md` |
+| `codex-cli-3rd-party` | How do I connect Codex CLI to a third-party API? | Configure Codex CLI for third-party OpenAI-compatible APIs. | `references/codex-cli-3rd-party.md` |
+| `codex-gac-launcher` | How do I create a separate GAC launcher for Codex? | Create or repair `codex-gac` or `codex-gac-<suffix>` with a separate GAC profile in the normal Codex home and an embedded key while leaving plain `codex` official. | `references/codex-gac-launcher.md` |
+| `codex-openlux-launcher` | How do I create a separate OpenLux launcher for Codex? | Create or repair `codex-openlux` or `codex-openlux-<suffix>` with a separate OpenLux profile in the normal Codex home and an embedded key while leaving plain `codex` official. | `references/codex-openlux-launcher.md` |
+| `claude-kimi-launcher` | How do I run Claude Code with Kimi credentials? | Create or repair `claude-kimi` or `claude-kimi-<suffix>`, including Kimi Coding Plan thinking effort. | `references/claude-kimi-launcher.md` |
+| `claude-gac-launcher` | How do I run Claude Code through GAC? | Create or repair `claude-gac` or `claude-gac-<suffix>` with the endpoint and key embedded, without Claude JSON changes. | `references/claude-gac-launcher.md` |
+| `claude-openlux-launcher` | How do I run Claude Code through OpenLux? | Create or repair `claude-openlux` or `claude-openlux-<suffix>`, replacing the retired Yunwu relay. | `references/claude-openlux-launcher.md` |
+| `claude-deepseek-launcher` | How do I run Claude Code with a selected DeepSeek model? | Create or repair `claude-deepseek` or `claude-deepseek-<suffix>` with selectable Flash and Pro models, Flash by default, and explicit thinking-effort behavior. | `references/claude-deepseek-launcher.md` |
+| `reasonix-skip-all-launcher` | How do I prepare the requested unattended Reasonix launcher? | Create or repair `reasonix-skip-all` or `reasonix-skip-all-<suffix>` with YOLO sessions and inherited stderr. | `references/reasonix-skip-all-launcher.md` |
+| `agy-openlux-launcher` | How do I create a separate OpenLux launcher for Antigravity? | Create or repair a Windows, Linux, or macOS Antigravity launcher named `agy-openlux` or `agy-openlux-<suffix>` that uses OpenLux without changing plain `agy`. | `references/agy-openlux-launcher.md` |
+| `gemini-openlux-launcher` | How do I run the requested OpenLux model through Gemini CLI? | Create or repair `gemini-openlux` or `gemini-openlux-<suffix>` with an isolated home and arbitrary relay model ids, including models OpenLux serves but does not advertise, while leaving plain `gemini` on OAuth. | `references/gemini-openlux-launcher.md` |
+| `kimi-openlux-gemini-provider` | How do I add an OpenLux Gemini provider to Kimi Code? | Add OpenLux's Gemini-native provider and `gemini-4-argon` model to a Kimi Code home, including thinking-effort settings, without changing the default Kimi route. | `references/kimi-openlux-gemini-provider.md` |
+| `kimi-openlux-gpt-provider` | How do I add an OpenLux GPT provider to Kimi Code? | Add OpenLux's OpenAI-compatible provider and a user-specified or explicitly requested Codex-supported GPT model set to a Kimi Code home, including discovery-driven model selection and thinking-effort settings, without changing the default Kimi route. | `references/kimi-openlux-gpt-provider.md` |
+| `kimi-deepseek-provider` | How do I add the official DeepSeek provider to Kimi Code? | Add DeepSeek's official OpenAI-compatible provider and `deepseek-flash` to a Kimi Code home with API-key authentication, catalog-derived context and output limits, and `max` thinking effort by default, without changing the default Kimi route. | `references/kimi-deepseek-provider.md` |
+| `kimi-code-model-registration` | How do I register the requested provider or model in Kimi Code? | Register any provider or model in a Kimi Code home — including newly released, unreleased, or unadvertised ids — through the generic discovery, ownership, and effort procedure, with the provider-specific pages as dated worked examples. | `references/kimi-code-model-registration.md` |
+| `kimi-multi-credential` | How do I launch Kimi Code with separate credential homes? | Create Kimi Code CLI launchers named `kimi-<suffix>`, each with an isolated OAuth credential home and `--auto` startup default unless no-auto mode is explicitly requested. | `references/kimi-multi-credential.md` |
+| `create-kimi-manager` | How do I manage isolated Kimi account sessions for a project? | Deploy or repair the `kimi-project.py` Kimi Code account manager (invoked through the `kimi-project.sh` launcher): plant independent OAuth auth sessions (identified per login by `(user_id, device_id)`, so same-account logins stay distinct) from isolated homes into project-scope homes, merging `config.toml` key-wise so project-only settings survive session swaps, manage session aliases and private slots, audit per-session credential freshness live, rescue fresher copies back to slots holding the same session, collect the freshest copy back to a seat on demand, return sessions home on `undeploy`, and back up or restore a home's auth state. | `references/create-kimi-manager.md` |
+| `help` | Which operation fits this task? | Explain this subskill and list its commands. | This entrypoint |
 
 ## Resource Ownership
 

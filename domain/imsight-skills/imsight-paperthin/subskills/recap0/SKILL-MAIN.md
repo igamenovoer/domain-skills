@@ -1,18 +1,13 @@
 ---
 name: recap0
-description: "Rebuild the human's lost context on a project from live state, in plain language: what needs them, what changed, what new words mean. Use when the human returns after a gap, says they can no longer follow the project, asks what happened or what a term means, or before deciding what to do next when their mental model is stale. Read-only: it briefs, it does not act."
+description: "Use when the user returns after a gap or needs a grounded briefing on current project state and pending decisions."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# recap0
+
+## Overview
 
 Brief a human who lost track of a project on where it stands now, from what its files say.
 
@@ -30,12 +25,21 @@ Restore the human's understanding before the next move is decided. Long agent cy
    - **Changed while you were away**: outcomes, not process (a replaced scoring rule, not "ran three analysis passes").
    - **Against the goal**, only when step 3 applied: one line per goal item with its standing and the record behind it, gaps first.
    - **New words**: every term coined or repurposed since the human's last touch, one line each, with where it lives. Skip terms the human already used themselves.
+5. **Write every line for a reader who was not there.** Follow [workflow step 5 details](#workflow-step-5).
+
+6. **Fit one screen.** The default briefing is one screen or less and ends with an offer to expand each section, rather than expanding everything. A question about one term or one event takes that answer alone, sourced the same way.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 5
+
 5. **Write every line for a reader who was not there.**
    - Explain each project-specific term in plain language inline on its first use, even when New words also lists it.
    - Name a thing by what it is. A label coined only inside the run (a branch nickname, a phase or criterion id) gives way to what it stands for, or is marked unknown when no artifact says.
    - A decision put to the human names where each option lands: the file or system it would change, or that it changes nothing.
    - An item about work the human did not ask for opens with how it came up: the step that found it, what was found, and why it reaches past what they asked. Without that it reads as invented scope.
-6. **Fit one screen.** The default briefing is one screen or less and ends with an offer to expand each section, rather than expanding everything. A question about one term or one event takes that answer alone, sourced the same way.
 
 ## Rules
 
@@ -55,3 +59,7 @@ Before finishing:
 2. Each Needs you item is actionable without opening another file.
 3. Every claim names a checkable source (file, commit, artifact path), and every goal item's standing names the record that measured it, with its date, or says it is not measured.
 4. It fits on one screen, with expansion offered rather than delivered.
+
+## Guardrails
+
+- DO NOT report current project state from conversation memory alone.

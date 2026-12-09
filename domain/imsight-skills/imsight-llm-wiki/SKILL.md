@@ -2,16 +2,7 @@
 name: imsight-llm-wiki
 description: Use when building or maintaining a Karpathy-style LLM knowledge base inside the current project, or when deploying the bundled local web viewer for that wiki. Triggers on requests to scaffold, compile, ingest, research, collect, inventory, project, query, lint, audit, or launch an LLM Wiki.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight LLM Wiki
@@ -62,20 +53,20 @@ This skill operates on a user-provided wiki root. It does not write skill-owned 
 
 ## Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `help` | Explain this skill and list public subcommands | This entrypoint |
-| `scaffold` | Create a new LLM Wiki directory tree | `commands/scaffold.md` |
-| `compile` | Restructure wiki content and rebuild `wiki/index.md` | `commands/compile.md` |
-| `ingest` | Add a new source to `raw/` and update the wiki | `commands/ingest.md` |
-| `research` | Research a topic on the web and ingest discovered sources | `commands/research.md` |
-| `collect` | Catalog a bounded set of external artifacts | `commands/collect.md` |
-| `inventory` | Manage a backlog of ingest candidates | `commands/inventory.md` |
-| `project` | Group related outputs into a deliverable folder | `commands/project.md` |
-| `query` | Answer a question grounded in the wiki | `commands/query.md` |
-| `lint` | Run health checks and propose fixes | `commands/lint.md` |
-| `audit` | Process human feedback from `audit/` | `commands/audit.md` |
-| `deploy-viewer` | Deploy or launch the bundled web viewer | `commands/deploy-viewer.md` |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain this skill and list public subcommands | This entrypoint |
+| `scaffold` | How do I create the initial directory structure for this work? | Create a new LLM Wiki directory tree | `commands/scaffold.md` |
+| `compile` | How do I organize the wiki and refresh its index? | Restructure wiki content and rebuild `wiki/index.md` | `commands/compile.md` |
+| `ingest` | How do I add this source to the wiki? | Add a new source to `raw/` and update the wiki | `commands/ingest.md` |
+| `research` | How do I research this topic and add useful sources to the wiki? | Research a topic on the web and ingest discovered sources | `commands/research.md` |
+| `collect` | How do I catalog this bounded set of external artifacts? | Catalog a bounded set of external artifacts | `commands/collect.md` |
+| `inventory` | Which candidate sources are waiting to be ingested? | Manage a backlog of ingest candidates | `commands/inventory.md` |
+| `project` | How do I group these wiki outputs into a deliverable? | Group related outputs into a deliverable folder | `commands/project.md` |
+| `query` | What does the wiki's evidence say about this question? | Answer a question grounded in the wiki | `commands/query.md` |
+| `lint` | Which wiki health issues need attention? | Run health checks and propose fixes | `commands/lint.md` |
+| `audit` | How do I resolve the human feedback recorded for the wiki? | Process human feedback from `audit/` | `commands/audit.md` |
+| `deploy-viewer` | How do I deploy or launch the wiki viewer? | Deploy or launch the bundled web viewer | `commands/deploy-viewer.md` |
 
 ## Wiki Root Resolution
 

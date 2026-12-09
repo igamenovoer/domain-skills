@@ -1,18 +1,13 @@
 ---
 name: scopechk
-description: "Check whether an item falls inside a target's existing scope, as the target's own written sources define it; it never sets or narrows the scope of a piece of work. Use before a skill, script, module, rule, feature, doc section, or file is added to, moved into, promoted into, merged into, or upstreamed to a suite, repository, plugin, package, or document, and when someone asks whether X is in scope for Y, whether X belongs in Y, or which of several homes should own X."
+description: "Use when a proposed addition needs to be checked against a target's already-written scope."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# scopechk
+
+## Overview
 
 Check whether an item falls inside a target's existing scope before it lands there.
 
@@ -35,6 +30,8 @@ An item tends to land in whichever home is open, and once there it reads as part
    - `pending owner`: an open owner question decides the verdict; state the question and the verdict each answer would give.
 7. **Stop.** End with `Approval stop`: the proposed placement of each part, any owner questions, and a statement that nothing was moved, copied, renamed, registered, or deleted. The human who asked decides whether and where it lands.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - Criteria come only from the target's sources or, labeled `inferred`, from its current members. Taste, the author's wishes, popularity, stars, and effort saved are never criteria.
@@ -51,3 +48,7 @@ An item tends to land in whichever home is open, and once there it reads as part
 4. Every verdict other than `in scope` names its change, its homes, or its owner question.
 5. No verdict uses a worth word, and every verdict that keeps out an item the owner named shows the criterion it failed and that criterion's source.
 6. The run ends at the approval stop with nothing moved.
+
+## Guardrails
+
+- DO NOT redefine the target's scope or invent its placement criteria.

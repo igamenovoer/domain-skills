@@ -17,10 +17,10 @@ If the task does not map cleanly to these steps, use the native planning tool to
 
 ## Route Selection
 
-| Route | Upstream credential | Best for | Important limit |
-| --- | --- | --- | --- |
-| Codex OAuth | ChatGPT/Codex account | Reusing a Codex CLI subscription through an OpenAI-compatible API | Quota, model catalog, and service-tier entitlement follow the ChatGPT plan |
-| OpenAI API key | OpenAI API key | Stable API billing with documented tier fields | Separate billing and account; not the same as the Codex subscription |
+| Route | Question it answers | Upstream credential | Best for | Important limit |
+| --- | --- | --- | --- | --- |
+| Codex OAuth | How can I reuse a Codex subscription through an API? | ChatGPT/Codex account | Reusing a Codex CLI subscription through an OpenAI-compatible API | Quota, model catalog, and service-tier entitlement follow the ChatGPT plan |
+| OpenAI API key | How can I use the API with OpenAI billing credentials? | OpenAI API key | Stable API billing with documented tier fields | Separate billing and account; not the same as the Codex subscription |
 
 Choose the route from the credential the user actually owns. Do not convert an API-key task into an OAuth task or the reverse; quota, billing, and terms differ.
 

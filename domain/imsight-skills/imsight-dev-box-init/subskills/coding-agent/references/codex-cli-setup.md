@@ -1,15 +1,6 @@
 ---
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Codex CLI Setup
@@ -33,12 +24,12 @@ Every custom Codex launcher created through this reference must inject `--danger
 
 Terminal invocation of `imsight-dev-box-init->coding-agent->codex-cli-setup()` lists these child commands. For example, invoke `imsight-dev-box-init->coding-agent->codex-cli-setup()->disable-codex-apps()` to disable Codex apps globally.
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `configure-context-window` | Inspect and adjust Codex CLI context and auto-compaction limits globally, by profile, or for one invocation | [Subcommand: configure-context-window](#subcommand-configure-context-window) |
-| `disable-codex-apps` | Disable Codex CLI apps and app/MCP exposure globally, then clear app metadata caches | [Subcommand: disable-codex-apps](#subcommand-disable-codex-apps) |
-| `disable-codex-plugins` | Disable Codex CLI plugin loading globally and optionally remove requested marketplace plugins | [Subcommand: disable-codex-plugins](#subcommand-disable-codex-plugins) |
-| `install-skip-all-launcher` | Install `codex-skip-all` and `codex-skip-all-large-ctx` full-trust launchers with `CODEX_HOME`-aware credential isolation | [Subcommand: install-skip-all-launcher](#subcommand-install-skip-all-launcher) |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `configure-context-window` | How do I configure Codex context and compaction limits? | Inspect and adjust Codex CLI context and auto-compaction limits globally, by profile, or for one invocation | [Subcommand: configure-context-window](#subcommand-configure-context-window) |
+| `disable-codex-apps` | How do I disable Codex apps and clear their cached metadata? | Disable Codex CLI apps and app/MCP exposure globally, then clear app metadata caches | [Subcommand: disable-codex-apps](#subcommand-disable-codex-apps) |
+| `disable-codex-plugins` | How do I disable Codex plugin loading? | Disable Codex CLI plugin loading globally and optionally remove requested marketplace plugins | [Subcommand: disable-codex-plugins](#subcommand-disable-codex-plugins) |
+| `install-skip-all-launcher` | How do I install the requested full-trust Codex launcher? | Install `codex-skip-all` and `codex-skip-all-large-ctx` full-trust launchers with `CODEX_HOME`-aware credential isolation | [Subcommand: install-skip-all-launcher](#subcommand-install-skip-all-launcher) |
 
 ## Subcommand: configure-context-window
 

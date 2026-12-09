@@ -1,18 +1,13 @@
 ---
 name: sip
-description: "After you create or change an artifact or skill, taste-test it with our own skills instead of trusting your in-session judgment. Use right after writing or editing anything, before calling it done, committing, or handing it off."
+description: "Use when a newly created or modified artifact needs the applicable closing verification passes before handoff."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# sip
+
+## Overview
 
 Taste-test what you just made with this suite's own clarity and truth checks before you call it done.
 
@@ -31,6 +26,8 @@ Run the steps in this order.
 5. **Tidy.** Invoke sibling subskill `imsight-paperthin->re0` (load `../re0/SKILL-MAIN.md`) on the changed docs so they read as a clean v0 with no traces of patching.
 6. **Apply and hand over.** You return the findings to the author session, which applies each one or defers it with a reason, then hands the artifact over.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - Use the named skills; never reimplement their checks inline. `shower` covers clarity, `factchk` and `mandela` truth, `ssotize` single source of truth, `detool` portability claims, and `re0` cleanup.
@@ -48,3 +45,7 @@ Before handing over, confirm:
 1. The relevant skills actually ran on the change; an informal look does not count.
 2. The author session applied each finding, or deferred it on purpose with a stated reason.
 3. Either the artifact changed as a result (a diff exists), or every check that ran found nothing and every skipped skill has a stated reason; in that case the artifact is handed over unchanged with that list.
+
+## Guardrails
+
+- DO NOT stage, commit or push during the closing verification pass.

@@ -1,18 +1,13 @@
 ---
 name: ssotize
-description: "Audit and consolidate a fact that's scattered across places into one canonical source, after approval, and replace the rest with references. Use when asked to find duplication, check consistency, locate the source of truth, deduplicate, consolidate, unify, or establish SSOT across artifacts or platforms. Starts read-only, reports the map and plan, then mutates only after explicit approval."
+description: "Use when a fact, rule or specification is duplicated or drifting across several artifacts."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# ssotize
+
+## Overview
 
 Find every copy of one scattered fact, consolidate it into one canonical home after approval, and replace the rest with references.
 
@@ -40,6 +35,8 @@ The skill starts as a read-only audit that names the truth, finds every copy, ch
 11. **Replace each duplicate with a live reference.** Docs use a link, a "see <home>", a quote with link, or a transclude where supported; code imports, sources, or includes the shared home; config reads the one maintained file.
 12. **Remove the now-redundant copies.** Where removal would orphan a reader, leave a one-line pointer instead of deleting outright.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - Mtime is a staleness gate for the audit, never a rule for choosing the canonical home: never newest wins.
@@ -62,3 +59,7 @@ Before finishing, confirm:
 4. No unique detail was lost and nothing is orphaned.
 5. Contradictions are reconciled to one value, not left duplicated, or the report names each one still waiting on a human decision.
 6. The final report states what was consolidated, where the canonical home is, what was only audited, and what still needs a human decision.
+
+## Guardrails
+
+- DO NOT replace or remove copies before the required canonical-home decision and approval.

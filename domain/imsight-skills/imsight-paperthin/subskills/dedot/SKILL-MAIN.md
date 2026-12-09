@@ -1,19 +1,14 @@
 ---
 name: dedot
 disable-model-invocation: true
-description: "Review the middle dots (U+00B7) in a Korean passage, field, section, file or folder the writer names, and propose a per-dot replacement for an open list or a name joined to a qualifier, keeping every legitimate or protected dot and leaving the text unedited."
+description: "Use when the user explicitly requests a review of middle-dot usage in a named Korean text scope."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# dedot
+
+## Overview
 
 Review the middle dots in Korean text the writer names, one verdict per dot, and propose a replacement only where a dot strings together an open list or joins a name to a qualifier.
 
@@ -45,6 +40,22 @@ Two answers from the National Institute of Korean Language's online Q&A, 온라�
 
 1. A set closed under one criterion: the items are the whole set. The sentence may close it by stating the count (세 과목인 국어·영어·수학), or common knowledge closes it with no criterion stated (동·서·남·북, 12 months, the days of a week, the four seasons). Keep a commonly closed set without asking.
 2. Paired phrases: two words read as one pair or opposite (남·녀, 노·사, 여·야, 수입·수출).
+3. Follow [workflow step 3 details](#workflow-step-3).
+
+1. One opening line with the counts in dots: in-scope U+00B7 total, how many to change, kept, excluded as protected, and undecided, summing to the total. Digit and date dots are in the total; look-alikes and out-of-scope dots are not.
+2. The proposals.
+3. The questions, each with no replacement.
+4. Kept dots with their role and excluded dots with their protected category, each with line and span.
+5. The basis line from Evidence, and that the file was not changed.
+
+Give each dot one verdict; an answer that offers both a change and a keep for one dot is weaker than either. When nothing needs to change, say so plainly and propose nothing. The review says nothing about anything except middle dots: no notes on spelling, spacing, grammar, dates, wording or other punctuation, not even as an out-of-scope aside. That silence belongs to the review alone; any other task covers everything it asks for.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 3
+
 3. An element shared between words, written once: 출·퇴근 (출근, 퇴근), 국·공립, 장·단점.
 
 Closure is judged by meaning, never by how many dots there are: a two-item list can be open and a five-item list closed.
@@ -80,14 +91,6 @@ For an open list, choose a replacement that fits its context.
 
 Write to the writer in their language, about their text:
 
-1. One opening line with the counts in dots: in-scope U+00B7 total, how many to change, kept, excluded as protected, and undecided, summing to the total. Digit and date dots are in the total; look-alikes and out-of-scope dots are not.
-2. The proposals.
-3. The questions, each with no replacement.
-4. Kept dots with their role and excluded dots with their protected category, each with line and span.
-5. The basis line from Evidence, and that the file was not changed.
-
-Give each dot one verdict; an answer that offers both a change and a keep for one dot is weaker than either. When nothing needs to change, say so plainly and propose nothing. The review says nothing about anything except middle dots: no notes on spelling, spacing, grammar, dates, wording or other punctuation, not even as an out-of-scope aside. That silence belongs to the review alone; any other task covers everything it asks for.
-
 ## Rules
 
 ### Evidence
@@ -99,3 +102,7 @@ Name both rulings, 온라인가나다 324634 and 327303, as the basis for keepin
 ## Verification
 
 Before finishing, confirm that the opening counts sum to the in-scope total, that every proposal carries its location, exact original span, proposed span and reason, with any alternative inside it, that no question carries a replacement, and that the file is unchanged unless the writer asked for the dots to be fixed directly, in which case every dot left as written is named with its reason or question. In any other task, confirm the answer carries none of the review's form.
+
+## Guardrails
+
+- DO NOT edit the user's text during this review.

@@ -2,16 +2,7 @@
 name: realwork-project-mgr
 description: Use when a functional checkout needs initialization, structure, acquisition controls, agent usage guidance, product release, or temporary in-repo Git worktrees for standalone parallel development; metaproj workspaces and attached realwork submodules belong to the meta manager.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Realwork Project Manager
@@ -32,19 +23,19 @@ If the request does not match one command, use the native planning tool to combi
 
 ## Subcommands
 
-| Subcommand | Use for | Detail |
-| --- | --- | --- |
-| `structure-project` | Create missing default functional directories, source, tests, metadata and usage guidance while preserving existing directories. | [structure-project.md](commands/structure-project.md) |
-| `init-pixi-project` | Explicitly provision a standalone functional Python checkout with Pixi; attached checkouts use meta instead. | [init-pixi-project.md](commands/init-pixi-project.md) |
-| `setup-external-ref-dir` | Maintain functional model/dataset/source acquisition controls without committing payloads. | [setup-external-ref-dir.md](commands/setup-external-ref-dir.md) |
-| `setup-project-rules` | Select relevant agent rules and place them at the correct owner. | [setup-project-rules.md](commands/setup-project-rules.md) |
-| `declare-universal-rules` | Apply the bundled rule set with explicit development-versus-usage ownership. | [declare-universal-rules.md](commands/declare-universal-rules.md) |
-| `create-in-repo-worktree` | Create a temporary clean Git worktree inside a standalone realwork repository and link eligible local state. | [create-in-repo-worktree.md](commands/create-in-repo-worktree.md) |
-| `impl-in-repo-worktree` | Implement and verify one change on a fresh isolated branch in a temporary in-repo worktree of a standalone realwork repository. | [impl-in-repo-worktree.md](commands/impl-in-repo-worktree.md) |
-| `inspect-worktrees` | Report registered worktrees, lifecycle kind, branch divergence, and linked `.pixi` state without modifying them. | [inspect-worktrees.md](commands/inspect-worktrees.md) |
-| `retire-worktree` | Safely retire a temporary in-repo worktree while preserving reachable work and leaving linked target directories intact. | [retire-worktree.md](commands/retire-worktree.md) |
-| `github-release` | Prepare and publish a verified release of an explicit functional revision. | [github-release.md](commands/github-release.md) |
-| `help` | Explain these commands, topology detection, and the development-workspace boundary. | This entrypoint |
+| Subcommand | Question it answers | Use for | Detail |
+| --- | --- | --- | --- |
+| `structure-project` | How do I establish the functional project's directory structure? | Create missing default functional directories, source, tests, metadata and usage guidance while preserving existing directories. | [structure-project.md](commands/structure-project.md) |
+| `init-pixi-project` | How do I provision this standalone Python project with Pixi? | Explicitly provision a standalone functional Python checkout with Pixi; attached checkouts use meta instead. | [init-pixi-project.md](commands/init-pixi-project.md) |
+| `setup-external-ref-dir` | How do I organize external source, model and dataset acquisition? | Maintain functional model/dataset/source acquisition controls without committing payloads. | [setup-external-ref-dir.md](commands/setup-external-ref-dir.md) |
+| `setup-project-rules` | Which agent rules belong in this project's guidance? | Select relevant agent rules and place them at the correct owner. | [setup-project-rules.md](commands/setup-project-rules.md) |
+| `declare-universal-rules` | How do I place the selected shared rules at the correct project owner? | Apply the bundled rule set with explicit development-versus-usage ownership. | [declare-universal-rules.md](commands/declare-universal-rules.md) |
+| `create-in-repo-worktree` | How do I create an isolated temporary worktree for this task? | Create a temporary clean Git worktree inside a standalone realwork repository and link eligible local state. | [create-in-repo-worktree.md](commands/create-in-repo-worktree.md) |
+| `impl-in-repo-worktree` | How do I implement and verify this change in an isolated worktree? | Implement and verify one change on a fresh isolated branch in a temporary in-repo worktree of a standalone realwork repository. | [impl-in-repo-worktree.md](commands/impl-in-repo-worktree.md) |
+| `inspect-worktrees` | Which worktrees exist, and how do their states differ? | Report registered worktrees, lifecycle kind, branch divergence, and linked `.pixi` state without modifying them. | [inspect-worktrees.md](commands/inspect-worktrees.md) |
+| `retire-worktree` | How do I safely retire this temporary worktree? | Safely retire a temporary in-repo worktree while preserving reachable work and leaving linked target directories intact. | [retire-worktree.md](commands/retire-worktree.md) |
+| `github-release` | How do I prepare and publish the requested functional release? | Prepare and publish a verified release of an explicit functional revision. | [github-release.md](commands/github-release.md) |
+| `help` | Which operation fits this task? | Explain these commands, topology detection, and the development-workspace boundary. | This entrypoint |
 
 `structure-project` owns the default functional directory scaffold; `init-pixi-project` applies it as part of standalone initialization. Existing same-name directories are preserved, and only `models/`, `datasets/` and `dockers/` are optional functional homes. Shared Pixi setup and `realworks/` submodule checkouts belong to `meta-project-mgr`. Temporary in-repo worktrees (`create-in-repo-worktree`, `impl-in-repo-worktree`, `inspect-worktrees`, `retire-worktree`) provide parallel isolation when a repository is a `standalone-realwork` checkout rather than a `meta-project` or `attached-realwork`.
 

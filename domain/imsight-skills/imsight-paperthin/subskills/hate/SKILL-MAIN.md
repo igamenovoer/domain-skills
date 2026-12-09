@@ -1,19 +1,14 @@
 ---
 name: hate
 disable-model-invocation: true
-description: "Attack a plan, design, or argument like you want it to fail before you commit real effort; return the single load-bearing objection and the cheapest experiment that would prove it matters, not a checklist. User-invoked on purpose: a hate-it reflex always in the agent's reach would bias it toward demolition. Weighs many failure axes but owns the synthesis to one root."
+description: "Use when the user explicitly requests an adversarial challenge to a plan, design or argument before committing effort."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# hate
+
+## Overview
 
 Attack a plan before effort goes into it and return its one load-bearing objection with the cheapest experiment that would prove it.
 
@@ -38,6 +33,8 @@ Before real effort is committed, test whether a whole plan, design, or argument 
 6. **Find the first nail**: the cheapest experiment that would falsify the load-bearing assumption the root attacks, measured by time, cost, or sample size. It must be able to kill the plan before the expensive program runs.
 7. **Return `{ root, first_nail }`**: the root as one sentence, the first nail as one experiment with its cost, and nothing list-shaped.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - Attack only; never improve the plan. Improving is a different reflex.
@@ -49,3 +46,7 @@ Before real effort is committed, test whether a whole plan, design, or argument 
 
 1. The root is load-bearing: without it the plan falls.
 2. The first nail costs less than the plan it would pre-empt.
+
+## Guardrails
+
+- DO NOT turn the adversarial review into implementation or improvement of the plan.

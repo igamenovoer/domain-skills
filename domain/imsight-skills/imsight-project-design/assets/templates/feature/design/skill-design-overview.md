@@ -31,25 +31,25 @@ This section lists the public workflows and low-level primitives the skill can r
 
 <HELPER_SUBCOMMAND_INTRO_OR_NO_HELPERS_SENTENCE>
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `<SUBCOMMAND>` | <PURPOSE> | `<DETAIL_PATH>` or this entrypoint |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `<SUBCOMMAND>` | <QUESTION_THIS_SUBCOMMAND_ANSWERS>? | <PURPOSE> | `<DETAIL_PATH>` or this entrypoint |
 
 ### Procedural Subcommands
 
 <PROCEDURAL_SUBCOMMAND_INTRO_OR_NO_PROCEDURAL_SUBCOMMANDS_SENTENCE>
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `<SUBCOMMAND>` | <PURPOSE> | `<DETAIL_PATH>` or this entrypoint |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `<SUBCOMMAND>` | <QUESTION_THIS_SUBCOMMAND_ANSWERS>? | <PURPOSE> | `<DETAIL_PATH>` or this entrypoint |
 
 ### Misc Subcommands
 
 <MISC_SUBCOMMAND_INTRO_OR_NO_MISC_SUBCOMMANDS_SENTENCE>
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `help` | Explain this skill and list public subcommands. | This entrypoint |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain this skill and list public subcommands. | This entrypoint |
 
 ## Core Workflow Diagram
 

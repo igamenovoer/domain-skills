@@ -2,16 +2,7 @@
 name: imsight-project-explore
 description: Use when explicitly invoking imsight-project-explore, routing from another Imsight skill, or handling an Imsight-scoped request to explore a project before implementation, clarify specs, behavior, scope, acceptance criteria, ambiguities, terminology, plan risks, or contradictions between docs and code. Do not use for implementation-only tasks unless exploration is requested first.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Project Explore
@@ -91,16 +82,16 @@ If the project already has an established domain language document that the user
 
 ## Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `help` | Explain this exploration skill and list its modes | This entrypoint |
-| `auto` | Let the agent choose the exploration type from the prompt, repo evidence, and highest-risk uncertainty | [commands/auto.md](commands/auto.md) |
-| `any-open-question` | Identify unresolved questions in given material, classify them by type, and route each material question to the matching non-brainstorm exploration mode | [commands/any-open-question.md](commands/any-open-question.md) |
-| `design-choice` | Clarify a design decision: features, scopes, protocols, conventions, patterns, interfaces, acceptance criteria, and tradeoffs | [commands/design-choice.md](commands/design-choice.md) |
-| `domain-language` | Resolve project-specific terms and terminology conflicts | [commands/domain-language.md](commands/domain-language.md) |
-| `review-decision` | Review existing decisions for consistency, drift, stale assumptions, and missing trade-offs | [commands/review-decision.md](commands/review-decision.md) |
-| `brainstorm` | Turn a vague idea or product concept into an approved system design before implementation | [commands/brainstorm.md](commands/brainstorm.md) |
-| `usecase-design` | Create use cases from project context, or clarify and refine existing use cases against system design and domain language | [commands/usecase-design.md](commands/usecase-design.md) |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain this exploration skill and list its modes | This entrypoint |
+| `auto` | Which exploration method fits this uncertainty? | Let the agent choose the exploration type from the prompt, repo evidence, and highest-risk uncertainty | [commands/auto.md](commands/auto.md) |
+| `any-open-question` | Which unresolved questions need exploration, and through which routes? | Identify unresolved questions in given material, classify them by type, and route each material question to the matching non-brainstorm exploration mode | [commands/any-open-question.md](commands/any-open-question.md) |
+| `design-choice` | Which design choice best fits the requirements and tradeoffs? | Clarify a design decision: features, scopes, protocols, conventions, patterns, interfaces, acceptance criteria, and tradeoffs | [commands/design-choice.md](commands/design-choice.md) |
+| `domain-language` | What do the project's terms mean, and where do they conflict? | Resolve project-specific terms and terminology conflicts | [commands/domain-language.md](commands/domain-language.md) |
+| `review-decision` | Does this existing decision still hold against current evidence? | Review existing decisions for consistency, drift, stale assumptions, and missing trade-offs | [commands/review-decision.md](commands/review-decision.md) |
+| `brainstorm` | How should this initial idea become an agreed system design? | Turn a vague idea or product concept into an approved system design before implementation | [commands/brainstorm.md](commands/brainstorm.md) |
+| `usecase-design` | How should this use case work within the system design? | Create use cases from project context, or clarify and refine existing use cases against system design and domain language | [commands/usecase-design.md](commands/usecase-design.md) |
 
 Use `auto` as the default exploration mode. In `auto`, inspect the prompt and early repo evidence, choose the most relevant exploration type, state that routing choice, and proceed into that mode's questioning loop. The routing choice itself does not require user confirmation. Any substantive product, terminology, scope, ADR, artifact, or implementation-impacting decision after routing requires user consent. Choose another mode from the user's prompt, explicit mode names, requests to find any open or unresolved questions, direct requests about feature scope, terminology, decision review, system design brainstorming, or use-case design, wording that clearly maps to one focused mode, or the agent's evidence-based routing judgment in `auto`. Combine modes only when the request naturally spans them.
 

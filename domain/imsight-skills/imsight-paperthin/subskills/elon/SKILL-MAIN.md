@@ -1,18 +1,13 @@
 ---
 name: elon
-description: "Question a set of requirements or running commitments (a plan, spec, backlog, process, rule set, or one person's goals, projects and side projects) in Musk's fixed order: make your requirements less dumb, delete the part or process, simplify or optimize, accelerate cycle time, automate. Name the goal first, give every item a named source, what it buys, what depends on it and what re-adding it costs, propose removals and deferrals, stop for approval, and never touch an externally mandated constraint. Use when a plan is about to be built as written, or when goals, commitments or side projects compete for the same time."
+description: "Use when requirements, commitments or recurring work need to be questioned before optimization or automation."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# elon
+
+## Overview
 
 Question every item in a set against the goal it serves, in Musk's five steps and their fixed order, and bring back a decision list the human approves item by item.
 
@@ -31,14 +26,33 @@ Before the first step comes the goal the set serves, because every item is judge
 1. **Pin the set.** Take the items the human named, or the scope a pipeline passed on, one row each; items that share one goal, source and verdict may share a row that names each of them, so a long portfolio stays readable at the stop. Say at the start that some removals will come back: Musk tells his teams in advance that "some of the things that we delete" will be put back in (Lex #438, 00:47:21), so a later add-back reads as the method working.
 2. **Name the goal.** Write the goal the set serves, who set it and when it was last confirmed; a setter or date the records do not show is written as unknown and asked at the stop. Ask whether it is still the right goal, and whether any item is held by fear (of disappointing someone, of losing an income, of ending someone's role) rather than by the goal. A different goal is a proposal for the approval stop; the run goes on judging against the stated one.
 3. **Order the questions.** When the set is long, start with the items whose cost (hours, money, attention) most exceeds the value they carry. This is Isaacson's idiot index, "the ratio of the total cost of a component to the cost of its raw materials", read as what an item costs over what it carries. The ratio decides where to look first, never a verdict, and the value side is an estimate the row states. Costs in unlike units are never turned into one number: rate each item's largest single cost and its value as high, medium or low, and question high cost with low value first.
-4. **Step one: make the requirements less dumb.** Fill each row: what it serves (the goal or parent item above it), its source, whether that source holds, what it buys, what depends on it, and what re-adding it later would cost. A source is a person: "it must come with a name, not a department" (Starbase, 16:02). Holds means that person still agrees with the item and takes responsibility for it; a group, a document, a person who has left or one who no longer agrees does not hold. Question every item whoever gave it: "it's particularly dangerous if a smart person gave you the requirements" because "everyone's wrong some of the time" (Starbase, 13:42 and 13:52). Mark an item mandated only when it is on the closed list of law, contract, safety or compatibility imposed from outside the set's owner, citing the constraint in its Reason; when whether an item is mandated is uncertain, the row asks its owner.
-5. **Step two: delete the item or step.** Propose removing an item when its source is settled and what it bought no longer serves the goal. A source is settled when its person was found, or when a completed search of the records shows no person ever imposed it, a confirmed absence that counts as settled; a source never looked for, or one the records could not reach, is unknown. Weigh the re-add cost: an item that is cheap to put back clears the bar easily, as the grid fins' folding mechanism did, being "the thing we could add later" (Starbase, 15:20), and one that is hard to undo (deleting data, ending a person's role, ending a contract) needs a stronger case and says so. An in-case argument alone keeps nothing, since "you can basically make in case arguments for so many things" (Starbase, 14:14). For a running item ask what stops if it goes, and give money or time already spent no weight. When the item should stop now but may matter later, propose defer: a resume condition with a date, and a stop condition (the signal or date at which it is dropped for good), both written now, before the outcome is known. An unknown source, an uncertain mandate or an unknown benefit makes the row ask its owner instead of proposing anything. When only the item's mechanism fails, keep the requirement and propose a different mechanism.
+4. **Step one: make the requirements less dumb.** Follow [workflow step 4 details](#workflow-step-4).
+
+5. **Step two: delete the item or step.** Follow [workflow step 5 details](#workflow-step-5).
+
 6. **Step three: simplify or optimize** what survives: fewer steps, fewer handoffs, a plainer form of the same result.
 7. **Step four: accelerate cycle time** of what survives: shorten the wait between doing the item and learning whether it worked. A deadline that pulls the cycle in may be proposed, since Musk's companies run on "a maniacal sense of urgency" (Isaacson), with the cost of a false deadline written beside it: Isaacson records a senior engineer's warning that a schedule people know is impossible demoralizes them, and trust and quality pay for it.
 8. **Step five: automate** last. Split each candidate into what its inputs decide, proposed as a script or check that names the invariant it enforces, a violation it must fail, a valid case it must pass and the workflow where it runs, and what needs judgment, which stays with a person. The two meet in files: the script writes what the judgment reads, and each decision is written where the next run replays it instead of deciding again.
-9. **Check the table.** Write the rows as one Markdown table with the columns Item, Serves, Source, Holds, Bought, Orphans, Re-add, Verdict and Reason, Holds being yes, no or unknown and Verdict one of keep, mandated, remove, defer, simplify, accelerate, automate, ask or stopped. A kept item whose later steps change nothing says so in its Reason; one that gets several of simplify, accelerate and automate lists them in one cell joined by ` + `. A confirmed absence writes `none found` and where it was searched in Source, and `no` in Holds. A row the run never reached after a mandate conflict is `stopped`, with what stopped it in Reason. Run `node <skill>/scripts/table.mjs <file>` from any directory, `<skill>` being this subskill's folder (`<imsight-paperthin-dir>/subskills/elon`, which holds this `SKILL-MAIN.md`): exit 0 means every row carries what its verdict needs, exit 1 names each row and missing cell, exit 2 is a usage error or no such table.
+9. **Check the table.** Follow [workflow step 9 details](#workflow-step-9).
+
 10. **Stop for approval.** Show the goal, the table and the proposals, costliest first: each removal and deferral with what it orphans and what re-adding it costs, each proposed gain marked unverified. End with `Approval stop` followed by exactly the items proposed, one line per item and proposal so each is approved on its own, or `Proposed removals: none` when the set is unchanged, and change nothing until the human approves those items by name.
 11. **Carry out and record.** Do only what was approved and leave the rest as it was. Append each approved removal to the set's ledger, a JSON-lines file the human keeps beside the set, as `{"date": "YYYY-MM-DD", "item": "<name>", "event": "remove"}`, and each later return of a removed item as the same line with `"event": "add-back"`. Run `node <skill>/scripts/ledger.mjs <ledger>`: it prints removals, add-backs and the add-back rate per month of removal and in total, and flags a rate below 10%. When nothing was approved for removal and nothing came back, no line is written and the script is not run.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 4
+
+4. **Step one: make the requirements less dumb.** Fill each row: what it serves (the goal or parent item above it), its source, whether that source holds, what it buys, what depends on it, and what re-adding it later would cost. A source is a person: "it must come with a name, not a department" (Starbase, 16:02). Holds means that person still agrees with the item and takes responsibility for it; a group, a document, a person who has left or one who no longer agrees does not hold. Question every item whoever gave it: "it's particularly dangerous if a smart person gave you the requirements" because "everyone's wrong some of the time" (Starbase, 13:42 and 13:52). Mark an item mandated only when it is on the closed list of law, contract, safety or compatibility imposed from outside the set's owner, citing the constraint in its Reason; when whether an item is mandated is uncertain, the row asks its owner.
+
+### Workflow step 5
+
+5. **Step two: delete the item or step.** Propose removing an item when its source is settled and what it bought no longer serves the goal. A source is settled when its person was found, or when a completed search of the records shows no person ever imposed it, a confirmed absence that counts as settled; a source never looked for, or one the records could not reach, is unknown. Weigh the re-add cost: an item that is cheap to put back clears the bar easily, as the grid fins' folding mechanism did, being "the thing we could add later" (Starbase, 15:20), and one that is hard to undo (deleting data, ending a person's role, ending a contract) needs a stronger case and says so. An in-case argument alone keeps nothing, since "you can basically make in case arguments for so many things" (Starbase, 14:14). For a running item ask what stops if it goes, and give money or time already spent no weight. When the item should stop now but may matter later, propose defer: a resume condition with a date, and a stop condition (the signal or date at which it is dropped for good), both written now, before the outcome is known. An unknown source, an uncertain mandate or an unknown benefit makes the row ask its owner instead of proposing anything. When only the item's mechanism fails, keep the requirement and propose a different mechanism.
+
+### Workflow step 9
+
+9. **Check the table.** Write the rows as one Markdown table with the columns Item, Serves, Source, Holds, Bought, Orphans, Re-add, Verdict and Reason, Holds being yes, no or unknown and Verdict one of keep, mandated, remove, defer, simplify, accelerate, automate, ask or stopped. A kept item whose later steps change nothing says so in its Reason; one that gets several of simplify, accelerate and automate lists them in one cell joined by ` + `. A confirmed absence writes `none found` and where it was searched in Source, and `no` in Holds. A row the run never reached after a mandate conflict is `stopped`, with what stopped it in Reason. Run `node <skill>/scripts/table.mjs <file>` from any directory, `<skill>` being this subskill's folder (`<imsight-paperthin-dir>/subskills/elon`, which holds this `SKILL-MAIN.md`): exit 0 means every row carries what its verdict needs, exit 1 names each row and missing cell, exit 2 is a usage error or no such table.
 
 ## Rules
 
@@ -72,3 +86,7 @@ After approval, confirm:
 1. Only the approved proposals were carried out, and every declined one left its item as it was.
 2. When a removal was approved or an item came back, its line is in the ledger and `node <skill>/scripts/ledger.mjs <ledger>` ran, its rate reported with the note that 10% is a rule of thumb.
 3. The report lists what was proposed, what was approved and what was declined.
+
+## Guardrails
+
+- DO NOT change requirements or commitments before the workflow's required approval.

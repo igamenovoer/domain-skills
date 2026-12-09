@@ -1,3 +1,8 @@
+---
+metadata:
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
+---
+
 # Agent Skill Layout
 
 This page documents the standard skill directory layout, based on the OpenAI skill-creator guide, plus the local Imsight conventions used by skills in this repository.
@@ -118,4 +123,4 @@ relative-subcommand-invocation := subcommand-chain
 
 Under this grammar, `X->Y` invokes subskill `Y`, `X->Y()` invokes subcommand `Y` of skill `X`, and `X->parent()->child()` invokes child subcommand `child` of parent subcommand `parent`. Once the first subcommand component appears, every remaining component must also be a parenthesized subcommand.
 
-Every Imsight `SKILL.md` and `SKILL-MAIN.md` must declare the notation at `metadata.skill_invocation_notation` in its YAML frontmatter. Other Markdown pages must declare it when they use these designators. Keep the generic notation block out of Markdown bodies. See [imsight-skill-style-guide.md](imsight-skill-style-guide.md) for the standard frontmatter value.
+Every Imsight `SKILL.md` and `SKILL-MAIN.md` must declare the notation at `metadata.skill_invocation_notation` in its YAML frontmatter. Other Markdown pages must declare it when they use these designators. Use one quoted YAML scalar on one physical line, with no newline or carriage return in the decoded value. Keep the generic notation block out of Markdown bodies. See [imsight-skill-style-guide.md](imsight-skill-style-guide.md) for the standard frontmatter value.

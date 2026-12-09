@@ -2,16 +2,7 @@
 name: imsight-project-design
 description: Use when explicitly asked to use Imsight project design, Imsight SOP, this exact skill, or an Imsight-authored process to scaffold or revise feature planning, define a feature, propose or design use cases, design interfaces or agent skills, propose or design optional verification gates, plan high-level feature milestones, manually refine recorded design decisions, or write an implementation handoff.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Project Design
@@ -46,20 +37,20 @@ If the task does not map cleanly to the currently supported feature-planning wor
 
 ### Procedural Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `scaffold` | Create a feature design directory and placeholder planning skeleton | `commands/scaffold.md` |
-| `define-feature` | Create or update `<feature-dir>/feature-requirement.md` | `commands/define-feature.md` |
-| `propose-usecase` | Propose new use case candidates in chat without writing files until the user confirms a selection or delegates the decision | `commands/propose-usecase.md` |
-| `design-usecase` | Create or update one matched use case under `<feature-dir>/usecases/` | `commands/design-usecase.md` |
-| `design-interface` | Create or update interface and contract docs under `<feature-dir>/design/` | `commands/design-interface.md` |
-| `design-skill` | Generate a skill design overview under `<feature-dir>/design/<slug>/` for agent-skill features | `commands/design-skill.md` |
-| `propose-gates` | Propose verification gate candidates in chat without writing files until the user confirms a selection or delegates the decision | `commands/propose-gates.md` |
-| `design-gates` | Create or update optional verification gates under `<feature-dir>/gates/` | `commands/design-gates.md` |
-| `plan-feature` | Create or update `<feature-dir>/feature-milestones.md` as a high-level milestone plan | `commands/plan-feature.md` |
-| `design-agent-task` | Create or update `<feature-dir>/agent-task.md` as an implementation handoff | `commands/design-agent-task.md` |
-| `design-debug-campaign` | Create a systematic debug investigation campaign directory with intent, key questions, iterations, evidences, discussions, and reports | `commands/design-debug-campaign.md` |
-| `design-profiling-campaign` | Create a performance profiling campaign directory with checkbox-driven plan and logs directory | `commands/design-profiling-campaign.md` |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `scaffold` | How do I create the initial directory structure for this work? | Create a feature design directory and placeholder planning skeleton | `commands/scaffold.md` |
+| `define-feature` | What behavior and scope should this feature have? | Create or update `<feature-dir>/feature-requirement.md` | `commands/define-feature.md` |
+| `propose-usecase` | Which use cases should be considered for this feature? | Propose new use case candidates in chat without writing files until the user confirms a selection or delegates the decision | `commands/propose-usecase.md` |
+| `design-usecase` | How should the selected use case behave? | Create or update one matched use case under `<feature-dir>/usecases/` | `commands/design-usecase.md` |
+| `design-interface` | What interfaces and contracts does this feature need? | Create or update interface and contract docs under `<feature-dir>/design/` | `commands/design-interface.md` |
+| `design-skill` | How should the proposed agent skill work? | Generate a skill design overview under `<feature-dir>/design/<slug>/` for agent-skill features | `commands/design-skill.md` |
+| `propose-gates` | Which verification gates would demonstrate the feature's requirements? | Propose verification gate candidates in chat without writing files until the user confirms a selection or delegates the decision | `commands/propose-gates.md` |
+| `design-gates` | How should the selected verification gates be specified? | Create or update optional verification gates under `<feature-dir>/gates/` | `commands/design-gates.md` |
+| `plan-feature` | Which milestones should deliver this feature? | Create or update `<feature-dir>/feature-milestones.md` as a high-level milestone plan | `commands/plan-feature.md` |
+| `design-agent-task` | What implementation handoff does the agent need? | Create or update `<feature-dir>/agent-task.md` as an implementation handoff | `commands/design-agent-task.md` |
+| `design-debug-campaign` | How should this bug investigation be organized? | Create a systematic debug investigation campaign directory with intent, key questions, iterations, evidences, discussions, and reports | `commands/design-debug-campaign.md` |
+| `design-profiling-campaign` | How should this performance investigation be organized? | Create a performance profiling campaign directory with checkbox-driven plan and logs directory | `commands/design-profiling-campaign.md` |
 
 ### Helper Subcommands
 
@@ -67,10 +58,10 @@ No helper subcommands are currently exposed.
 
 ### Misc Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `manual-refine` | Wait for user-directed refinements, record them as ADRs, and update affected design artifacts | `commands/manual-refine.md` |
-| `help` | Explain this skill and list subcommands | `commands/help.md` |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `manual-refine` | How should these user-directed refinements change the design? | Wait for user-directed refinements, record them as ADRs, and update affected design artifacts | `commands/manual-refine.md` |
+| `help` | Which operation fits this task? | Explain this skill and list subcommands | `commands/help.md` |
 
 ## Feature Planning Output Directory
 

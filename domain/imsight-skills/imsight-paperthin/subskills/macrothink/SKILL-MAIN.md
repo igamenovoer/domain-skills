@@ -1,19 +1,14 @@
 ---
 name: macrothink
 disable-model-invocation: true
-description: "User-invoked read-only pass for checking whether the current direction is tunnel-visioned: strip the session's bait, fan out 2 to 5 same-model fresh reads, and report divergence first without treating convergence as proof; or, when asked, re-read one decision at a larger scale and return linked expansions, a no-change, an abstain or a handoff."
+description: "Use when the user explicitly requests independent fresh perspectives on a possibly tunnel-visioned direction."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# macrothink
+
+## Overview
 
 Step back from the session's chosen path and ask several fresh reads what the current direction might be missing.
 
@@ -44,14 +39,23 @@ Only explicit user invocation authorizes the bounded fresh sub-sessions below. T
 ### Macro path
 
 1. Take three inputs: the decision, stated as the option about to be committed to; the goal it serves, in the session's own words, unimproved; and the constraints treated as fixed, each tagged `external` (imposed outside the session), `session-chosen` or `unverified` (asserted with no recorded origin).
+2. Follow [workflow step 2 details](#workflow-step-2).
+
+3. When firing, examine seven items: the current problem boundary and what it leaves outside; the higher purpose the goal serves; stakeholders and what each is rewarded for; the time horizon and what the decision commits later work to; which constraints are fixed and which are session assumptions carried as constraints; options that appear or disappear once the boundary moves; and one next observation, the cheapest thing to look at that would confirm or break the expansion.
+4. State every expansion as `the decision assumes X; at this scale X does not hold, which changes Y`. Drop one that cannot state its link.
+5. Return control without choosing or adopting an option. Never claim to have found every unknown; the next observation is what the session can go and get.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 2
+
 2. Route, in this order:
    - **Hand off** without doing the work when the ask is horizontal (another domain's mechanism), generative (more options or a selection among them), or about an artifact rather than a decision. Name the boundary and say the request belongs to a different reflex.
    - **No-change** when the session's framing already covers all seven items in step 3: say so and name each item with the line of the framing that covers it. A covered decision is a no-change even though nothing higher changes the choice.
    - **Abstain** in one line only when the decision has no macro surface: no larger boundary, purpose, stakeholder or horizon bears on it.
    - **Fire** otherwise, when moving the boundary would change which options exist.
-3. When firing, examine seven items: the current problem boundary and what it leaves outside; the higher purpose the goal serves; stakeholders and what each is rewarded for; the time horizon and what the decision commits later work to; which constraints are fixed and which are session assumptions carried as constraints; options that appear or disappear once the boundary moves; and one next observation, the cheapest thing to look at that would confirm or break the expansion.
-4. State every expansion as `the decision assumes X; at this scale X does not hold, which changes Y`. Drop one that cannot state its link.
-5. Return control without choosing or adopting an option. Never claim to have found every unknown; the next observation is what the session can go and get.
 
 ## Rules
 
@@ -76,3 +80,7 @@ Before finishing, confirm:
 5. Any convergence was described as reassurance, not proof.
 6. The report did not use consensus, majority, averaging, verified, or proved wording.
 7. On the macro path: the route followed the order in step 2, every expansion carries its causal link, a no-change names the covered items, and no option was adopted.
+
+## Guardrails
+
+- DO NOT treat agreement among independent reads as proof of correctness.

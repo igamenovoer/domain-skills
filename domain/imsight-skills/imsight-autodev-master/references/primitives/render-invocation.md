@@ -19,22 +19,22 @@ If the task does not map cleanly to these steps, plan only from the listed comma
 
 ## Raw OpenSpec Commands
 
-| Operation | Codex slave | Claude slave |
-| --- | --- | --- |
-| Explore | `$openspec-explore <request>` | `/openspec-explore <request>` |
-| Propose | `$openspec-propose <request>` | `/openspec-propose <request>` |
-| Apply change | `$openspec-apply-change <change-or-request>` | `/openspec-apply-change <change-or-request>` |
-| Sync specs | `$openspec-sync-specs <change-or-request>` | `/openspec-sync-specs <change-or-request>` |
-| Archive change | `$openspec-archive-change <change-or-request>` | `/openspec-archive-change <change-or-request>` |
+| Operation | Question it answers | Codex slave | Claude slave |
+| --- | --- | --- | --- |
+| Explore | What needs to be understood before designing this change? | `$openspec-explore <request>` | `/openspec-explore <request>` |
+| Propose | How should the requested change be specified and planned? | `$openspec-propose <request>` | `/openspec-propose <request>` |
+| Apply change | How do I implement the selected change? | `$openspec-apply-change <change-or-request>` | `/openspec-apply-change <change-or-request>` |
+| Sync specs | How do I update the main specifications from this change? | `$openspec-sync-specs <change-or-request>` | `/openspec-sync-specs <change-or-request>` |
+| Archive change | How do I archive the completed change? | `$openspec-archive-change <change-or-request>` | `/openspec-archive-change <change-or-request>` |
 
 Raw OpenSpec commands target skills that live on the slave. Use them for one bounded OpenSpec phase when the master already knows the right phase.
 
 ## Slave Skill Commands
 
-| Operation | Codex slave | Claude slave |
-| --- | --- | --- |
-| Initialize OpenSpec | `$imsight-autodev-slave init-openspec <request>` | `/imsight-autodev-slave init-openspec <request>` |
-| One-pass lifecycle | `$imsight-autodev-slave openspec-one-pass <master request>` | `/imsight-autodev-slave openspec-one-pass <master request>` |
+| Operation | Question it answers | Codex slave | Claude slave |
+| --- | --- | --- | --- |
+| Initialize OpenSpec | How do I initialize OpenSpec in the target workspace? | `$imsight-autodev-slave init-openspec <request>` | `/imsight-autodev-slave init-openspec <request>` |
+| One-pass lifecycle | How do I complete the requested OpenSpec lifecycle? | `$imsight-autodev-slave openspec-one-pass <master request>` | `/imsight-autodev-slave openspec-one-pass <master request>` |
 
 Slave skill commands target predefined operations owned by `imsight-autodev-slave`. Use them when the master wants the slave skill to select and perform its maintained workflow.
 

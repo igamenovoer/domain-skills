@@ -2,16 +2,7 @@
 name: agent-driven-testing
 description: Use when proposing, authoring, running, auditing, or reporting agent-driven instructional test suites for any kind of program, with separated propose/author/run phases, tracked test definitions (<cases-dir>/<case-slug>/), isolated test outputs (<output-dir>/<test-slug>/), durable test reports (.imsight-arts/...), decomposed quantified-and-qualitative criteria, and usability-issue triage.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Agent-Driven Testing
@@ -55,13 +46,13 @@ If the user explicitly requests chaining phases or custom sequencing, use your n
 
 ### Procedural Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `propose-case` | **Phase 1 (Discuss only):** interview the repo read-only and propose intent, scope, preconditions, driving plan, and decomposed quantified + qualitative criteria — zero file writes, zero program execution | [propose-case.md](commands/propose-case.md) |
-| `author-case` | **Phase 2 (Create/update definitions):** write or update tracked definitions under `<cases-dir>/<case-slug>/` (`README.md`, `cases/*.md`, optional `helpers/`) grounded statically in the repo; marks unexecuted bundles `Status: draft` | [author-case.md](commands/author-case.md) |
-| `run-case` | **Phase 3 (Execute live, definitions read-only):** run `<cases-dir>/<case-slug>/` live, write all raw outputs to `<output-dir>/<test-slug>/`, render forced verdicts (`PASS` / `FAIL` / `BLOCKED` / `VERIFIED-UNREACHABLE`), log `usability-issue` friction, and emit the test report without touching `<cases-dir>` | [run-case.md](commands/run-case.md) |
-| `audit-case` | **Maintenance:** on explicit invocation, audit `<cases-dir>/<case-slug>/` via index hygiene, parallel read-only source readers, a mandatory live pass, and strict triage (`doc-drift`, `harness-gap`, `product-regression`, `usability-issue`) | [audit-case.md](commands/audit-case.md) |
-| `report-results` | **Report synthesis:** synthesize or aggregate verified artifacts from `<output-dir>/<test-slug>/` into a durable Markdown report and concise in-chat summary | [report-results.md](commands/report-results.md) |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `propose-case` | What should this agent-driven test verify? | **Phase 1 (Discuss only):** interview the repo read-only and propose intent, scope, preconditions, driving plan, and decomposed quantified + qualitative criteria — zero file writes, zero program execution | [propose-case.md](commands/propose-case.md) |
+| `author-case` | How do I write the agreed test definitions? | **Phase 2 (Create/update definitions):** write or update tracked definitions under `<cases-dir>/<case-slug>/` (`README.md`, `cases/*.md`, optional `helpers/`) grounded statically in the repo; marks unexecuted bundles `Status: draft` | [author-case.md](commands/author-case.md) |
+| `run-case` | What happens when the agent executes this test live? | **Phase 3 (Execute live, definitions read-only):** run `<cases-dir>/<case-slug>/` live, write all raw outputs to `<output-dir>/<test-slug>/`, render forced verdicts (`PASS` / `FAIL` / `BLOCKED` / `VERIFIED-UNREACHABLE`), log `usability-issue` friction, and emit the test report without touching `<cases-dir>` | [run-case.md](commands/run-case.md) |
+| `audit-case` | Which test, harness or product issues does a live audit reveal? | **Maintenance:** on explicit invocation, audit `<cases-dir>/<case-slug>/` via index hygiene, parallel read-only source readers, a mandatory live pass, and strict triage (`doc-drift`, `harness-gap`, `product-regression`, `usability-issue`) | [audit-case.md](commands/audit-case.md) |
+| `report-results` | What do the preserved test results establish? | **Report synthesis:** synthesize or aggregate verified artifacts from `<output-dir>/<test-slug>/` into a durable Markdown report and concise in-chat summary | [report-results.md](commands/report-results.md) |
 
 ### Helper Subcommands
 
@@ -69,9 +60,9 @@ No helper subcommands are currently exposed.
 
 ### Misc Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `help` | Explain the three-phase lifecycle, three-part artifact split, verification principles (`v1`–`v7`), and available subcommands without mutating files | This entrypoint |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain the three-phase lifecycle, three-part artifact split, verification principles (`v1`–`v7`), and available subcommands without mutating files | This entrypoint |
 
 ## Three-Part Artifact Split
 

@@ -2,16 +2,7 @@
 name: slidev
 description: Use when an Imsight documentation task concerns a Slidev presentation, slide layout, speaker notes, presenter navigation, or optional appendix slides opened through reveal links.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Slidev Presentations
@@ -45,10 +36,10 @@ If the user's task does not map cleanly to these steps, use the native planning 
 
 ## Subcommands
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `help` | Explain the Slidev capability and list its public commands | This entrypoint |
-| `add-hidden-slides` | Add or adapt optional slides, reveal links, and origin-aware return navigation | [commands/add-hidden-slides.md](commands/add-hidden-slides.md) |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain the Slidev capability and list its public commands | This entrypoint |
+| `add-hidden-slides` | How do I add optional slides with reliable return navigation? | Add or adapt optional slides, reveal links, and origin-aware return navigation | [commands/add-hidden-slides.md](commands/add-hidden-slides.md) |
 
 ## General Slidev Work
 

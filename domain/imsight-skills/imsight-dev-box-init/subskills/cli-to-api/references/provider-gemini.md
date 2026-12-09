@@ -4,12 +4,12 @@ This case shows how a coding-CLI account becomes a Gemini-compatible API while k
 
 ## Route Selection
 
-| Route | Upstream credential | Best for | Important limit |
-| --- | --- | --- | --- |
-| Antigravity OAuth | Google account with Antigravity access | Reusing a coding IDE or CLI subscription as an API | Loopback callback; account quota and model catalog depend on the plan |
-| Gemini API key | AI Studio or Google AI API key | Stable server-side use with a documented API key | Billing and quota follow the API key, not a CLI subscription |
-| Vertex AI service account | Google Cloud project and service account | Enterprise projects, regional routing, IAM control | Requires project, region, roles, and API enablement |
-| Gemini CLI OAuth | Gemini CLI Google account | Reusing a Gemini CLI login | Availability and flag names vary by proxy release; verify before relying on it |
+| Route | Question it answers | Upstream credential | Best for | Important limit |
+| --- | --- | --- | --- | --- |
+| Antigravity OAuth | How can I reuse an Antigravity subscription through an API? | Google account with Antigravity access | Reusing a coding IDE or CLI subscription as an API | Loopback callback; account quota and model catalog depend on the plan |
+| Gemini API key | How can I use Gemini with an API key? | AI Studio or Google AI API key | Stable server-side use with a documented API key | Billing and quota follow the API key, not a CLI subscription |
+| Vertex AI service account | How can I use Gemini through a Google Cloud service account? | Google Cloud project and service account | Enterprise projects, regional routing, IAM control | Requires project, region, roles, and API enablement |
+| Gemini CLI OAuth | How can I reuse a Gemini CLI login through an API? | Gemini CLI Google account | Reusing a Gemini CLI login | Availability and flag names vary by proxy release; verify before relying on it |
 
 Choose the route from the credential the user actually owns. Do not convert an API-key task into an OAuth task or the reverse; the quota, billing, and terms differ.
 

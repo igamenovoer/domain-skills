@@ -11,6 +11,8 @@ Use this reference when the arm64 host cannot route to the VDI gateway directly,
 
 If none of the options fit (for example UDP is a hard requirement), stop and report the limitation to the user instead of inventing a tunnel with side effects on host B.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Options
 
 ### Option 1: Existing HTTP CONNECT proxy on B + proxychains-ng (preferred)

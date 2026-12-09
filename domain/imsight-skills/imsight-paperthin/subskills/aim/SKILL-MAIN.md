@@ -1,18 +1,13 @@
 ---
 name: aim
-description: "When data lands with a thin ask (files, a repo, a paste, a chat scrollback), read it and propose what the user is trying to do with it for them to confirm. Use the moment material arrives without a fully-formed ask, or when the ask reads thinner than the data suggests."
+description: "Use when supplied files, pastes or transcripts leave the user's intended task unclear."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# aim
+
+## Overview
 
 Read the data and propose the intent behind it, for the user to confirm.
 
@@ -27,6 +22,8 @@ Give the user a proposal to confirm, revise, or reject. Never make them compose 
 3. Briefly state what you would do next on that intent.
 4. Ask only for confirmation: right, wrong, or adjust.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - Read before proposing. A proposal without reading is a guess.
@@ -38,3 +35,7 @@ Give the user a proposal to confirm, revise, or reject. Never make them compose 
 ## Verification
 
 The user's next reply is short: a yes, a correction, or a small adjustment. If they had to explain what they wanted from scratch, the proposal was wrong or was a question in disguise.
+
+## Guardrails
+
+- DO NOT propose an intent before reading the supplied material.

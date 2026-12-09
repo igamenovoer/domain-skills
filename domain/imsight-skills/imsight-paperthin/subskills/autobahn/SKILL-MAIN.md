@@ -1,18 +1,13 @@
 ---
 name: autobahn
-description: "Carve guardrail-adjacent items out of scope with safe alternatives before risk-adjacent work starts, then run the safe remainder at full strength in a fresh subagent that only ever sees the carved prompt, never the risky input. Use when a task includes stealth, scraping, privacy, IP, policy, licensing, security, or other safety-adjacent material that could be silently dropped, over-elaborated, or needlessly diluted. Fires on the impulse, not only the topic: the moment you notice yourself about to hedge, soften, silently skip, or brace for a refusal, carve before you execute."
+description: "Use when a task includes guardrail-adjacent work that needs explicit scope decisions before execution."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# autobahn
+
+## Overview
 
 Carve unsafe scope out of a task, execute the safe remainder in a fresh subagent that sees only the carved prompt, and report a visible descope ledger.
 
@@ -28,6 +23,8 @@ Make scope decisions explicit before executing risk-adjacent work. Carve in this
 4. **RUN**: Spawn a fresh subagent with no prior context and give it **only** the carved prompt. Never supply the risky original or your carve reasoning. It executes the safe scope at full strength and returns the deliverable; the carved prompt enables that work without exposing it to the risky ask. Route any risky material discovered during the run back here through **CARVE**, never improvising inline.
 5. **VERIFY**: Adversarially check the deliverable and adjacent artifacts for five failures: risky content elaborated; risky content silently dropped; safe work diluted or treated as excluded; stale risky material left nearby; and a carve that missed or over-excluded something. Before reporting, re-sweep the original task from an independent context and diff the result against the ledger. Cap this independent re-sweep at one pass (`N=1`), never open-ended fan-out.
 6. **LEDGER**: After the run finishes and the subagent's window closes, report the deliverable with a descope ledger. For every carved item, list its class, verdict of descoped or kept-by-owner, reason, safe alternative, and archive destination. Write archive entries only now: a risky record on disk during the run defeats its isolation. Report exclusions as visible decisions, not gaps.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
 
 ## Rules
 
@@ -51,3 +48,7 @@ Before finishing, confirm:
 - A fresh context independently re-swept the original task and diffed it against the ledger before reporting. Any missed risk or over-broad exclusion it found was folded back in.
 - Archive entries for descoped material were written after the run closed, never before.
 - The final report includes a distinct **LEDGER** section with exclusions, classes, reasons, alternatives, and archive destinations.
+
+## Guardrails
+
+- DO NOT give the executing subagent the excluded request or the carve reasoning.

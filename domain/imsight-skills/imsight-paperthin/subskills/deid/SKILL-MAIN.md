@@ -1,18 +1,13 @@
 ---
 name: deid
-description: "Find one person's or one organization's data leaked into a shared repository, folder or artifact, using needles built from that owner's own records (names in every script, handles, emails, phone numbers, addresses, account and client ids), replace each hit with a role or placeholder that keeps the artifact working, and scan git history read-only for the commits that still carry them. Use when a public or shared repository, a template, a fixture set, docs or a deliverable may hold an operator's, a client's or a teammate's personal or business data, when someone asks to de-identify, anonymize, scrub or depersonalize an artifact, before publishing or open-sourcing a repository, or when a person's data must leave a codebase every operator runs."
+description: "Use when personal or organizational identifiers may have leaked into a shared artifact or repository."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# deid
+
+## Overview
 
 Find one owner's data in a shared artifact with needles built from that owner's records, replace each hit with the role it plays, and report which commits still carry it.
 
@@ -25,11 +20,39 @@ The scope is what the human named: one artifact and one owner. The run never pic
 ## Workflow
 
 1. **Pin the artifact and the owner.** Name the folder or repository and the one person or organization whose data must leave it. If the human named neither, ask; if several owners are involved, run once per owner.
-2. **Build the needles from the owner's own records.** Read the records the human points to (identity and login files, profiles, business and payout settings, client lists, ledgers, message exports) read-only, and ask for them when none were named, and write a needle file: a JSON array of `{ "label": "...", "value": "...", "ci": true, "regex": true }` rows, `ci` and `regex` optional, every label unique and naming the kind of value (`client-phone`, `owner-name-ko`), never the value itself, since labels are printed. Spell each value every way it is written (a name in each script and order, a phone with and without separators and with the country code, an email in any case, an id with and without its prefix); a short or common word becomes a regex with word boundaries, since the script refuses a plain needle under three characters. Keep the file outside the artifact or under a gitignored local name, and never print a value: every later step names a needle by its label.
+2. **Build the needles from the owner's own records.** Follow [workflow step 2 details](#workflow-step-2).
+
 3. **List the hits.** From this subskill's folder (`<imsight-paperthin-dir>/subskills/deid`) run `node scripts/deid.mjs scan <root> --needles <file> [--decisions <file>] [--no-git] [--json]`. Inside a git work tree it reads every file git does not ignore; `--no-git` reads every file under the root. It prints each hit as file, line, column and label, never the value; exit 0 means no hit, 3 hits, 2 a usage error or a broken needle file. A file that is not UTF-8 text is reported without a line and is never rewritten.
+4. **Judge each hit and record the decision.** Follow [workflow step 4 details](#workflow-step-4).
+
+5. **State how serious the findings are, then apply.** Follow [workflow step 5 details](#workflow-step-5).
+
+6. **Scan history read-only.** Follow [workflow step 6 details](#workflow-step-6).
+
+7. **Report and hand history to its owners.** Follow [workflow step 7 details](#workflow-step-7).
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 2
+
+2. **Build the needles from the owner's own records.** Read the records the human points to (identity and login files, profiles, business and payout settings, client lists, ledgers, message exports) read-only, and ask for them when none were named, and write a needle file: a JSON array of `{ "label": "...", "value": "...", "ci": true, "regex": true }` rows, `ci` and `regex` optional, every label unique and naming the kind of value (`client-phone`, `owner-name-ko`), never the value itself, since labels are printed. Spell each value every way it is written (a name in each script and order, a phone with and without separators and with the country code, an email in any case, an id with and without its prefix); a short or common word becomes a regex with word boundaries, since the script refuses a plain needle under three characters. Keep the file outside the artifact or under a gitignored local name, and never print a value: every later step names a needle by its label.
+
+### Workflow step 4
+
 4. **Judge each hit and record the decision.** Read the hit in context without echoing the surrounding line, which carries the value, and decide one of three things. A value already public by the owner's choice (the repository's own address, a published author credit, a public profile the artifact cites) is kept with its reason. A value in prose becomes the role it plays (the operator, the client, the company). A value in code, a test or a fixture becomes a placeholder of the same shape that still exercises the same branch: a reserved example domain for an email, an obviously synthetic number of the same length, a made-up name; check every assertion that reads it. Write a decision file, a JSON array of `{ "needle": "<label>", "replace": "..." }` or `{ "needle": "<label>", "keep": "<reason>" }` rows with optional `"paths": [globs]` matched against the repository-relative path. A row with paths decides only files under them; a row without decides every hit, history's messages, identities and refs included. The first row whose needle and paths fit a hit decides it, so put scoped rows before general ones. The script refuses a replacement that itself carries a needle. Keep this file beside the needle file.
+
+### Workflow step 5
+
 5. **State how serious the findings are, then apply.** Before any change, tell the human what kind of data was found (identity, contact, credentials, client records, business figures, platform ids) and how much, with labels and counts only, since the remedy they pick depends on it. Then run `node scripts/deid.mjs apply <root> --needles <file> --decisions <file> [--json]`. It rewrites only files whose text changes, resolves overlapping needles to the longest, and leaves a hit no decision fits in place; exit 3 means hits are still open. Repeat steps 4 and 5 until `scan` with `--decisions` exits 0, then run the artifact's own tests and checks; a failure goes back into the decision file as a better placeholder, never into a hand edit.
+
+### Workflow step 6
+
 6. **Scan history read-only.** In a git repository run `node scripts/deid.mjs history <root> --needles <file> [--decisions <file>] [--rev <rev>]... [--json]`. It reads every local ref unless `--rev` names some, and changes nothing. In those refs it reads every past file (decoded as `scan` decodes it), every file path, every commit's message, author and committer, and every ref's name with an annotated tag's tagger and message. Per needle label it lists the commits that entered the needle into a file or a path, the commits whose message or identity carries it, and the refs. A commit enters a needle into a file when that file holds more occurrences than the same path in every parent, and into a path when it adds a path that carries it; so a rename is listed under its new path, and an edit or merge that only carries the needle is not. Message and identity hits print the commit id only, and a needle inside a printed path or ref name prints as `<label>`. A keep decision hides the hits it fits; a replace decision hides none, since the past still holds the value. Exit 0 means history is clean, 3 that it is not, 2 a usage error or a folder outside git.
+
+### Workflow step 7
+
 7. **Report and hand history to its owners.** Report the working tree result (files rewritten, values kept and why, hits left open) and the history result. For commit messages that carry a needle, tell the human to run `imsight-paperthin->re0-git` on the listed commits. For past contents, paths, identities and refs, name the decision only the repository's owner can make and run none of it: rewrite each listed commit and every descendant with a history-rewriting tool, since each descendant carries the needle until a later commit removes it, rename or re-create each listed ref, and force push each ref. Clones, forks and the host may keep serving the old commits until purged; recreating the repository is the alternative. Either rewrite changes commit ids, so `history` runs again after one before the other acts on its list.
 
 ## Rules
@@ -52,3 +75,7 @@ Before finishing, confirm:
 2. No needle value appears in anything the run printed, wrote into the artifact or reported.
 3. Every keep in the decision file states its reason.
 4. The history result is reported with its two hand-offs: `imsight-paperthin->re0-git` for messages, and the repository owner's rewrite decision for contents, paths, identities and refs with nothing run.
+
+## Guardrails
+
+- DO NOT rewrite repository history in this workflow.

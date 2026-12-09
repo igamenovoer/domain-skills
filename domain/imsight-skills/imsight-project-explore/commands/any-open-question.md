@@ -45,12 +45,12 @@ Exclude minor copy edits, stylistic preferences, implementation chores, or quest
 
 Classify each material open question with exactly one primary route:
 
-| Route | Use When the Open Question Is About |
-| --- | --- |
-| `domain-language` | Canonical terms, definitions, naming conflicts, overloaded vocabulary, or glossary ownership |
-| `design-choice` | Feature scope, behavior, acceptance criteria, data shape, protocol, interface, convention, architecture, UX flow, quality attributes, or validation strategy |
-| `review-decision` | Whether an existing decision, ADR, design note, spec, or implementation still holds; drift, contradiction, stale assumptions, or missing trade-offs |
-| `auto` | Mixed, ambiguous, broad product, or system-design questions where no single focused non-brainstorm route is reliable after inspection |
+| Route | Question it answers | Use When the Open Question Is About |
+| --- | --- | --- |
+| `domain-language` | What do the project's terms mean, and where do they conflict? | Canonical terms, definitions, naming conflicts, overloaded vocabulary, or glossary ownership |
+| `design-choice` | Which design choice best fits the requirements and tradeoffs? | Feature scope, behavior, acceptance criteria, data shape, protocol, interface, convention, architecture, UX flow, quality attributes, or validation strategy |
+| `review-decision` | Does this existing decision still hold against current evidence? | Whether an existing decision, ADR, design note, spec, or implementation still holds; drift, contradiction, stale assumptions, or missing trade-offs |
+| `auto` | Which exploration method fits this uncertainty? | Mixed, ambiguous, broad product, or system-design questions where no single focused non-brainstorm route is reliable after inspection |
 
 Prioritize by impact, uncertainty, reversibility, and whether the answer blocks other questions. Mark each question as **Blocker**, **Important**, or **Deferred**.
 

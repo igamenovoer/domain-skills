@@ -2,16 +2,7 @@
 name: human-speak
 description: Use when an Imsight mentality request names Human Speak or a Human Speak flavor, or human-facing communication has effective Human Speak principles. Do not use to choose a flavor implicitly or to change the substance of work under a writing preference.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Human Speak Mentality
@@ -53,15 +44,15 @@ Example: “Enable Human Speak” returns this inventory and a choice question. 
 
 Flavor commands accept a shared action and arguments; with no action, recall that flavor and show help. They add no review, configuration, intensity, or code-edit action.
 
-| Shared action | Detail |
-| --- | --- |
-| `deploy` | [Publish named flavor](../../references/actions.md#deploy) |
-| `enable-project` | [Add project rules](../../references/actions.md#enable-project) |
-| `disable-project` | [Remove project rules](../../references/actions.md#disable-project) |
-| `enable-memory` | [Remember enabled overrides](../../references/actions.md#enable-memory) |
-| `disable-memory` | [Remember disabled overrides](../../references/actions.md#disable-memory) |
-| `recall` | [Report named flavor](../../references/actions.md#recall) |
-| `help` | Show this inventory. |
+| Shared action | Question it answers | Detail |
+| --- | --- | --- |
+| `deploy` | How do I publish these principle catalogs without enabling them? | [Publish named flavor](../../references/actions.md#deploy) |
+| `enable-project` | Which principles should apply to this project's work? | [Add project rules](../../references/actions.md#enable-project) |
+| `disable-project` | Which project principles should stop applying? | [Remove project rules](../../references/actions.md#disable-project) |
+| `enable-memory` | Which principle overrides should this agent remember? | [Remember enabled overrides](../../references/actions.md#enable-memory) |
+| `disable-memory` | Which principle overrides should this agent remember as disabled? | [Remember disabled overrides](../../references/actions.md#disable-memory) |
+| `recall` | Which principles and overrides currently apply? | [Report named flavor](../../references/actions.md#recall) |
+| `help` | Which operation fits this task? | Show this inventory. |
 
 `imsight-mentality-mgr->human-speak->han-style()` with `enable-memory h1 h5` equals `imsight-mentality-mgr->human-speak->enable-memory()` with `han-style h1 h5`. Actions are arguments to flavor commands, not deeper subcommands.
 

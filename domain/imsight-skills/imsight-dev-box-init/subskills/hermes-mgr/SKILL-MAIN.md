@@ -2,16 +2,7 @@
 name: hermes-mgr
 description: Use when an Imsight dev-box task configures Hermes Agent with Kimi Coding Plan or Feishu, repairs Feishu approval callbacks, deploys a local Hindsight memory server backed by the Kimi API, connects Hermes to Hindsight, verifies the stack, or removes retained memories.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Hermes Manager
@@ -41,12 +32,12 @@ If the task does not map cleanly to these steps, use the native planning tool to
 
 ### Procedural Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `configure-kimi` | Configure Hermes Agent to use Kimi Coding Plan with `k3-256k`. | `commands/configure-kimi.md` |
-| `deploy-hindsight` | Deploy the local persistent Hindsight server with Kimi as its remote LLM. | `commands/deploy-hindsight.md` |
-| `connect-hindsight` | Connect Hermes to the running Hindsight API in `local_external` mode. | `commands/connect-hindsight.md` |
-| `verify-stack` | Verify Hermes, Kimi routing, Hindsight health, persistence, loopback ports, and gateway state. | `commands/verify-stack.md` |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `configure-kimi` | How do I configure Hermes to use Kimi? | Configure Hermes Agent to use Kimi Coding Plan with `k3-256k`. | `commands/configure-kimi.md` |
+| `deploy-hindsight` | How do I deploy the local Hindsight memory server? | Deploy the local persistent Hindsight server with Kimi as its remote LLM. | `commands/deploy-hindsight.md` |
+| `connect-hindsight` | How do I connect Hermes to the running memory server? | Connect Hermes to the running Hindsight API in `local_external` mode. | `commands/connect-hindsight.md` |
+| `verify-stack` | Are Hermes, its provider and persistent memory working together? | Verify Hermes, Kimi routing, Hindsight health, persistence, loopback ports, and gateway state. | `commands/verify-stack.md` |
 
 ### Helper Subcommands
 
@@ -54,13 +45,13 @@ No helper subcommands are currently exposed.
 
 ### Misc Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `configure-feishu` | Configure or verify the Hermes Feishu gateway, including the paired-user allowlist workaround for approval buttons that do not resume the agent. | `commands/configure-feishu.md` |
-| `full-setup` | Run all procedural commands in the required order. | `commands/full-setup.md` |
-| `operate-hindsight` | Start, stop, restart, inspect, or deliberately upgrade the Hindsight container. | `commands/operate-hindsight.md` |
-| `forget-memory` | Soft-invalidate one fact or permanently delete an explicitly scoped Hindsight document, memory set, or bank. | `commands/forget-memory.md` |
-| `help` | Explain this subskill and list its public commands. | This entrypoint |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `configure-feishu` | How do I configure or verify the Hermes Feishu gateway? | Configure or verify the Hermes Feishu gateway, including the paired-user allowlist workaround for approval buttons that do not resume the agent. | `commands/configure-feishu.md` |
+| `full-setup` | How do I complete the required setup in order? | Run all procedural commands in the required order. | `commands/full-setup.md` |
+| `operate-hindsight` | How do I inspect or operate the Hindsight container? | Start, stop, restart, inspect, or deliberately upgrade the Hindsight container. | `commands/operate-hindsight.md` |
+| `forget-memory` | How do I remove the explicitly selected Hindsight memory? | Soft-invalidate one fact or permanently delete an explicitly scoped Hindsight document, memory set, or bank. | `commands/forget-memory.md` |
+| `help` | Which operation fits this task? | Explain this subskill and list its public commands. | This entrypoint |
 
 ## Shared Defaults
 

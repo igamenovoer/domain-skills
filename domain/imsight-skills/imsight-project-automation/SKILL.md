@@ -2,16 +2,7 @@
 name: imsight-project-automation
 description: Use when the user explicitly invokes imsight-project-automation or requests a maintained routine for parallel subagent assignment planning, OpenSpec subtask tracking, a one-pass OpenSpec lifecycle, test-driven OpenSpec bug fixes, or keeping chat interactive during long-running background work.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Project Automation
@@ -70,14 +61,14 @@ This contract does not relocate OpenSpec changes, implementation edits, or initi
 
 ## Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `help` | Explain this skill and list public subcommands | This entrypoint |
-| `subagent-planning` | Create or update a structured parallel assignment plan for an OpenSpec change or any other task, with source references, ownership, dependencies, and verification. | [commands/subagent-planning.md](commands/subagent-planning.md) |
-| `openspec-subtask-planning` | Add a concise reminder to an OpenSpec `tasks.md` requiring task-specific plan documents for progress tracking, with optional subagent planning when requested. | [commands/openspec-subtask-planning.md](commands/openspec-subtask-planning.md) |
-| `openspec-one-pass` | Given one development request, run an OpenSpec lifecycle in one pass: explore, propose, apply, sync, and archive. | [commands/openspec-one-pass.md](commands/openspec-one-pass.md) |
-| `openspec-test-and-fix` | Run user-provided tests, document unexpected outcomes, make minimal continuation patches, then propose and apply confirmed bug fixes through OpenSpec. | [commands/openspec-test-and-fix.md](commands/openspec-test-and-fix.md) |
-| `talk-to-me` | Run or retain authorized long-running work in the background, use native background monitoring, and return chat control without waiting for completion. | [commands/talk-to-me.md](commands/talk-to-me.md) |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain this skill and list public subcommands | This entrypoint |
+| `subagent-planning` | How should this work be divided with clear ownership and dependencies? | Create or update a structured parallel assignment plan for an OpenSpec change or any other task, with source references, ownership, dependencies, and verification. | [commands/subagent-planning.md](commands/subagent-planning.md) |
+| `openspec-subtask-planning` | How should this OpenSpec change track its task-specific plans? | Add a concise reminder to an OpenSpec `tasks.md` requiring task-specific plan documents for progress tracking, with optional subagent planning when requested. | [commands/openspec-subtask-planning.md](commands/openspec-subtask-planning.md) |
+| `openspec-one-pass` | How do I complete this request through one OpenSpec lifecycle? | Given one development request, run an OpenSpec lifecycle in one pass: explore, propose, apply, sync, and archive. | [commands/openspec-one-pass.md](commands/openspec-one-pass.md) |
+| `openspec-test-and-fix` | What do these tests reveal, and which confirmed fixes are needed? | Run user-provided tests, document unexpected outcomes, make minimal continuation patches, then propose and apply confirmed bug fixes through OpenSpec. | [commands/openspec-test-and-fix.md](commands/openspec-test-and-fix.md) |
+| `talk-to-me` | How can this authorized long-running task continue while chat remains available? | Run or retain authorized long-running work in the background, use native background monitoring, and return chat control without waiting for completion. | [commands/talk-to-me.md](commands/talk-to-me.md) |
 
 ## Guardrails
 

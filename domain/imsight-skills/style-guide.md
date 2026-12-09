@@ -1,3 +1,8 @@
+---
+metadata:
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
+---
+
 # Imsight Skill Style Guide
 
 This guide defines the structure and invocation notation for skills in the Imsight suite. Skill handling uses a bundled copy of these rules.
@@ -26,6 +31,24 @@ When a workflow step involves choosing among modes, subcommands, or procedures:
 - Let the agent decide which option fits the user's task, using the information provided in the skill.
 - Do not hardcode the choice; present the options and constraints so the agent can reason about them.
 
+## Routing-table questions (required)
+
+Every table that lists subskills, subcommands, or callable operations must include a `Question it answers` column immediately after the name or route column. Apply this pattern to top-level and nested inventories, procedural/helper/misc command tables, operation indexes in reference pages, and corresponding design templates and examples.
+
+- Give every row one concise, natural-language question ending in `?`.
+- State the user or calling workflow's goal, decision, or information need. Use the parent caller's perspective for an internal helper.
+- Make the question specific enough to distinguish neighboring routes. Prefer `Where does this subject move through the clip?` over `What does tracking do?`.
+- Match the operation's actual scope and authority; a question must not imply an unsupported action or a guaranteed result.
+- Keep `Use For`, `When to Route Here`, invocation, resource-owner, and detail-link columns where they apply. The question explains the need an entry addresses; those columns retain routing conditions, execution syntax, ownership, and loading instructions.
+
+For example:
+
+| Subskill | Question it answers | When to Route Here | Load |
+| --- | --- | --- | --- |
+| `track-subjects` | Where does this subject move through the clip? | The task needs a subject's trajectory over a bounded video range. | `subskills/track-subjects/SKILL-MAIN.md` |
+
+This is a required pattern for inventories that exist, not a requirement to invent subcommands or add empty tables to a single-purpose skill.
+
 ## Subcommand structure flavor
 
 Choose the subcommand structure from the skill's functionality.
@@ -43,10 +66,10 @@ This flavor fits skills where:
 
 For this flavor, one table is enough:
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `analyze` | Analyze existing data | `commands/analyze.md` |
-| `generate` | Generate new artifacts | `commands/generate.md` |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `analyze` | What does the existing data show? | Analyze existing data | `commands/analyze.md` |
+| `generate` | How do I produce the requested artifacts? | Generate new artifacts | `commands/generate.md` |
 
 ### Complex-procedure flavor
 
@@ -113,7 +136,7 @@ Read the structure with object semantics: the main skill is an object, its role-
 - Use a subcommand, including a nested subcommand, when the procedure can operate with resources owned by its containing skill or subskill. A subcommand may have an executable detail page and child subcommands, but it does not own an independent bundled-resource tree.
 - Promote a subcommand to a subskill when it acquires resources that should be maintained, loaded, validated, or distributed as its own bundle. Size or workflow complexity alone does not require promotion.
 - List bundled subskills in the parent's role-canonical entrypoint, either in the `## Subcommands` table or in a dedicated `## Subskills` section, so the entrypoint can route invocation designators.
-- Give every direct subskill one `When to Route Here` sentence in that parent table. Synthesize the sentence from the child's frontmatter description and `## When to Use` guidance, omit context already established by the parent, retain the condition that distinguishes sibling routes, and do not copy the child description or agent short description verbatim. The sentence is routing guidance, not a replacement for explicitly loading the selected child's `SKILL-MAIN.md`.
+- Give every direct subskill a `Question it answers` entry and one `When to Route Here` sentence in that parent table. Follow **Routing-table questions (required)** for the question. Synthesize the routing sentence from the child's frontmatter description and `## When to Use` guidance, omit context already established by the parent, retain the condition that distinguishes sibling routes, and do not copy the child description or agent short description verbatim. The sentence is routing guidance, not a replacement for explicitly loading the selected child's `SKILL-MAIN.md`.
 - Every rule in this guide applies to each subskill's `SKILL-MAIN.md` and subcommand-like pages as well.
 - Inspection and migration may read a nested `SKILL.md` only as legacy input when `SKILL-MAIN.md` is absent. Creation and formatting normalize it to `SKILL-MAIN.md` without leaving a compatibility copy, and a folder containing both candidates is invalid.
 - Preserve an upstream entrypoint under `org/src/` as `SKILL-SOURCE.md`; provenance is not a runtime entrypoint.
@@ -136,20 +159,11 @@ relative-subcommand-invocation := subcommand-chain
 
 Forms such as `X()` and `X->Y()` do not invoke skill or subskill entrypoints. Under this grammar, `X->Y()` means subcommand `Y` of skill `X`, and `X->parent()->child()` means child subcommand `child` of parent subcommand `parent`.
 
-Every Imsight skill and subskill entrypoint must declare the notation at `metadata.skill_invocation_notation` in its YAML frontmatter. A subcommand or reference page must also declare it when that page uses the designators. Add frontmatter when such a non-entrypoint page has none. Nesting the custom key under the validator-supported `metadata` field keeps top-level `SKILL.md` validation compatible with Codex. Use this standard value:
+Every Imsight skill and subskill entrypoint must declare the notation at `metadata.skill_invocation_notation` in its YAML frontmatter. A subcommand or reference page must also declare it when that page uses the designators. Add frontmatter when such a non-entrypoint page has none. Nesting the custom key under the validator-supported `metadata` field keeps top-level `SKILL.md` validation compatible with Codex. Store the value as one quoted YAML scalar on one physical line; the decoded string must contain no newline or carriage-return characters. Use this standard value:
 
 ```yaml
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ```
 
 Keep this generic notation block only in YAML frontmatter; do not repeat or paraphrase it in the Markdown body. Skill-specific invocation forms, examples, and routing contracts may remain in body sections when they help operate that skill.
@@ -180,7 +194,9 @@ Below is a minimal collection-of-routines skill that follows these rules. Writer
 ```md
 ---
 name: example-skill
-description: Short description of what this skill does and when to use it.
+description: Use when existing data needs analysis or a task requires generated artifacts.
+metadata:
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Example Skill
@@ -206,11 +222,11 @@ constraints provided by this skill, then execute the plan.
 
 ## Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `analyze` | Analyze existing data | `commands/analyze.md` |
-| `generate` | Generate new artifacts | `commands/generate.md` |
-| `help` | Explain this skill and list public subcommands | This entrypoint |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `analyze` | What does the existing data show? | Analyze existing data | `commands/analyze.md` |
+| `generate` | How do I produce the requested artifacts? | Generate new artifacts | `commands/generate.md` |
+| `help` | Which operation fits this task? | Explain this skill and list public subcommands | This entrypoint |
 
 ## Project Directory
 

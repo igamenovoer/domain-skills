@@ -1,19 +1,14 @@
 ---
 name: multithink
 disable-model-invocation: true
-description: "Adjudicate already-collected independent reads of one artifact or question into findings classified by cited evidence alone, never by how many agreed, preserving every original, with one optional caller-run exchange that circulates only disputed citations and records each evidence-caused revision."
+description: "Use when already-collected independent reviews of one artifact need evidence-based adjudication."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# multithink
+
+## Overview
 
 Receive independent reads, check their evidence, and preserve the audit trail behind each finding.
 
@@ -29,6 +24,21 @@ Return a flat set of final finding records plus a full auditable report containi
 4. Check the cited material at its location and follow the reproduction where safe and read-only. Identify which cited support survives and which cited counter-support survives. Reject a citation that does not support the stated position, and record the reason. Apply the assertion-then-evidence rule below to each position, including unsourced assertions and abstentions.
 5. Optionally prepare one exchange round for disputed evidence within the stated spend limit. Circulate only the disputed citation, location and reproduction. Never circulate another reviewer's prose, confidence, positions, position counts, or whole output. The caller returns independently obtained responses; do not launch reviewers. Preserve exact exchange payloads and responses in the report. Reclassify by the same rule and record each changed finding's prior class, final class, and the specific evidence causing the change. Prose-only revisions cannot change a class.
 6. Stop when a round supplies no new independent evidence; agreement is not a stop condition. Repeated assertions or repeated citations to the same support are not new independent evidence. There is at most one exchange round: after it, stop even if new evidence arrived, state that the cap was reached, and leave unresolved findings unresolved. Without exchange, report the round-0 classifications and that no exchange occurred.
+7. Follow [workflow step 7 details](#workflow-step-7).
+
+1. no position asserted or only cannot-determine = insufficient
+2. asserted with cited support and cited counter-support = contested
+3. asserted with cited support and no cited counter-support = supported
+4. asserted with no surviving cited support = unsupported
+
+An explicit cannot-determine answer is abstention, not an assertion. An asserted but unsourced position is unsupported, never insufficient. Contested retains its support component: it is supported and opposed by cited evidence, not merely unsettled because readers disagree.
+
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
+## Workflow step details
+
+### Workflow step 7
+
 7. Emit the flat final records and full auditable report. The report includes candidates, each class's evidence rationale, panel-split provenance, evidence rejection reasons, exchange payloads and revisions if any, the stop reason, and all round-0 originals verbatim. Flag unresolved questions and the evidence needed to settle them without repairing the target.
 
 ### Finding record
@@ -46,13 +56,6 @@ Every finding carries these five fields; the finding statement, class and proven
 ### Assertion-then-evidence rule
 
 Apply these four steps in order, per position, using only surviving cited evidence:
-
-1. no position asserted or only cannot-determine = insufficient
-2. asserted with cited support and cited counter-support = contested
-3. asserted with cited support and no cited counter-support = supported
-4. asserted with no surviving cited support = unsupported
-
-An explicit cannot-determine answer is abstention, not an assertion. An asserted but unsourced position is unsupported, never insufficient. Contested retains its support component: it is supported and opposed by cited evidence, not merely unsettled because readers disagree.
 
 ## Rules
 
@@ -72,3 +75,7 @@ An explicit cannot-determine answer is abstention, not an assertion. An asserted
 4. From this subskill's folder (`<imsight-paperthin-dir>/subskills/multithink`) run `node scripts/segments.mjs verify <report> <report>.index.json <round0-file>...` with the received round-0 originals in pack order. It re-extracts every segment by its recorded byte offset and length and checks its sha256 against the index and its bytes against the original. Exit codes: 0 every segment byte-identical, 1 a mismatch, named by segment, 2 a usage error or an unreadable input. Require exit 0, not visual similarity. Without the originals it checks digests only; report any unavailable comparison as unverified.
 5. Inspect the recorded outbound exchange payloads: only disputed citation, location and reproduction were circulated, at most once. Every class change names the evidence that caused it. If no exchange occurred, say so without claiming an exchange check passed.
 6. Confirm both outputs are present, the stop reason follows the evidence rule or exchange cap, unresolved findings remain visible, and the target was not modified.
+
+## Guardrails
+
+- DO NOT decide findings by vote or rewrite the original reviews.

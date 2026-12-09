@@ -16,8 +16,8 @@ If the task does not map cleanly to these steps, plan only from the listed secon
 
 Use these subcommands under `proxy-setup`, for example: `$imsight-dev-box-network use proxy-setup proxy-scan to scan ports 7890-7897`.
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `via-ssh` | Use an SSH host as a middle host for proxy access, including SOCKS5 dynamic forwarding and local forwarding of remote proxy ports | `references/proxy-via-ssh.md` |
-| `install-proxy-scripts` | Install proxy environment scripts and populate grouped proxy candidates from local, remote, or tunneled proxy ports | `references/install-proxy-scripts.md` |
-| `proxy-scan` | Discover candidate proxy ports, then optionally update the managed shell startup proxy candidate block | `references/install-proxy-scripts.md` and `scripts/scan-proxy-candidates.py` |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `via-ssh` | How do I reach a proxy through an SSH host? | Use an SSH host as a middle host for proxy access, including SOCKS5 dynamic forwarding and local forwarding of remote proxy ports | `references/proxy-via-ssh.md` |
+| `install-proxy-scripts` | How do I install shell helpers for the available proxy routes? | Install proxy environment scripts and populate grouped proxy candidates from local, remote, or tunneled proxy ports | `references/install-proxy-scripts.md` |
+| `proxy-scan` | Which candidate proxy ports are available? | Discover candidate proxy ports, then optionally update the managed shell startup proxy candidate block | `references/install-proxy-scripts.md` and `scripts/scan-proxy-candidates.py` |

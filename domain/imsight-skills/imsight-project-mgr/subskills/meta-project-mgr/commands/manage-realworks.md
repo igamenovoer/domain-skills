@@ -14,15 +14,15 @@ If the request does not match this workflow, use the native planning tool to pla
 
 ## Actions
 
-| Action | Required inputs | Behavior |
-| --- | --- | --- |
-| `list` / `inspect` | Meta root; optional checkout keys | Read declared registrations and inspect each selected repository; uninitialized pins remain visible. |
-| `create` | New branch, committed base, checkout key | Create an independent local clone, create the named functional branch from the exact base, and register it as a submodule. No automatic push. |
-| `register` | Existing repository/ref and target key | Verify identity, branch and nested dependencies, then register and absorb the independent clone. Stop on conflicting paths or linked-worktree administration. |
-| `restore` | Key and recorded pin source | Restore the explicitly selected index/HEAD gitlink in a clean checkout; normally detached. This does not follow a branch tip. |
-| `record` | Key and intended functional commit | Record that exact commit as meta's gitlink after verification. Branch mapping alone is not a pin. Do not commit or push implicitly. |
-| `integrate` | Source ref/range and receiving functional branch | Transfer selected committed work, fast-forward/merge/cherry-pick per policy; rebase only suitable unpublished topics. Meta branch is never the code receiver. |
-| `remove` | Exact key and retained-work disposition | Deregister the submodule and remove its checkout safely. Branch deletion and Git-store purge remain separately requested actions. |
+| Action | Question it answers | Required inputs | Behavior |
+| --- | --- | --- | --- |
+| `list` / `inspect` | Which functional checkouts are registered, and what is their state? | Meta root; optional checkout keys | Read declared registrations and inspect each selected repository; uninitialized pins remain visible. |
+| `create` | How do I create and register a new functional checkout? | New branch, committed base, checkout key | Create an independent local clone, create the named functional branch from the exact base, and register it as a submodule. No automatic push. |
+| `register` | How do I register this existing repository as a functional checkout? | Existing repository/ref and target key | Verify identity, branch and nested dependencies, then register and absorb the independent clone. Stop on conflicting paths or linked-worktree administration. |
+| `restore` | How do I restore the explicitly selected recorded checkout pin? | Key and recorded pin source | Restore the explicitly selected index/HEAD gitlink in a clean checkout; normally detached. This does not follow a branch tip. |
+| `record` | How do I record this exact functional commit as the workspace pin? | Key and intended functional commit | Record that exact commit as meta's gitlink after verification. Branch mapping alone is not a pin. Do not commit or push implicitly. |
+| `integrate` | How do I transfer the selected commits into the receiving functional branch? | Source ref/range and receiving functional branch | Transfer selected committed work, fast-forward/merge/cherry-pick per policy; rebase only suitable unpublished topics. Meta branch is never the code receiver. |
+| `remove` | How do I retire this registered checkout while preserving required work? | Exact key and retained-work disposition | Deregister the submodule and remove its checkout safely. Branch deletion and Git-store purge remain separately requested actions. |
 
 ## Local Creation
 

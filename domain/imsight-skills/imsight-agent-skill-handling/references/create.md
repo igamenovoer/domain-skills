@@ -1,3 +1,8 @@
+---
+metadata:
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
+---
+
 # Create Skill
 
 ## Workflow
@@ -108,7 +113,7 @@ Rules for the frontmatter:
 - Keep the description under 500 characters if possible, 1024 maximum.
 - Write in third person.
 - Include keywords agents would search for: error messages, symptoms, tools, library names.
-- Add `metadata.skill_invocation_notation` to every created Imsight skill or subskill entrypoint, and to any other page that uses object-style invocation designators. Use the standard value from `references/imsight-skill-style-guide.md` and keep that generic notation text out of Markdown bodies.
+- Add `metadata.skill_invocation_notation` to every created Imsight skill or subskill entrypoint, and to any other page that uses object-style invocation designators. Use the standard value from `references/imsight-skill-style-guide.md` as one quoted YAML scalar on one physical line, with no newline or carriage return in the decoded value. Keep that generic notation text out of Markdown bodies.
 
 ### Required Sections
 
@@ -178,7 +183,7 @@ Validate the skill before finishing:
 7. If subcommands exist, confirm the selected subcommand structure flavor matches the skill functionality. Check every subskill, subcommand, and callable-operation table for a `Question it answers` column immediately after the name or route, with one specific, scope-accurate question ending in `?` per row; include nested inventories, reference indexes, and examples.
 8. If the skill bundles subskills, confirm each `subskills/<subskill-name>/SKILL-MAIN.md` exists with valid frontmatter, no sibling `SKILL.md`, and follows this same checklist; confirm the parent's role-canonical entrypoint lists every direct subskill in its `## Subcommands` table or a `## Subskills` section, explicitly loads the selected child's `SKILL-MAIN.md`, and gives every row one context-aware `When to Route Here` sentence that distinguishes sibling routes without copying child metadata.
 9. If a subcommand owns children, confirm its page declares each direct child in `## Subcommands`, links the child detail page, defines terminal behavior for invoking the parent without a child, and keeps all child support resources within the containing skill or subskill's resource boundary.
-10. Confirm every skill and subskill entrypoint declares `metadata.skill_invocation_notation`; if any other page uses object-style invocation designators such as `X->Y`, `X->Y->cmd()`, or `X->parent()->child()`, confirm it declares the same metadata. Confirm the generic notation text does not appear in Markdown bodies.
+10. Confirm every skill and subskill entrypoint declares `metadata.skill_invocation_notation`; if any other page uses object-style invocation designators such as `X->Y`, `X->Y->cmd()`, or `X->parent()->child()`, confirm it declares the same metadata. Confirm each value occupies one physical line, decodes without newline or carriage-return characters, and does not appear as generic notation text in Markdown bodies.
 11. Confirm every skill or subskill entrypoint designator is a bare object path, every subcommand component has `()`, every intermediate command resolves to the immediate child it declares, and no command chain returns to a bare skill or subskill component.
 12. If a direct subskill and direct subcommand share a name, confirm their declarations and uses preserve the bare subskill form and parenthesized subcommand form.
 13. Confirm every capability with a private bundled-resource tree is a skill or subskill rather than a subcommand, and confirm each subcommand uses resources owned by its containing skill or subskill.

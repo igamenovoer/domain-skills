@@ -1,18 +1,13 @@
 ---
 name: detool
-description: "Make durable artifacts portable by replacing incidental stack, vendor, model, CLI, path, quota, or harness nouns with the mechanism they mean, while keeping provenance, runbooks, and tool-subject claims concrete."
+description: "Use when incidental tool, vendor, model or host names make a durable artifact unnecessarily specific."
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
+
+# detool
+
+## Overview
 
 Remove incidental tool coupling from artifacts meant to outlive the stack that wrote them.
 
@@ -33,6 +28,8 @@ The reader must still know what to inspect, run, measure, compare, or verify.
 7. Re-read from a different stack: the artifact must remain true, portable, and executable wherever it promises action.
 8. Report neutralized couplings, deliberate keeps, and the role judgment behind each keep.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Rules
 
 - This skill is outside the family that removes machine-writing tells. It keeps durable text portable by replacing incidental stack nouns with their mechanisms; other tells are outside its scope.
@@ -52,3 +49,7 @@ Before finishing, confirm:
 2. Every rewrite preserved the actionable mechanism.
 3. Every kept tool noun is provenance, operational instruction, or the subject of its claim.
 4. The report names neutralized couplings, deliberate keeps, and any judgment calls.
+
+## Guardrails
+
+- DO NOT remove actionable procedure, evidence or constraints while abstracting incidental names.

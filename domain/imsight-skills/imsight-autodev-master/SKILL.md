@@ -2,16 +2,7 @@
 name: imsight-autodev-master
 description: Use when explicitly invoking imsight-autodev-master, routing from another Imsight skill, or using Imsight context to dispatch a maintained master workflow, raw OpenSpec invocation, or imsight-autodev-slave operation to a Houmao-managed slave. Do not use implicitly for ordinary development tasks.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Autodev Master
@@ -98,16 +89,16 @@ All workflows and invocation leaves should reuse these primitives instead of dup
 
 ### Procedural Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `inspect-slave` | Recover supported slave metadata | `references/primitives/inspect-slave.md` |
-| `init-slave-for-openspec` | Ask the slave to initialize `openspec/` | `commands/workflows/prepare-slave-for-openspec.md` |
-| `openspec-one-pass` | Dispatch the slave-owned one-pass OpenSpec lifecycle | `commands/invocations/slave-skill/openspec-one-pass.md` |
-| `openspec-explore` | Dispatch `$openspec-explore` or `/openspec-explore` | `commands/invocations/raw-openspec/explore.md` |
-| `openspec-propose` | Dispatch `$openspec-propose` or `/openspec-propose` | `commands/invocations/raw-openspec/propose.md` |
-| `openspec-apply-change` | Dispatch `$openspec-apply-change` or `/openspec-apply-change` | `commands/invocations/raw-openspec/apply-change.md` |
-| `openspec-sync-specs` | Dispatch `$openspec-sync-specs` or `/openspec-sync-specs` | `commands/invocations/raw-openspec/sync-specs.md` |
-| `openspec-archive-change` | Dispatch `$openspec-archive-change` or `/openspec-archive-change` | `commands/invocations/raw-openspec/archive-change.md` |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `inspect-slave` | Which slave is available, and what state is it in? | Recover supported slave metadata | `references/primitives/inspect-slave.md` |
+| `init-slave-for-openspec` | How do I prepare the slave's workspace for OpenSpec? | Ask the slave to initialize `openspec/` | `commands/workflows/prepare-slave-for-openspec.md` |
+| `openspec-one-pass` | How do I complete this request through one OpenSpec lifecycle? | Dispatch the slave-owned one-pass OpenSpec lifecycle | `commands/invocations/slave-skill/openspec-one-pass.md` |
+| `openspec-explore` | What needs to be understood before designing this change? | Dispatch `$openspec-explore` or `/openspec-explore` | `commands/invocations/raw-openspec/explore.md` |
+| `openspec-propose` | How should the requested change be specified and planned? | Dispatch `$openspec-propose` or `/openspec-propose` | `commands/invocations/raw-openspec/propose.md` |
+| `openspec-apply-change` | How do I implement the selected OpenSpec change? | Dispatch `$openspec-apply-change` or `/openspec-apply-change` | `commands/invocations/raw-openspec/apply-change.md` |
+| `openspec-sync-specs` | How do I bring the main specifications up to date? | Dispatch `$openspec-sync-specs` or `/openspec-sync-specs` | `commands/invocations/raw-openspec/sync-specs.md` |
+| `openspec-archive-change` | How do I archive the completed change? | Dispatch `$openspec-archive-change` or `/openspec-archive-change` | `commands/invocations/raw-openspec/archive-change.md` |
 
 ### Helper Subcommands
 
@@ -115,9 +106,9 @@ No helper subcommands are currently exposed. The internal primitives remain list
 
 ### Misc Subcommands
 
-| Subcommand | Use For | Detail |
-| --- | --- | --- |
-| `help` | Explain this master dispatch skill and list available subcommands | This entrypoint |
+| Subcommand | Question it answers | Use For | Detail |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain this master dispatch skill and list available subcommands | This entrypoint |
 
 ## Guardrails
 

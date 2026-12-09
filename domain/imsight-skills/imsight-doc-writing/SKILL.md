@@ -2,16 +2,7 @@
 name: imsight-doc-writing
 description: Use when explicitly invoking imsight-doc-writing, routing from another Imsight skill, or handling an Imsight-scoped request to draft, revise, structure, review, or polish technical Markdown, project notes, design or usage docs, architecture explanations, annotated source-code explainer webpages, Slidev presentations, or Mermaid diagrams.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Imsight Doc Writing
@@ -50,19 +41,19 @@ If the user's task does not map cleanly to these steps, use your native planning
 
 ## Subskills
 
-| Subskill | When to Route Here | Load |
-| --- | --- | --- |
-| `code-explainer` | Route here when the requested document is an implementation walkthrough that must keep commentary, equations, or data shapes aligned with exact source ranges in a webpage. | [subskills/code-explainer/SKILL-MAIN.md](subskills/code-explainer/SKILL-MAIN.md) |
-| `slidev` | Route here when the artifact is a Slidev deck or the request involves slide layout, presenter navigation, or on-demand appendix slides. | [subskills/slidev/SKILL-MAIN.md](subskills/slidev/SKILL-MAIN.md) |
+| Subskill | Question it answers | When to Route Here | Load |
+| --- | --- | --- | --- |
+| `code-explainer` | How do I explain implementation details alongside the source code? | Route here when the requested document is an implementation walkthrough that must keep commentary, equations, or data shapes aligned with exact source ranges in a webpage. | [subskills/code-explainer/SKILL-MAIN.md](subskills/code-explainer/SKILL-MAIN.md) |
+| `slidev` | How do I create or adjust a Slidev presentation? | Route here when the artifact is a Slidev deck or the request involves slide layout, presenter navigation, or on-demand appendix slides. | [subskills/slidev/SKILL-MAIN.md](subskills/slidev/SKILL-MAIN.md) |
 
 ## Subcommands
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `help` | Explain this documentation-writing skill and list available subskills and subcommands | This entrypoint |
-| `mermaid-graphing` | Create, revise, troubleshoot, or style Mermaid diagrams in Markdown, including flowcharts, sequence diagrams, state diagrams, class diagrams, ER diagrams, timelines, and Gantt charts | [commands/mermaid-graphing.md](commands/mermaid-graphing.md) |
-| `format-mermaid` | Reformat existing Mermaid diagrams in one or more Markdown documents to match the `mermaid-graphing` portable style | [commands/format-mermaid.md](commands/format-mermaid.md) |
-| `mermaid-syntax-check` | Check Mermaid source text or an `.mmd` file with the `mermaid` package without rendering an image or launching a browser | [commands/mermaid-syntax-check.md](commands/mermaid-syntax-check.md) |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain this documentation-writing skill and list available subskills and subcommands | This entrypoint |
+| `mermaid-graphing` | How do I create or revise the requested Mermaid diagram? | Create, revise, troubleshoot, or style Mermaid diagrams in Markdown, including flowcharts, sequence diagrams, state diagrams, class diagrams, ER diagrams, timelines, and Gantt charts | [commands/mermaid-graphing.md](commands/mermaid-graphing.md) |
+| `format-mermaid` | How do I bring this Mermaid diagram into the portable style? | Reformat existing Mermaid diagrams in one or more Markdown documents to match the `mermaid-graphing` portable style | [commands/format-mermaid.md](commands/format-mermaid.md) |
+| `mermaid-syntax-check` | Is this Mermaid source syntactically valid? | Check Mermaid source text or an `.mmd` file with the `mermaid` package without rendering an image or launching a browser | [commands/mermaid-syntax-check.md](commands/mermaid-syntax-check.md) |
 
 ## General Documentation Pass
 

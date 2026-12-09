@@ -10,6 +10,8 @@ Use this reference when the Sangfor VDI session dies a few seconds after the des
 4. Restart the container, have the user log in again, and verify the session stays up past window creation and past the previous crash point in `vdi_session.log`.
 5. If the patch target bytes do not match, do not write anything; fall back to the derivation recipe.
 
+If the request does not map cleanly to these steps, use the native planning tool to plan within this workflow's stated scope, invocation lane and approval gates. Report a blocker when those constraints leave no supported path.
+
 ## Symptom Recognition
 
 All of these together identify this bug:

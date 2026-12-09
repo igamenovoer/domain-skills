@@ -2,16 +2,7 @@
 name: houmao-system
 description: Use when an Imsight dev-box task installs Houmao, manages Houmao system skills, or creates a Houmao specialist that launches Claude Code with Kimi credentials.
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Houmao System Setup
@@ -37,11 +28,11 @@ If the task does not map cleanly to these steps, use the native planning tool to
 
 ## Subcommands
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `houmao-setup` | Install Houmao, verify `houmao-mgr`, or install Houmao system skills. | `references/houmao-skills-and-manager.md` |
-| `houmao-claude-kimi-specialist` | Create a Houmao specialist that launches Claude Code with Kimi credentials. | `references/houmao-claude-kimi-specialist.md` |
-| `help` | Explain this subskill and list its commands. | This entrypoint |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `houmao-setup` | How do I install or verify Houmao and its system skills? | Install Houmao, verify `houmao-mgr`, or install Houmao system skills. | `references/houmao-skills-and-manager.md` |
+| `houmao-claude-kimi-specialist` | How do I create a Houmao specialist using Claude Code and Kimi? | Create a Houmao specialist that launches Claude Code with Kimi credentials. | `references/houmao-claude-kimi-specialist.md` |
+| `help` | Which operation fits this task? | Explain this subskill and list its commands. | This entrypoint |
 
 ## Resource Ownership
 

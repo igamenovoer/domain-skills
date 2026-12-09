@@ -2,16 +2,7 @@
 name: sangfor-vdi-arm64
 description: Use when setting up the Sangfor VDI (aDesk / 深信服桌面云) Linux client on an arm64/aarch64 Ubuntu host, when the x86_64-only client must run under qemu-user or box64 instruction translation inside Docker, when the VDI gateway is reachable only through an intermediate SSH host or HTTP proxy, or when vdi_session dies a few seconds after login (libusb hotplug NULL-context SIGSEGV).
 metadata:
-  skill_invocation_notation: >
-    Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use
-    SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is
-    accepted only as legacy input when SKILL-MAIN.md is absent.
-    Skill and subskill entrypoints use bare object paths: `X` invokes skill X and
-    `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components:
-    `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of
-    subskill Y, and `X->parent()->child()` invokes child subcommand child exposed
-    by parent subcommand parent. Intermediate subcommands act as object generators.
-    Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints.
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
 
 # Sangfor VDI Client on arm64 Ubuntu
@@ -45,13 +36,13 @@ If the task does not map cleanly to these steps, use the native planning tool to
 
 ### Procedural Subcommands
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `qemu-container-setup` | Build and run the amd64 Ubuntu client container under qemu-user binfmt and show its GUI on the host X desktop. | `references/qemu-container-setup.md` |
-| `network-bridge` | Reach an isolated VDI gateway through an intermediate SSH host or HTTP proxy when the arm64 host has no direct route. | `references/network-bridge.md` |
-| `session-crash-fix` | Diagnose and binary-patch the post-login `vdi_session` SIGSEGV caused by a NULL libusb context in the hotplug listener. | `references/session-crash-fix.md` |
-| `client-feature-tuning` | Enable the rvldisk mapped drive, use clipboard file copy, or run the session windowed at a chosen resolution after basic setup works. | `references/client-feature-tuning.md` |
-| `native-routes` | Assess the native arm64 deb and box64 routes, their packaging prerequisites, and their known failure modes. | `references/native-routes.md` |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `qemu-container-setup` | How do I run the amd64 VDI client on this arm64 host? | Build and run the amd64 Ubuntu client container under qemu-user binfmt and show its GUI on the host X desktop. | `references/qemu-container-setup.md` |
+| `network-bridge` | How can this host reach the isolated VDI gateway? | Reach an isolated VDI gateway through an intermediate SSH host or HTTP proxy when the arm64 host has no direct route. | `references/network-bridge.md` |
+| `session-crash-fix` | What causes the VDI session crash, and how do I repair it? | Diagnose and binary-patch the post-login `vdi_session` SIGSEGV caused by a NULL libusb context in the hotplug listener. | `references/session-crash-fix.md` |
+| `client-feature-tuning` | How do I enable the requested VDI client features? | Enable the rvldisk mapped drive, use clipboard file copy, or run the session windowed at a chosen resolution after basic setup works. | `references/client-feature-tuning.md` |
+| `native-routes` | Can a native arm64 or box64 client satisfy this VDI setup? | Assess the native arm64 deb and box64 routes, their packaging prerequisites, and their known failure modes. | `references/native-routes.md` |
 
 ### Helper Subcommands
 
@@ -59,9 +50,9 @@ No helper subcommands are currently exposed.
 
 ### Misc Subcommands
 
-| Subcommand | Use For | Load |
-| --- | --- | --- |
-| `help` | Explain this subskill and list its commands. | This entrypoint |
+| Subcommand | Question it answers | Use For | Load |
+| --- | --- | --- | --- |
+| `help` | Which operation fits this task? | Explain this subskill and list its commands. | This entrypoint |
 
 ## Resource Ownership
 
