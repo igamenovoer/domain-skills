@@ -16,6 +16,7 @@ For other requests, use the native planning tool; a pending choice authorizes no
 | `mark-life-style` | `human-speak/mark-life-style` | `human-speak-mark-life-style` | [h1–h8](mark-life-style-principles.md#principle-index) | [Detail](../commands/mark-life-style.md) |
 | `han-style` | `human-speak/han-style` | `human-speak-han-style` | [h1–h5](han-style-principles.md#principle-index) | [Detail](../commands/han-style.md) |
 | `ste-style` | `human-speak/ste-style` | `human-speak-ste-style` | [h1–h5](ste-style-principles.md#principle-index) | [Detail](../commands/ste-style.md) |
+| `visual-thinker-style` | `human-speak/visual-thinker-style` | `human-speak-visual-thinker-style` | [h1–h2](visual-thinker-style-principles.md#principle-index) | [Detail](../commands/visual-thinker-style.md) |
 
 Use only declared bindings. Catalog path: `.imsight-arts/mentality/<storage-key>-principles.md`; catalog marker key: `imsight-skill:imsight-mentality-mgr/<storage-key>-principles`. Memory uses the state identity. Each flavor has its own entry in the [unified section](../../../references/runtime-injection.md#unified-mentality-section), labeled with Human Speak and the flavor.
 

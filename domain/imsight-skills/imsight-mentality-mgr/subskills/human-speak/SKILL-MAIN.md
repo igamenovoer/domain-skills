@@ -31,6 +31,7 @@ Use this inventory for the chooser without reading every catalog.
 | `mark-life-style` | Mark-Life's `agent-to-human`. | Direct answers, useful detail, accurate evidence, plain language, focused sentences, named actors, readable structure, precise references. | [Command](commands/mark-life-style.md) |
 | `han-style` | Test Double's Han readability guidance. | Reader context, clear answers, connected explanations, technical meaning, precision; agent-chosen structure. | [Command](commands/han-style.md) |
 | `ste-style` | Dustin Yuchen Teng's `asd-ste100` skill. | Stable terms, explicit relationships, direct language, faithful claims, sufficient clarity; no STE compliance requirement. | [Command](commands/ste-style.md) |
+| `visual-thinker-style` | Imsight's `graph-it` shortcut. | ASCII diagrams for relational content: draw structure and flow, keep layout compact and monospace-safe. | [Command](commands/visual-thinker-style.md) |
 
 ## Flavor Selection
 
