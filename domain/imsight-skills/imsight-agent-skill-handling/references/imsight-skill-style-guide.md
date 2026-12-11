@@ -11,6 +11,12 @@ This is the local bundled copy of the Imsight skill style guide used by `format`
 
 This guide specifies a small set of structural rules that every skill must follow. It is intentionally minimal: it does not prescribe a fixed section order, dictate writing style, or prevent skill writers from adding additional sections as they see fit. Writers may include any other sections (references, examples, configuration notes, etc.) in whatever order and style works best for their skill, as long as the rules below are satisfied.
 
+## Conversation state and artifacts
+
+Design skills to use the active chat context as their default working memory. Carry decisions, preferences, intermediate results and references to existing resources into later calls in that conversation. Treat “remember this” as an instruction to use the value in this chat. The runtime manages its KV cache. If an earlier detail is missing from the available context, ask for that detail.
+
+Create an artifact only when the user explicitly requests the deliverable or asks to save particular state outside the conversation. Write the fewest files or records that fulfill that request. On a request to save state, store just the requested values in the designated destination and return its path or ID in chat. Write an additional log, receipt, manifest or checkpoint only if the user explicitly requests it. A configured output path only selects a destination after the user asks to save.
+
 ## Workflow section (required)
 
 Every skill and subcommand-like page must have a `## Workflow` section near the top. This is the agent's entrypoint.
@@ -210,11 +216,11 @@ One-paragraph explanation of the skill's purpose.
 When this skill is invoked, execute the following steps in order.
 
 1. **Determine the target directory**. See **Project Directory**.
-2. **Resolve the output location**. See **Output Directory Discovery**.
+2. **Identify the requested deliverable**. Resolve an output location only for a requested artifact. See **Output Directory Discovery**.
 3. **Select the appropriate subcommand** from the **Subcommands** section below.
    Let the agent choose the subcommand that best matches the user's task.
 4. **Execute the selected subcommand's workflow**. See the linked detail page.
-5. **Capture results** following the artifact rules in **Capturing Knowledge**.
+5. **Return the result** in chat or deliver the requested artifact. See **Returning Results**.
 
 If the user's task does not map cleanly to these steps, use your native
 planning tool to build a step-by-step plan using the subcommands and
@@ -235,19 +241,20 @@ directory if none is given.
 
 ## Output Directory Discovery
 
-Resolve `<output-dir>` in this priority:
+When the user asks for a file, resolve `<output-dir>` in this order:
 
 1. User-provided location.
 2. `EXAMPLE_SKILL_OUTPUT_DIR` environment variable.
 3. `<project-dir>/.example-skill/output/` by default.
 
-## Capturing Knowledge
+## Returning Results
 
-Write results to `<output-dir>/results/<timestamp>-<what>.md`.
+Return analysis and working decisions in chat. If the user requests a Markdown report, write the report at the resolved destination and return its path.
 
 ## Guardrails
 
-- DO NOT write results outside the resolved output directory.
+- DO NOT save working state outside the conversation without an explicit user request.
+- DO NOT write a requested artifact outside its resolved output directory.
 
 ## Additional sections
 

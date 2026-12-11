@@ -7,16 +7,16 @@ metadata:
 
 ## Workflow
 
-Use this reference to generate a self-contained design overview document for a proposed skill from a user task. Unlike `create`, `design` does not write skill files; it produces a read-only `design-overview.md` intended for human review before implementation.
+Use this reference to present a self-contained skill design for review in the current chat. Save the design to a file only when the user explicitly asks for one.
 
 1. **Confirm the task and capture intent**. See **Intent Capture**.
 2. **Classify the skill type** based on what it must do. See **Skill Type**.
-3. **Choose the subcommand structure flavor**. See **Subcommand Structure**. Default to a multi-subcommand skill with a `help` subcommand unless the task clearly maps to a single technique or pattern.
+3. **Design the public interface** using the [object-oriented design defaults](skill-layout.md#object-oriented-design-defaults) for choices the user leaves open. Then choose the **Subcommand Structure** that fits the callers and workflow.
 4. **Propose a name, description, and role-aware entrypoint layout** that conform to the Imsight skill format. See **Authoring the Proposed Skill**.
-5. **Resolve the output location** using **Output Contract**.
-6. **Draft the design overview document** by reading and adapting **Design Document Template**.
-7. **Validate the design document** using **Validation**.
-8. **Write the output file** and return a concise chat summary with the file path, proposed skill name, and next recommended step.
+5. **Identify the requested output**. Resolve a file location only for a requested saved design. See **Output Contract**.
+6. **Draft the overview** in the conversation using **Design Document Template**.
+7. **Validate the design** using **Validation**.
+8. **Deliver the overview** in chat by default. For a requested file, write the overview once and return its path and a brief summary.
 
 If the user's task does not map cleanly to these steps, use your native planning tool to build a step-by-step plan from the available design guidance and the user's request, then execute the plan.
 
@@ -69,6 +69,8 @@ Decide whether any capability should be a bundled subskill under `subskills/<sub
 
 ### Subcommand Design Guide
 
+Start with one call a user needs to make. Identify its arguments, result and any state it reads or changes. Pass working state through the conversation by default. Tie each proposed artifact to a requested deliverable or an explicit request for persistence. Use that contract to decide which behavior belongs in the parent, which can vary behind a subskill, and which steps can stay private.
+
 Group CRUD operations that target the same domain object into one subcommand with action arguments. Prefer `manage-toolbox` over separate `list-toolboxes`, `show-toolbox`, `enable-toolbox`, `disable-toolbox`, and `uninstall-toolbox` subcommands unless the actions have different audiences, safety gates, or workflow dependencies.
 
 Use separate subcommands for different user goals, not for every verb. A smaller subcommand surface is easier to route, document, test, and explain.
@@ -117,7 +119,7 @@ For discipline-enforcing skills, also include:
 
 ## Output Contract
 
-By default, `design` writes one Markdown document named `design-overview.md`. Resolve the output directory in this order:
+By default, return the design in chat and keep drafts and decisions in the active conversation. Only when the user explicitly requests a design file, resolve its destination in this order:
 
 1. Use the file path explicitly provided by the user. If the user provides a directory, write `<provided-dir>/design-overview.md`.
 2. Otherwise, use `IMSIGHT_SKILL_OUTPUT_DIR` when set, writing `<output-dir>/<slug>/design-overview.md` where `<slug>` is derived from the proposed skill name and contains no more than six words.
@@ -129,7 +131,7 @@ Do not write any other skill files. Do not create `SKILL.md`, `SKILL-MAIN.md`, `
 
 ## Design Document Template
 
-Read `references/design-output-template.md` and use it as the default scaffold for `design-overview.md`. Copy the template, replace placeholders with concrete content from the proposed skill design, remove sections that do not apply, and keep the document self-contained.
+Use `references/design-output-template.md` as the outline for the chat response or requested file. Replace placeholders with concrete content, omit inapplicable sections, and keep the overview self-contained.
 
 Keep the overview concise. Prefer the sections in the template over older heavy sections such as `Proposed File Inventory`, `Formal Skill Process`, `Skill Process Explanation`, or `Evidence Handoffs`.
 
@@ -144,7 +146,7 @@ When adapting the template:
 
 ## Validation
 
-Validate the design document before writing the output file:
+Validate the overview before delivery:
 
 1. Confirm the proposed skill frontmatter has valid YAML with `name` and `description`.
 2. Confirm `name` uses letters, numbers, and hyphens only.
@@ -158,17 +160,18 @@ Validate the design document before writing the output file:
 10. If the design includes subskills, confirm every direct child uses `SKILL-MAIN.md`, has one `When to Route Here` sentence that distinguishes it from sibling routes, omits parent-established context, remains separate from private-resource justification, and is explicitly loaded only after parent selection.
 11. If the design includes subskills or object designators, confirm skill and subskill entrypoints use bare paths, every subcommand component uses `()`, and no command chain returns to a bare component, including when a direct subskill and direct subcommand share a name.
 12. Confirm `Calls To External Skills` lists only external dependencies, not internal helper subcommands or context files.
-13. Confirm the output location was resolved and documented correctly according to **Output Contract**.
-14. Confirm the design document does not propose writing actual skill files.
+13. Confirm the design is delivered in chat by default and that any file write corresponds to an explicit request under **Output Contract**.
+14. Confirm skill implementation files are created only in response to a creation request.
 15. If the design includes user/AI chat examples, confirm they include the example-content warning.
+16. Trace a representative call from its declared inputs to its result. Check that interchangeable implementations honor the shared contract and that the next call can use state from the chat. For explicitly requested persistence, check that it writes only the requested state.
 
-Report any validation failures and fix them before writing the output file.
+Resolve validation failures before delivering the overview.
 
 ## Chat Response
 
 Return a brief response with:
 
-- output file path,
+- the design itself, or its path and summary when the user requested a file,
 - proposed skill name,
 - subcommand structure flavor chosen,
 - validation notes or unresolved assumptions,

@@ -32,9 +32,13 @@ If the user's task does not map cleanly to these steps, <FREEFORM_FALLBACK_RULE>
 
 This section lists the public workflows, nested command objects, subskills, and low-level primitives the skill can route to. Procedural subcommands represent user-facing tasks; helper subcommands represent reusable authoring or inspection steps. Direct and nested subcommands use resources owned by their containing skill or subskill. A capability that needs a private bundled-resource tree is a subskill.
 
+For each public operation, give its inputs, result and any working state passed through the conversation. If the user requests a file or saved state, identify the smallest artifact that fulfills that request, its owner, and the reference returned to chat.
+
 ### Subskills
 
 <SUBSKILL_INTRO_OR_NO_SUBSKILLS_SENTENCE>
+
+For interchangeable specializations, describe their common contract and the behavior each supplies. For collaborating subskills, identify the result passed between them.
 
 | Subskill | Question it answers | Invocation | Private Resources | When to Route Here |
 | --- | --- | --- | --- | --- |
@@ -60,9 +64,9 @@ This section lists the public workflows, nested command objects, subskills, and 
 
 <PROCEDURAL_SUBCOMMAND_INTRO_OR_NO_PROCEDURAL_SUBCOMMANDS_SENTENCE>
 
-| Subcommand | Question it answers | Invocation | Resource Owner | Use For | Load |
-| --- | --- | --- | --- | --- | --- |
-| `<SUBCOMMAND>` | <QUESTION_THIS_SUBCOMMAND_ANSWERS>? | `<FULL_SUBCOMMAND_INVOCATION>` | `<CONTAINING_SKILL_OR_SUBSKILL>` | <PURPOSE> | `<DETAIL_PATH>` or this entrypoint |
+| Subcommand | Question it answers | Invocation | Resource Owner | Use For | Inputs and result | Load |
+| --- | --- | --- | --- | --- | --- | --- |
+| `<SUBCOMMAND>` | <QUESTION_THIS_SUBCOMMAND_ANSWERS>? | `<FULL_SUBCOMMAND_INVOCATION>` | `<CONTAINING_SKILL_OR_SUBSKILL>` | <PURPOSE> | <CALLER_ARGUMENTS_AND_RETURNED_VALUE_OR_ARTIFACT_REFERENCE> | `<DETAIL_PATH>` or this entrypoint |
 
 ### Misc Subcommands
 
@@ -88,11 +92,11 @@ sequenceDiagram
     U->>S: Ask to <NATURAL_LANGUAGE_REQUEST>.
     S->>P: Route to <WORKFLOW_OR_STAGE>.
     P->>H: Compose <HELPER_OR_INTERNAL_STEP>.
-    H-->>P: Return <ARTIFACTS_OR_VALIDATION_NOTES>.
+    H-->>P: Return <VALUE_OR_EXISTING_REFERENCE>.
     P->>C: Call <EXTERNAL_VALIDATION_MUTATION_OR_INSPECTION>.
     C-->>P: Return <OUTPUTS_OR_DIAGNOSTICS>.
     P-->>S: Return <SUBCOMMAND_RESULT>.
-    S-->>U: Return <FINAL_REPORT_OR_OUTPUT_PATH>.
+    S-->>U: Return <CHAT_RESULT_OR_REQUESTED_ARTIFACT_PATH>.
 ```
 
 ## Calls To External Skills

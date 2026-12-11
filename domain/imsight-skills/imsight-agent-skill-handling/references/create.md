@@ -12,8 +12,8 @@ Use this reference to create a new skill from a user request. Because `imsight-a
 1. **Confirm the task and locate the skill home**. See **Skill Home**.
 2. **Capture intent** from the user's request and conversation history. See **Intent Capture**.
 3. **Classify the skill type** based on what it must do. See **Skill Type**.
-4. **Choose the subcommand structure flavor** if the skill needs subcommands. See **Subcommand Structure**.
-5. **Initialize the standard skill layout** in the skill home. See **Skill Layout**. Create only the directories and files the skill's shape requires; skip anything that already exists and never overwrite existing files.
+4. **Choose the public interface and subcommand structure**. Use the supplied design when present. Resolve unspecified structure with the [object-oriented design defaults](skill-layout.md#object-oriented-design-defaults) and **Subcommand Structure**.
+5. **Initialize the minimal skill layout**. Write the entrypoint and only the resources needed to deliver the requested skill. Keep planning decisions and validation notes in chat. See **Skill Layout**. Skip anything that already exists and never overwrite existing files.
 6. **Author a minimal role-canonical entrypoint** that captures the requested behavior and is already format-compliant. Use `SKILL.md` for the top-level skill and `SKILL-MAIN.md` for each bundled subskill. See **Authoring the Skill**.
 7. **Validate** the skill frontmatter and structure. See **Validation**.
 8. **Return a brief in-chat summary** that lists the files written and the validation result.
@@ -79,12 +79,12 @@ When the shape includes subskills, capture the decisive trigger for each child a
 
 ## Skill Layout
 
-A host-discoverable skill folder follows the OpenAI skill-creator layout: a required `SKILL.md`, a recommended `agents/openai.yaml`, and optional bundled resource directories (`scripts/`, `references/`, `assets/`). A parent-scoped subskill follows the same resource layout but uses `SKILL-MAIN.md` so recursive exact-`SKILL.md` scanners do not register it independently. See [skill-layout.md](skill-layout.md) for the full layout, including the Imsight `commands/` convention for subcommand detail pages and the Imsight `subskills/` convention for bundled nested skills.
+A host-discoverable skill requires `SKILL.md`. A parent-scoped subskill uses `SKILL-MAIN.md`. Choose optional resources to fit the requested deliverable. See [skill-layout.md](skill-layout.md) for the full layout, including the Imsight `commands/` convention for subcommand detail pages and the Imsight `subskills/` convention for bundled nested skills.
 
 When initializing a skill:
 
 - Create `SKILL.md` for the top-level skill root.
-- Create `agents/openai.yaml` unless it already exists. Generate it from the skill content.
+- Create `agents/openai.yaml` when the user requests UI metadata or the chosen runtime requires it.
 - Create `scripts/` only when the skill bundles executable code.
 - Create `references/` only when the skill has detail pages, style guides, schemas, or other reference material.
 - Create `assets/` only when the skill bundles static resources used in output.
@@ -96,6 +96,8 @@ When initializing a skill:
 ## Authoring the Skill
 
 Write a minimal role-canonical entrypoint that captures the user's request: `SKILL.md` for the top-level skill and `SKILL-MAIN.md` for each parent-scoped subskill. Write it in format-compliant form from the start; do not rely on a later `format` pass to fix structure or description.
+
+Put shared guarantees on the owning entrypoint. On each public command page, or beside its procedure when inline, state the arguments, result and any visible effects. Teach the skill to carry working state between calls in the current chat. Only when the user asks for an artifact or external persistence should the skill write the requested output and return its reference. Keep backend-specific instructions inside the implementing subskill or helper. See [Conversation state and artifacts](imsight-skill-style-guide.md#conversation-state-and-artifacts).
 
 ### Required Frontmatter
 
@@ -188,7 +190,8 @@ Validate the skill before finishing:
 12. If a direct subskill and direct subcommand share a name, confirm their declarations and uses preserve the bare subskill form and parenthesized subcommand form.
 13. Confirm every capability with a private bundled-resource tree is a skill or subskill rather than a subcommand, and confirm each subcommand uses resources owned by its containing skill or subskill.
 14. If the skill includes use-case or chat-turn examples, confirm AI response examples show only visible response content and do not expose hidden reasoning or thinking process unless the user explicitly requested that, and confirm the examples include a visible warning that the user/AI chat content is for example purposes only and that implementations should learn its style, intent, and semantics rather than hardcoding the example content.
-15. If a skill validator such as `skill-creator/scripts/quick_validate.py` is available, run it on the target skill folder.
+15. Read a public command as its caller. Check that its arguments and result are clear and that specializations honor shared guarantees. Trace what stays in chat. For each artifact the command would write, identify the user's request for that deliverable or for saving that state.
+16. If a skill validator such as `skill-creator/scripts/quick_validate.py` is available, run it on the target skill folder.
 
 Report any validation failures and fix them before returning the summary.
 
@@ -198,7 +201,7 @@ Do not run pressure scenarios as part of `create`. After the skill is written, t
 
 ## Output Contract
 
-By default, `create` writes files inside the target skill folder and returns a brief chat summary. It does not produce analysis reports under `<output-dir>`.
+An explicit request to create a skill authorizes its entrypoint and the supporting files needed for the requested behavior. Return the file paths and validation result in chat. Write additional design notes, state snapshots, or reports only if the user also asks for them.
 
 The chat summary must include:
 

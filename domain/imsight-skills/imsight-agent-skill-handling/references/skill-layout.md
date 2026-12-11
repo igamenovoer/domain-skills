@@ -7,6 +7,17 @@ metadata:
 
 This page documents the standard skill directory layout, based on the OpenAI skill-creator guide, plus the local Imsight conventions used by skills in this repository.
 
+## Object-oriented design defaults
+
+When a prompt specifies the outcome and leaves the internal structure open, prefer good object-oriented design (OOD), as you would when designing a reusable module. Honor explicit user choices. Start with the smallest interface that supports the caller's goal. A single stateless operation can return its answer directly.
+
+- **Skill as class or module.** Give it one cohesive responsibility. Identify what every supported use must guarantee and which inputs, policies or implementations may vary. Expose operations in the caller's vocabulary and keep provider-specific details with their owner.
+- **Subskill as specialization or collaborator.** Model a specialized subskill as a subclass when a caller can use it through the parent's contract. Declare the shared inputs, results and guarantees once, and document what the specialization changes. Use composition for a child with a separate responsibility. Directory nesting expresses resource ownership in both cases.
+- **Subcommand as function.** For each public operation, name the arguments the caller supplies, any prerequisites, and the observable result. For operations that change state, explain the effect and what a caller should expect on failure or retry. Keep helper operations behind the public entrypoint when callers have no independent use for them.
+- **State in the conversation.** Pass decisions, values and existing references between calls through the current chat. Only externalize state when the user asks to save it. In that case, name the smallest artifact, its writer and the reference a later call can consume. See [Conversation state and artifacts](imsight-skill-style-guide.md#conversation-state-and-artifacts).
+
+For example, a report skill can keep the selected format in chat and show a preview there. If the user asks for a PDF or HTML file, `render()` writes that file and returns its path in chat. A later `verify()` can use the path from the conversation. Saving export preferences for another session is a separate persistence request.
+
 ## Standard Layout
 
 A skill is a self-contained folder. A standalone or host-discoverable skill root must contain `SKILL.md`. A parent-scoped subskill must contain `SKILL-MAIN.md` instead. Everything else is optional and should only be created when the skill actually needs it.
@@ -14,7 +25,7 @@ A skill is a self-contained folder. A standalone or host-discoverable skill root
 ```text
 <skill-name>/
 ├── SKILL.md          # Required. YAML frontmatter + Markdown instructions.
-├── agents/           # Recommended. Runtime UI metadata.
+├── agents/           # Optional. Runtime UI metadata.
 │   └── openai.yaml
 └── Bundled Resources # Optional. Only create directories the skill needs.
     ├── scripts/      # Executable code (Python, Bash, etc.)
@@ -27,14 +38,14 @@ A skill is a self-contained folder. A standalone or host-discoverable skill root
 - **Frontmatter** (YAML): `name` and `description`. These are the only fields Codex reads to decide whether to trigger the skill. Every Imsight skill and subskill entrypoint also carries `skill_invocation_notation` under the validator-supported `metadata` mapping; see **Skill Invocation Notation** under **Imsight Local Conventions**.
 - **Body** (Markdown): Instructions and guidance. Loaded only after the skill triggers.
 
-### `agents/openai.yaml` (recommended)
+### `agents/openai.yaml` (optional)
 
 UI-facing metadata for skill lists and chips. Contains:
 
 - `interface`: `display_name`, `short_description`, `default_prompt`
 - `policy`: e.g., `allow_implicit_invocation`
 
-Generate this file from the skill content rather than hardcoding it. Do not include optional interface fields (icons, brand color, etc.) unless explicitly provided.
+Include this file when UI metadata is requested or required by the chosen runtime. Generate it from the skill content. Include optional interface fields such as icons or brand color only when explicitly provided.
 
 Template:
 
