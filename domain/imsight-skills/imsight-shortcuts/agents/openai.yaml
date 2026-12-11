@@ -5,6 +5,6 @@ interface:
     Use $imsight-shortcuts to list available shortcuts.
     Invoke imsight-shortcuts->enlighten-me() to explain a subject or the previous reply using a selected mentality.
     Invoke imsight-shortcuts->graph-it() to explain a subject or the previous reply with ASCII diagrams.
-    Invoke imsight-shortcuts->openspec-one-pass() to run the OpenSpec lifecycle for a development request.
+    Invoke imsight-shortcuts->easy-talker() with on or off to keep the Mark-Life and Visual Thinker writing styles in session memory.
 policy:
   allow_implicit_invocation: false

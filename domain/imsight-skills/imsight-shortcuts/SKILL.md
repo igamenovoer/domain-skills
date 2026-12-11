@@ -1,6 +1,6 @@
 ---
 name: imsight-shortcuts
-description: Use when the user invokes imsight-shortcuts or requests a maintained shortcut such as enlighten-me, graph-it for ASCII diagrams, or a local OpenSpec one-pass run.
+description: Use when the user invokes imsight-shortcuts or requests a maintained shortcut such as enlighten-me, graph-it for ASCII diagrams, or easy-talker for session writing-style toggles.
 metadata:
   skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
@@ -21,7 +21,7 @@ For other requests, use the native planning tool to build and execute a plan fro
 
 ## Invocation
 
-Invoke a command directly, such as `imsight-shortcuts->openspec-one-pass()` with a development request, or use `$imsight-shortcuts use <subcommand>` with the command's inputs.
+Invoke a command directly, such as `imsight-shortcuts->graph-it()` with an explanation request, or use `$imsight-shortcuts use <subcommand>` with the command's inputs.
 
 ## Subcommands
 
@@ -30,7 +30,7 @@ Invoke a command directly, such as `imsight-shortcuts->openspec-one-pass()` with
 | `help` | Which operation fits this task? | List the available shortcuts and what they do. | This entrypoint |
 | `enlighten-me` | How can this subject be explained clearly? | Explain a supplied subject or the previous substantive reply using a selected mentality. | [Enlighten Me](commands/enlighten-me.md) |
 | `graph-it` | How can an ASCII diagram explain this subject? | Explain a supplied subject or the previous substantive reply with ASCII diagrams. | [Graph It](commands/graph-it.md) |
-| `openspec-one-pass` | How do I complete this request through one OpenSpec lifecycle? | Run a development request through the OpenSpec lifecycle in the target workspace. | [OpenSpec One-Pass](commands/openspec-one-pass.md) |
+| `easy-talker` | How do I keep the Mark-Life and Visual Thinker styles on for this session? | Turn both Human Speak flavors on or off in this agent's session memory. | [Easy Talker](commands/easy-talker.md) |
 
 ## Maintenance
 
