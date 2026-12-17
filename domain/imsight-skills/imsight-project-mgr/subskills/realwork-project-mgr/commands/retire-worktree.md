@@ -38,5 +38,9 @@ If the task does not map cleanly to these steps, use your native planning tool t
 
 ## Example Prompts
 
-- `Use $imsight-project-mgr->realwork-project-mgr retire-worktree to remove the completed temporary feature worktree while keeping its branch.`
-- `Use $imsight-project-mgr->realwork-project-mgr retire-worktree to clean up .imsight-arts/worktrees/worktree-20261120-080000 after confirming no unmerged changes remain.`
+> These examples illustrate the intent and response style. Use the actual checkout and results. Do not hardcode the example content.
+
+| User prompt | Expected reply |
+| --- | --- |
+| `Use $imsight-project-mgr->realwork-project-mgr->retire-worktree() to remove the completed temporary feature worktree while keeping its branch.` | Report the removal result, preserved branch and reachable commit, or the reason retirement stopped. |
+| `Use $imsight-project-mgr->realwork-project-mgr->retire-worktree() to clean up .imsight-arts/worktrees/worktree-20261120-080000 after confirming no unmerged changes remain.` | Report outstanding retention risks or confirm removal and the state of the retained refs and shared resources. |

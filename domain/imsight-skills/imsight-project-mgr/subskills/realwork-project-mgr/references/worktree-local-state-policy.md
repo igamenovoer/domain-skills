@@ -1,8 +1,10 @@
 # Worktree Local-State Policy
 
-This reference defines the local-resource and Pixi environment contract for temporary in-repo Git worktrees created in standalone realwork repositories.
+## Existing Linked Worktrees
 
-## Default Link Candidates
+For an existing standalone worktree, including one created outside the primary checkout, follow [symlink-for-worktree](../commands/symlink-for-worktree.md). Inspect ignored directories and ask for a selection before making any changes. The automatic agent-directory and Pixi defaults below apply only when creating temporary in-repo worktrees.
+
+## Default Link Candidates at Creation
 
 - `.claude`
 - `.codex`

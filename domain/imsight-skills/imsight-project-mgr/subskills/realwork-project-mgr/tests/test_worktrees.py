@@ -3,16 +3,17 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
-
+from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "scripts"
 DETECT_SCRIPT = SCRIPTS_DIR / "detect_project_kind.sh"
 CREATE_WORKTREE_SCRIPT = SCRIPTS_DIR / "create_in_repo_worktree.sh"
 CREATE_IMPL_SCRIPT = SCRIPTS_DIR / "create_impl_in_repo_worktree.sh"
+SYMLINK_SCRIPT = SCRIPTS_DIR / "symlink_for_worktree.py"
 
 
 class RealworkWorktreeTests(unittest.TestCase):
@@ -183,6 +184,147 @@ class RealworkWorktreeTests(unittest.TestCase):
         kv_partial = self.parse_kv(res_partial.stdout)
         self.assertEqual(kv_partial["PROJECT_KIND"], ["ambiguous"])
         self.assertEqual(kv_partial["META_SIGNATURES"], ["realworks_dir"])
+
+    def _symlink(self, repo: Path, *args: str, success: bool = True) -> list[dict[str, str]]:
+        run = subprocess.run(
+            [sys.executable, str(SYMLINK_SCRIPT), *args],
+            cwd=repo,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(run.returncode == 0, success, run.stderr or run.stdout)
+        return [json.loads(line) for line in run.stdout.splitlines()]
+
+    def test_review_and_link_only_selected_ignored_directories(self) -> None:
+        """Preview an external worktree and verify selective, repeatable linking."""
+
+        repo = self.init_standalone_repo("main repo")
+        with (repo / ".gitignore").open("a") as rules:
+            rules.write("node_modules/\ndata/*\n!data/README.md\n.kimi-code/\ntmp/\n")
+        (repo / "data").mkdir()
+        (repo / "data/README.md").write_text("Keep this tracked file.")
+        self.run_git(repo, "add", ".")
+        self.run_git(repo, "commit", "-m", "Add data and frontend rules")
+        target = self.root / "outside worktree"
+        self.run_git(repo, "worktree", "add", "--detach", str(target))
+        modules, data = "web/app/node_modules", "data/training set"
+        for name in (".pixi/envs/default", modules, data, "tmp", ".kimi-code"):
+            directory = repo / name
+            directory.mkdir(parents=True)
+            (directory / "item").touch()
+
+        header, *rows = self._symlink(target / "src")
+        self.assertEqual(header, {"primary": str(repo), "worktree": str(target)})
+        inventory = {row["path"]: row for row in rows}
+        self.assertEqual(
+            {name for name, row in inventory.items() if row["status"] == "review"},
+            {".pixi", modules, data},
+        )
+        self.assertIn("untracked", inventory[modules]["reason"])
+        self.assertEqual(inventory[".kimi-code"]["status"], "skip")
+        self.assertEqual(inventory["tmp"]["status"], "skip")
+        self.assertFalse((target / "web").exists())
+        self.assertFalse((target / data).exists())
+        self.assertFalse((target / ".pixi").exists())
+
+        selection = ("--repo", str(target), "--link", modules, "--link", data)
+        _, first, second = self._symlink(repo, *selection)
+        self.assertEqual((first["reason"], second["reason"]), ("untracked", "ignored"))
+        for name in (modules, data):
+            self.assertTrue((target / name).is_symlink())
+            self.assertTrue((target / name / "item").samefile(repo / name / "item"))
+        self.assertFalse((target / ".pixi").exists())
+        self.assertFalse((target / "data").is_symlink())
+        self.assertEqual(self.run_git(target, "status", "--short", "-uall"), f"?? {modules}")
+        self.assertEqual(self.run_git(repo, "status", "--short"), "")
+        _, *again = self._symlink(repo, *selection)
+        self.assertEqual([row["status"] for row in again], ["already-linked"] * 2)
+
+    def test_link_rechecks_conflicts_and_rejects_unsafe_paths(self) -> None:
+        """Preserve tracked paths, new conflicts, broken links and linked ancestors."""
+
+        repo = self.init_standalone_repo()
+        with (repo / ".git/info/exclude").open("a") as rules:
+            rules.write("data/\nprivate/\nother/\n")
+        target = repo / ".imsight-arts/worktrees/test"
+        self.run_git(repo, "worktree", "add", "--detach", str(target))
+        for name in ("data/one", "data/two", "other/sub", ".claude", "unignored"):
+            directory = repo / name
+            directory.mkdir(parents=True)
+            (directory / "item").touch()
+        (repo / "private").symlink_to(repo / "data")
+        (repo / ".pixi").mkdir()
+        (repo / ".pixi/.gitignore").touch()
+        _, good, empty = self._symlink(target, "--candidate", "data/one", "--candidate", ".pixi")
+        self.assertEqual(good["status"], "review")
+        self.assertEqual(empty["status"], "skip")
+        (target / "data/one").mkdir(parents=True)
+        (target / "data/two").symlink_to("missing")
+        (target / "other").symlink_to(self.root)
+        before = self.run_git(target, "status", "--short", "-uall")
+        for name in (
+            "data/one",
+            "data/two",
+            "other/sub",
+            "private/one",
+            ".git",
+            ".claude",
+            "src",
+            "unignored",
+            "../data",
+            str(repo / "data"),
+            ".imsight-arts/worktrees",
+        ):
+            with self.subTest(name=name):
+                _, row = self._symlink(target, "--link", name, success=False)
+                self.assertIn(row["status"], {"blocked", "skip"})
+        self.assertFalse((target / "data/one").is_symlink())
+        self.assertEqual((target / "data/two").readlink(), Path("missing"))
+        self.assertFalse((self.root / "sub").exists())
+        self.assertEqual(self.run_git(target, "status", "--short", "-uall"), before)
+
+    def test_link_checks_target_index_and_ignore_rules_independently(self) -> None:
+        """Protect tracked but missing data and respect worktree-specific ignore rules."""
+
+        repo = self.init_standalone_repo()
+        target = repo / ".imsight-arts/worktrees/branch"
+        self.run_git(repo, "worktree", "add", "-b", "feature", str(target))
+        with (repo / ".gitignore").open("a") as rules:
+            rules.write("data/\nmodels/\n")
+        for name in ("data", "models", ".pixi/envs/default"):
+            directory = repo / name
+            directory.mkdir(parents=True)
+            (directory / "item").touch()
+        (target / "data").mkdir()
+        (target / "data/tracked").touch()
+        self.run_git(target, "add", "--force", "data/tracked")
+        (target / "data/tracked").unlink()
+        (target / "data").rmdir()
+        before = self.run_git(target, "status", "--short")
+
+        _, data, models = self._symlink(target, "--link", "data", "--link", "models", success=False)
+        self.assertIn("tracked", data["reason"])
+        self.assertIn("ignore rule", models["reason"])
+        self.assertEqual(self.run_git(target, "status", "--short"), before)
+        self.assertFalse((target / "data").exists())
+        self.assertFalse((target / "models").exists())
+        _, pixi = self._symlink(target, "--link", ".pixi")
+        self.assertEqual(pixi["status"], "linked")
+        self.assertTrue((target / ".pixi").samefile(repo / ".pixi"))
+
+    def test_link_requires_a_linked_standalone_checkout(self) -> None:
+        """Refuse primary, non-Git, meta, attached and ambiguous targets."""
+
+        repo = self.init_standalone_repo()
+        meta, attached = self.init_metaproj_repo()
+        for directory in (self.root, repo):
+            self.assertEqual(self._symlink(directory, success=False), [])
+        (repo / "realworks").mkdir()
+        for parent in (meta, attached, repo):
+            target = self.root / f"linked-{parent.name}"
+            self.run_git(parent, "worktree", "add", "--detach", str(target))
+            self.assertEqual(self._symlink(target, "--link", ".pixi", success=False), [])
 
     def test_create_in_repo_worktree_links_state_and_rejects_meta(self) -> None:
         """Create temporary clean worktrees on standalone repos and block metaproj."""

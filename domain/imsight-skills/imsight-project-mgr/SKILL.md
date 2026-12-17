@@ -1,6 +1,6 @@
 ---
 name: imsight-project-mgr
-description: Use when the user explicitly invokes imsight-project-mgr or another loaded skill routes project setup, a metaproj/realworks migration, branch-specific submodule development, temporary in-repo worktrees in standalone repositories, project rules, editor configuration, agent-driven instructional testing, or product release management here.
+description: Use when the user explicitly invokes imsight-project-mgr or another loaded skill routes project setup, a metaproj/realworks migration, branch-specific submodule development, temporary in-repo worktrees, symlinks for Git-ignored directories in existing standalone worktrees, project rules, editor configuration, agent-driven instructional testing, or product release management here.
 metadata:
   skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
@@ -34,8 +34,9 @@ The distinction is purpose: product functionality and its verification belong to
 ## Workflow
 
 1. **Confirm scope.** Continue on explicit invocation or an explicit route from a loaded skill. Honor discussion-only requests without writing reports or project files.
+   - For `symlink-for-worktree()`, load `realwork-project-mgr` and start with its [linked worktree check](subskills/realwork-project-mgr/commands/symlink-for-worktree.md#linked-worktree-check) before inspecting the project. Stop if the selected directory is outside a linked worktree.
 2. **Resolve ownership and topology.** Identify the requested functional checkout, meta workspace, or standalone project; when parallel development or temporary worktrees are requested, detect `meta-project` versus `realwork` signatures first via `subskills/realwork-project-mgr/scripts/detect_project_kind.sh`. Do not interpret the shell cwd as permission to edit every repository beneath it.
-3. **Select a child** from **Subskills** and load only its `SKILL-MAIN.md` plus the linked resources needed by the request.
+3. **Select a direct command or child** from **Subcommands** or **Subskills**. For a routed request load the owning child's `SKILL-MAIN.md` and only the resources needed by the request.
 4. **Pass explicit context.** Include the selected checkout and branch, meta root when present, detected topology, requested operation, existing authorization, and relevant specification location.
 5. **Report the result.** Distinguish files, refs, environment setup, verification, and publication actually completed from remaining work.
 
@@ -45,7 +46,7 @@ If the request crosses several capabilities, use the native planning tool to ord
 
 | Subskill | Question it answers | When to Route Here | Entrypoint |
 | --- | --- | --- | --- |
-| `realwork-project-mgr` | How do I organize and operate this functional checkout? | Route here for functional project structure, acquisition controls, project guidance, product releases, or temporary in-repo Git worktrees in standalone realwork repositories. | [SKILL-MAIN.md](subskills/realwork-project-mgr/SKILL-MAIN.md) |
+| `realwork-project-mgr` | How do I organize and operate this functional checkout? | Route here for functional project structure, acquisition controls, project guidance, product releases, temporary in-repo worktrees or linking ignored directories into an existing standalone Git worktree. | [SKILL-MAIN.md](subskills/realwork-project-mgr/SKILL-MAIN.md) |
 | `meta-project-mgr` | How do I organize and operate the shared development workspace? | Route here to create or migrate a metaproj workspace, manage realwork branch submodules, or configure shared tools and resources. | [SKILL-MAIN.md](subskills/meta-project-mgr/SKILL-MAIN.md) |
 | `vscode-config` | How do I scope editor watching and analysis to useful source trees? | Route here to scope editor file watching or Python analysis around authored source and large obtained/generated trees. | [SKILL-MAIN.md](subskills/vscode-config/SKILL-MAIN.md) |
 | `agent-driven-testing` | How do I define, run and assess a live agent-driven test? | Route here to propose, author, run, audit, or report live agent-driven verification suites with tracked test definitions (`<cases-dir>/<case-slug>/`, defaulting to `<realwork>/tests/instructional/`), isolated test outputs (`<output-dir>/<test-slug>/`), and durable test reports (`.imsight-arts/...`). | [SKILL-MAIN.md](subskills/agent-driven-testing/SKILL-MAIN.md) |
@@ -54,7 +55,8 @@ If the request crosses several capabilities, use the native planning tool to ord
 
 | Subcommand | Question it answers | Use for |
 | --- | --- | --- |
-| `help` | Which operation fits this task? | Explain the ownership split and available children; perform no setup. |
+| `symlink-for-worktree` | Which ignored directories should this existing Git worktree share with the primary checkout? | Route to `imsight-project-mgr->realwork-project-mgr->symlink-for-worktree()` for [inspection, recommendations and confirmation](subskills/realwork-project-mgr/commands/symlink-for-worktree.md). |
+| `help` | Which operation fits this task? | Explain the ownership split, direct commands and available children without performing setup. |
 
 Invoke `imsight-project-mgr->meta-project-mgr->init-meta-project()` to initialize a Pixi-managed meta workspace with a selected set of branch submodules, defaulting to `realworks/main`, or `imsight-project-mgr->meta-project-mgr->migrate-project()` for an existing combined project. Initialization includes the complete default meta and realwork directory scaffolds from the responsibility contract, with existing same-name directories preserved. A new OpenSpec root requires an explicit user request and OpenSpec CLI initialization. Standalone functional project setup and temporary in-repo worktrees belong to `realwork-project-mgr`.
 

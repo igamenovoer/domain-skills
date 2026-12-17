@@ -53,6 +53,10 @@ If the source ref is a local branch not checked out in another worktree, the hel
 
 ## Example Prompts
 
-- `Use $imsight-project-mgr->realwork-project-mgr create-in-repo-worktree to create a temporary clean worktree for this standalone repository.`
-- `Use $imsight-project-mgr->realwork-project-mgr create-in-repo-worktree from branch release/1.4 and reuse the local agent directories and Pixi environment.`
-- `Use $imsight-project-mgr->realwork-project-mgr create-in-repo-worktree for a bounded inspection while keeping current uncommitted changes untouched.`
+> These examples illustrate the intent and response style. Use the actual checkout and results. Do not hardcode the example content.
+
+| User prompt | Expected reply |
+| --- | --- |
+| `Use $imsight-project-mgr->realwork-project-mgr->create-in-repo-worktree() to create a temporary clean worktree for this standalone repository.` | Give the new path, source ref, checkout mode, commit, link results and explicit retirement step. |
+| `Use $imsight-project-mgr->realwork-project-mgr->create-in-repo-worktree() from branch release/1.4 and reuse the local agent directories and Pixi environment.` | Report the selected revision and which agent directories and Pixi environment were shared or skipped. |
+| `Use $imsight-project-mgr->realwork-project-mgr->create-in-repo-worktree() for a bounded inspection while keeping current uncommitted changes untouched.` | Identify the clean snapshot and report whether the original changes stayed intact. |

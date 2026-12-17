@@ -88,6 +88,10 @@ If the helper reports an existing branch or path, stop and choose whether to con
 
 ## Example Prompts
 
-- `Use $imsight-project-mgr->realwork-project-mgr impl-in-repo-worktree to implement this feature on a fresh local branch without disturbing my checkout.`
-- `Use $imsight-project-mgr->realwork-project-mgr impl-in-repo-worktree to fix the failing runtime bug, run relevant tests, and leave the branch local for review.`
-- `Use $imsight-project-mgr->realwork-project-mgr impl-in-repo-worktree on openspec/changes/<change-name> and use $openspec-apply-change inside the worktree.`
+> These examples illustrate the intent and response style. Use the actual checkout and results. Do not hardcode the example content.
+
+| User prompt | Expected reply |
+| --- | --- |
+| `Use $imsight-project-mgr->realwork-project-mgr->impl-in-repo-worktree() to implement this feature on a fresh local branch without disturbing my checkout.` | Name the worktree, new branch, snapshot and final commits, shared resources and checks. |
+| `Use $imsight-project-mgr->realwork-project-mgr->impl-in-repo-worktree() to fix the failing runtime bug, run relevant tests, and leave the branch local for review.` | Summarize the fix, test outcomes, local commit and pending retirement. |
+| `Use $imsight-project-mgr->realwork-project-mgr->impl-in-repo-worktree() on openspec/changes/<change-name> and use $openspec-apply-change inside the worktree.` | Identify the resolved change, worktree and branch, completed tasks, verification and local commits. |

@@ -41,5 +41,9 @@ Use a compact table with `Name`, `Kind`, `Path`, `Branch`, `Clean`, `Versus Prim
 
 ## Example Prompts
 
-- `Use $imsight-project-mgr->realwork-project-mgr inspect-worktrees and show which temporary branches are ahead of main.`
-- `Use $imsight-project-mgr->realwork-project-mgr inspect-worktrees before we retire the temporary feature worktree.`
+> These examples illustrate the intent and response style. Use the actual checkout and results. Do not hardcode the example content.
+
+| User prompt | Expected reply |
+| --- | --- |
+| `Use $imsight-project-mgr->realwork-project-mgr->inspect-worktrees() and show which temporary branches are ahead of main.` | Show each worktree’s path, branch, status and ahead/behind counts against main. |
+| `Use $imsight-project-mgr->realwork-project-mgr->inspect-worktrees() before we retire the temporary feature worktree.` | Summarize the selected worktree’s changes, unmerged commits and local resources that need attention. Confirm inspection made no changes. |

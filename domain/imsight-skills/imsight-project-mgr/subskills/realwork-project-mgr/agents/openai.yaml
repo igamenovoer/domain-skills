@@ -1,4 +1,4 @@
 interface:
   display_name: "realwork-project-mgr"
   short_description: "Maintain functional project structure, resources, releases, and standalone temp worktrees"
-  default_prompt: "Use $imsight-project-mgr->realwork-project-mgr for the selected functional project or temporary in-repo worktrees in a standalone repository."
+  default_prompt: "Use $imsight-project-mgr->realwork-project-mgr for functional projects or standalone temporary worktrees. For $imsight-project-mgr->realwork-project-mgr->symlink-for-worktree(), first verify the target is a linked Git worktree, then recommend ignored directories and link only confirmed paths."
