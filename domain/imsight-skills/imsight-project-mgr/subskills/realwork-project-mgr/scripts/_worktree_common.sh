@@ -104,21 +104,6 @@ has_tracked_files_in_worktree() {
     git -C "$worktree_path" ls-files -- "$rel_path" | grep -q .
 }
 
-is_pixi_project() {
-    local repo_root="$1"
-    local pyproject_path="$repo_root/pyproject.toml"
-
-    if [[ -f "$repo_root/pixi.toml" || -f "$repo_root/pixi.lock" ]]; then
-        return 0
-    fi
-
-    if [[ -f "$pyproject_path" ]] && grep -Eq '^\[tool\.pixi([.]|])?' "$pyproject_path"; then
-        return 0
-    fi
-
-    return 1
-}
-
 validate_link_dir() {
     local dir_name="$1"
 
@@ -128,6 +113,10 @@ validate_link_dir() {
     fi
 
     case "$dir_name" in
+        .pixi|.pixi/*|*/.pixi|*/.pixi/*)
+            echo "error: --link-dir cannot share .pixi. Run pixi install --frozen in the worktree when needed." >&2
+            exit 2
+            ;;
         /*|..|../*|*/../*|*/..)
             echo "error: link directory must remain repository-relative: $dir_name" >&2
             exit 2
@@ -171,9 +160,6 @@ symlink_dir_if_safe() {
     mkdir -p "$(dirname "$target_path")"
     ln -s "$source_path" "$target_path"
     linked_dirs+=("$rel_path")
-    if [[ "$rel_path" == ".pixi" ]]; then
-        PIXI_MODE="shared"
-    fi
 }
 
 link_standard_local_state() {
@@ -207,11 +193,6 @@ link_standard_local_state() {
         add_unique_dir "$dir_name"
     done
 
-    PIXI_MODE="none"
-    if is_pixi_project "$repo_root" && [[ -e "$repo_root/.pixi" || -L "$repo_root/.pixi" ]]; then
-        add_unique_dir ".pixi"
-    fi
-
     for dir_name in "${link_dirs[@]}"; do
         symlink_dir_if_safe "$repo_root" "$worktree_path" "$dir_name"
     done
@@ -220,7 +201,8 @@ link_standard_local_state() {
 print_link_results() {
     local dir_name=""
 
-    echo "PIXI_MODE=$PIXI_MODE"
+    # Creation neither links nor installs a Pixi environment.
+    echo "PIXI_MODE=none"
 
     for dir_name in "${linked_dirs[@]}"; do
         echo "LINKED=$dir_name"

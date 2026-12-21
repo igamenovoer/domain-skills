@@ -13,12 +13,13 @@ Usage: create_in_repo_worktree.sh [--repo PATH] [--branch REF] [--path TARGET_PA
 Create a temporary clean git worktree inside a standalone realwork repository
 and symlink selected untracked local-state directories into it. Refuses
 metaproj workspaces and attached realwork submodules.
+For Pixi, run pixi install --frozen in the new worktree for each needed environment.
 
 Options:
   --repo PATH        Repository path. Default: current working tree.
   --branch REF       Branch or ref to base the worktree on. Default: current branch.
   --path TARGET_PATH Target path. Default: <repo-root>/.imsight-arts/worktrees/worktree-<ts>
-  --link-dir NAME    Extra directory to symlink if it exists and is untracked.
+  --link-dir NAME    Extra untracked directory to symlink. Paths under or named .pixi are excluded.
   -h, --help         Show this help.
 EOF
 }

@@ -15,7 +15,7 @@ When this command is invoked, execute the following steps in order.
 2. **Resolve the source repository and ref**. Use the user-selected ref, or the current branch; require an explicit ref for a detached checkout.
 3. **Resolve an ignored in-repo target**. Use the user-provided path or `<repo-root>/.imsight-arts/worktrees/worktree-<UTC timestamp>`. Ensure the resolved path stays inside the repository, avoids `extern/trees/`, and is ignored by Git (see **Ignore Rules**).
 4. **Create the worktree with the bundled helper**. Run the command in **Helper Invocation** and never copy the repository manually.
-5. **Apply temporary local-state policy**. Follow [worktree-local-state-policy.md](../references/worktree-local-state-policy.md). Share an existing untracked `.pixi` by default for a Pixi-managed repository.
+5. **Check local resources**. Follow the [local-state policy](../references/worktree-local-state-policy.md). If Pixi is needed, recommend an independent `pixi install --frozen` inside the new worktree for the required environments. Creation alone leaves Pixi unprovisioned.
 6. **Verify and report**. Report `PROJECT_KIND`, `WORKTREE_KIND`, `WORKTREE`, `SOURCE_REF`, `CHECKOUT_MODE`, `COMMIT`, `BRANCH`, `PIXI_MODE`, and each `LINKED`, `SKIPPED_TRACKED`, `SKIPPED_MISSING`, or `SKIPPED_CONFLICT` result. State that retirement remains explicit via `retire-worktree()`.
 
 If the task does not map cleanly to these steps, use your native planning tool to build a step-by-step plan from the topology-detection, Git, path, ignore, local-state, and safety constraints in this command, then execute the plan.
@@ -27,7 +27,7 @@ If the task does not map cleanly to these steps, use your native planning tool t
 - Source ref: current branch from `git branch --show-current`.
 - Target path: `<repo-root>/.imsight-arts/worktrees/worktree-<timestamp>`.
 - Timestamp: `YYYYMMDD-HHMMSS` in UTC.
-- Pixi mode: `shared` when the repository is Pixi-managed and source `.pixi` exists and links cleanly; otherwise `none`.
+- `PIXI_MODE=none` means the helper neither links nor installs `.pixi`.
 - Extra link directories: none.
 - External tree exposure: prohibited.
 
@@ -58,5 +58,5 @@ If the source ref is a local branch not checked out in another worktree, the hel
 | User prompt | Expected reply |
 | --- | --- |
 | `Use $imsight-project-mgr->realwork-project-mgr->create-in-repo-worktree() to create a temporary clean worktree for this standalone repository.` | Give the new path, source ref, checkout mode, commit, link results and explicit retirement step. |
-| `Use $imsight-project-mgr->realwork-project-mgr->create-in-repo-worktree() from branch release/1.4 and reuse the local agent directories and Pixi environment.` | Report the selected revision and which agent directories and Pixi environment were shared or skipped. |
+| `Use $imsight-project-mgr->realwork-project-mgr->create-in-repo-worktree() from release/1.4 and tell me how to run the GUI environment.` | Report the revision and agent-directory links. If the worktree defines `gui`, recommend `pixi install --frozen -e gui` there. |
 | `Use $imsight-project-mgr->realwork-project-mgr->create-in-repo-worktree() for a bounded inspection while keeping current uncommitted changes untouched.` | Identify the clean snapshot and report whether the original changes stayed intact. |

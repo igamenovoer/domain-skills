@@ -219,8 +219,10 @@ class RealworkWorktreeTests(unittest.TestCase):
         inventory = {row["path"]: row for row in rows}
         self.assertEqual(
             {name for name, row in inventory.items() if row["status"] == "review"},
-            {".pixi", modules, data},
+            {modules, data},
         )
+        self.assertEqual(inventory[".pixi"]["status"], "skip")
+        self.assertIn("pixi install --frozen", inventory[".pixi"]["reason"])
         self.assertIn("untracked", inventory[modules]["reason"])
         self.assertEqual(inventory[".kimi-code"]["status"], "skip")
         self.assertEqual(inventory["tmp"]["status"], "skip")
@@ -292,7 +294,7 @@ class RealworkWorktreeTests(unittest.TestCase):
         self.run_git(repo, "worktree", "add", "-b", "feature", str(target))
         with (repo / ".gitignore").open("a") as rules:
             rules.write("data/\nmodels/\n")
-        for name in ("data", "models", ".pixi/envs/default"):
+        for name in ("data", "models"):
             directory = repo / name
             directory.mkdir(parents=True)
             (directory / "item").touch()
@@ -309,9 +311,79 @@ class RealworkWorktreeTests(unittest.TestCase):
         self.assertEqual(self.run_git(target, "status", "--short"), before)
         self.assertFalse((target / "data").exists())
         self.assertFalse((target / "models").exists())
-        _, pixi = self._symlink(target, "--link", ".pixi")
-        self.assertEqual(pixi["status"], "linked")
-        self.assertTrue((target / ".pixi").samefile(repo / ".pixi"))
+
+    def test_existing_worktree_excludes_pixi_and_preserves_legacy_links(self) -> None:
+        """Keep Pixi out of user selections and leave legacy link targets untouched."""
+
+        repo = self.init_standalone_repo()
+        target = self.root / "linked"
+        self.run_git(repo, "worktree", "add", "--detach", str(target))
+        env = repo / ".pixi/envs/default"
+        env.mkdir(parents=True)
+        marker = env / "editable.pth"
+        marker.write_text(str(repo / "src"))
+        for name in (".pixi", ".pixi/envs/default", "subproject/.pixi"):
+            with self.subTest(name=name):
+                _, row = self._symlink(target, "--link", name, success=False)
+                self.assertEqual(row["status"], "skip")
+                self.assertIn("pixi install --frozen", row["reason"])
+        link = target / ".pixi"
+        self.assertFalse(link.is_symlink())
+        self.assertFalse(link.exists())
+        for source in (repo / ".pixi", self.root / "missing"):
+            with self.subTest(source=source):
+                link.symlink_to(source)
+                _, row = self._symlink(target, "--candidate", ".pixi")
+                self.assertIn("legacy", row["reason"])
+                _, rejected = self._symlink(target, "--link", ".pixi", success=False)
+                self.assertEqual(rejected, row)
+                self.assertEqual(link.readlink(), source)
+                link.unlink()
+                self.assertEqual(marker.read_text(), str(repo / "src"))
+
+    def test_create_rejects_explicit_pixi_paths_before_mutation(self) -> None:
+        """Reject Pixi link arguments before either helper creates a branch or worktree."""
+
+        repo = self.init_standalone_repo()
+        (repo / ".pixi/envs/default").mkdir(parents=True)
+        before = self.run_git(repo, "worktree", "list", "--porcelain")
+        for script, args in (
+            (CREATE_WORKTREE_SCRIPT, ()),
+            (CREATE_IMPL_SCRIPT, ("--topic", "test")),
+        ):
+            for name in (".pixi", "./.pixi/", ".pixi/envs/default", "sub/.pixi", "sub/.pixi/envs"):
+                with self.subTest(script=script.name, name=name):
+                    result = self.run_script(script, "--repo", str(repo), *args, "--link-dir", name)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn("pixi install --frozen", result.stderr)
+        self.assertEqual(self.run_git(repo, "worktree", "list", "--porcelain"), before)
+        self.assertEqual(self.run_git(repo, "branch", "--list"), "* main")
+        self.assertEqual(self.run_git(repo, "status", "--short"), "")
+
+    def test_impl_snapshot_excludes_untracked_legacy_pixi_symlinks(self) -> None:
+        """Exclude links missed by directory-only ignore rules from implementation commits."""
+
+        repo = self.init_standalone_repo()
+        source = self.root / "shared"
+        source.mkdir()
+        (source / "marker").touch()
+        (repo / ".pixi").symlink_to(source)
+        (repo / "src/.pixi").symlink_to(self.root / "missing")
+        (repo / "src/.pixi-example").touch()
+        (repo / "fixture").mkdir()
+        (repo / "fixture/.pixi").write_text("tracked file")
+        self.run_git(repo, "add", "fixture/.pixi")
+        result = self.run_script(CREATE_IMPL_SCRIPT, "--repo", str(repo), "--topic", "isolation")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        info = self.parse_kv(result.stdout)
+        target = Path(info["WORKTREE"][0])
+        for name in (".pixi", "src/.pixi"):
+            self.assertTrue((repo / name).is_symlink())
+            self.assertFalse((target / name).is_symlink())
+            self.assertEqual(self.run_git(target, "ls-files", "--", name), "")
+        self.assertTrue((target / "src/.pixi-example").is_file())
+        self.assertEqual((target / "fixture/.pixi").read_text(), "tracked file")
+        self.assertTrue((source / "marker").is_file())
 
     def test_link_requires_a_linked_standalone_checkout(self) -> None:
         """Refuse primary, non-Git, meta, attached and ambiguous targets."""
@@ -331,7 +403,8 @@ class RealworkWorktreeTests(unittest.TestCase):
 
         repo = self.init_standalone_repo("clean-wt")
         (repo / ".claude").mkdir()
-        (repo / ".pixi").mkdir()
+        (repo / ".pixi/envs/default").mkdir(parents=True)
+        (repo / "inputs").mkdir()
         self.run_git(repo, "branch", "feature/other")
 
         detached = self.run_script(CREATE_WORKTREE_SCRIPT, "--repo", str(repo))
@@ -340,9 +413,11 @@ class RealworkWorktreeTests(unittest.TestCase):
         wt_path = Path(kv_detached["WORKTREE"][0])
         self.assertEqual(kv_detached["PROJECT_KIND"], ["standalone-realwork"])
         self.assertEqual(kv_detached["CHECKOUT_MODE"], ["detached"])
-        self.assertEqual(kv_detached["PIXI_MODE"], ["shared"])
+        self.assertEqual(kv_detached["PIXI_MODE"], ["none"])
+        self.assertNotIn(".pixi", kv_detached["LINKED"])
         self.assertTrue((wt_path / ".claude").is_symlink())
-        self.assertTrue((wt_path / ".pixi").is_symlink())
+        self.assertFalse((wt_path / ".pixi").is_symlink())
+        self.assertFalse((wt_path / ".pixi").exists())
 
         # Detection inside the linked worktree marks IS_LINKED_WORKTREE=true, and nesting is blocked.
         nested_detect = self.parse_kv(self.run_script(DETECT_SCRIPT, "--repo", str(wt_path)).stdout)
@@ -359,11 +434,16 @@ class RealworkWorktreeTests(unittest.TestCase):
             "feature/other",
             "--path",
             ".imsight-arts/worktrees/other",
+            "--link-dir",
+            "inputs",
         )
         self.assertEqual(branch_wt.returncode, 0, branch_wt.stderr)
         kv_branch = self.parse_kv(branch_wt.stdout)
         self.assertEqual(kv_branch["CHECKOUT_MODE"], ["branch"])
         self.assertEqual(kv_branch["BRANCH"], ["feature/other"])
+        branch_path = Path(kv_branch["WORKTREE"][0])
+        self.assertTrue((branch_path / "inputs").samefile(repo / "inputs"))
+        self.assertFalse((branch_path / ".pixi").is_symlink())
 
         meta, attached = self.init_metaproj_repo()
         meta_fail = self.run_script(CREATE_WORKTREE_SCRIPT, "--repo", str(meta))
@@ -379,7 +459,7 @@ class RealworkWorktreeTests(unittest.TestCase):
 
         repo = self.init_standalone_repo("impl-wt")
         (repo / ".claude").mkdir()
-        (repo / ".pixi").mkdir()
+        (repo / ".pixi/envs/default").mkdir(parents=True)
         (repo / "src/app.py").write_text('VALUE = "dirty"\n')
         (repo / "src/extra.py").write_text("EXTRA = 1\n")
 
@@ -396,13 +476,15 @@ class RealworkWorktreeTests(unittest.TestCase):
         kv = self.parse_kv(res.stdout)
         self.assertEqual(kv["PROJECT_KIND"], ["standalone-realwork"])
         self.assertEqual(kv["IMPL_BRANCH"], ["feature/my-feature"])
-        self.assertEqual(kv["PIXI_MODE"], ["shared"])
+        self.assertEqual(kv["PIXI_MODE"], ["none"])
+        self.assertNotIn(".pixi", kv["LINKED"])
 
         wt_path = Path(kv["WORKTREE"][0])
         self.assertEqual((wt_path / "src/app.py").read_text(), 'VALUE = "dirty"\n')
         self.assertEqual((wt_path / "src/extra.py").read_text(), "EXTRA = 1\n")
         self.assertTrue((wt_path / ".claude").is_symlink())
-        self.assertTrue((wt_path / ".pixi").is_symlink())
+        self.assertFalse((wt_path / ".pixi").is_symlink())
+        self.assertFalse((wt_path / ".pixi").exists())
         self.assertEqual(self.run_git(repo, "branch", "--show-current"), "main")
         self.assertIn(".imsight-arts/impl-branches/", (repo / ".gitignore").read_text())
 

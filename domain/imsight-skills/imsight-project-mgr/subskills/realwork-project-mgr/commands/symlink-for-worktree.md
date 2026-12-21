@@ -46,10 +46,11 @@ A `review` result only establishes filesystem eligibility. For each useful candi
 
 | Directory | What to check |
 | --- | --- |
-| `.pixi` | Look for actual installed environments, compatible manifests, platform and locks. Flag editable installs or absolute paths that could load the primary checkout's code. Skip metadata-only directories. |
 | `node_modules` | Match the owning package, workspace, lockfile, runtime and native dependencies. Check local package links for references back to primary source. Skip unrelated examples and scratch installs. |
 | Data, models, assets and reference checkouts | Prefer the narrowest input directory the task consumes. Preserve tracked README files and acquisition controls. Treat inspection-only references as optional. |
 | Other ignored directories | Check project-specific relative paths. Skip secrets, credentials, agent state, caches, logs, build artifacts, mutable outputs and broad mixed roots. Avoid reading secret contents. |
+
+Always exclude `.pixi`, its contents and any alias or parent that would share the environment. If Pixi is needed, recommend [an independent install](../references/worktree-local-state-policy.md#independent-pixi-environments) with `pixi install --frozen` inside the worktree. Flag legacy links for [read-only inspection](inspect-worktrees.md) before any Pixi use. Leave them untouched.
 
 Skip incompatible or uncertain resources, existing independent directories, conflicting or broken symlinks, tracked paths and indirect sources. The [creation defaults](../references/worktree-local-state-policy.md) do not grant consent here.
 

@@ -16,7 +16,7 @@ When this command is invoked, execute the following steps in order.
 3. **Classify each worktree**. Assign each registered entry using **Classification Contract**.
 4. **Inspect Git state**. For every accessible worktree, report path, HEAD, branch or detached state, lock or prune state, tracked and untracked cleanliness, and submodule state when relevant. Distinguish skill-owned local-state symlinks from unexpected untracked files.
 5. **Compare branches**. Resolve the requested primary branch, calculate merge bases and left/right commit counts, and report ahead or behind without fetching unless network access was requested.
-6. **Inspect local environment links**. Report whether `.pixi` is absent, an independent directory, or a symlink, and inspect linked agent directories.
+6. **Inspect local state**. Apply **Pixi status** to each registered root. Inspect agent-directory links separately.
 7. **Report health and suggested operations**. Identify stale registrations, dirty worktrees, unintegrated commits, and divergence; suggest the narrowest command without mutating state.
 
 If the task does not map cleanly to these steps, use your native planning tool to build a read-only inspection plan from the topology, Git, lifecycle, and environment evidence in this command, then execute the plan.
@@ -24,6 +24,12 @@ If the task does not map cleanly to these steps, use your native planning tool t
 ## Output
 
 Use a compact table with `Name`, `Kind`, `Path`, `Branch`, `Clean`, `Versus Primary`, and `Pixi`. Follow it with details for states that require attention, distinguishing local branch divergence from remote-tracking divergence.
+
+## Pixi status
+
+Run `test -L "$worktree/.pixi"` before existence or directory checks so dangling links are visible. For a legacy symlink, report its raw target with `readlink -- "$worktree/.pixi"` and flag a missing or inaccessible target. Leave the link untouched. Warn that running Pixi through it can affect another checkout.
+
+Otherwise report a local directory, an absent path or an unexpected file. A directory alone does not prove environment readiness. If setup is needed, point to [independent Pixi environments](../references/worktree-local-state-policy.md#independent-pixi-environments).
 
 ## Classification Contract
 

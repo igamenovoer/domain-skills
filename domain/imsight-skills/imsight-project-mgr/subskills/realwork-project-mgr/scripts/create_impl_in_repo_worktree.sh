@@ -17,6 +17,7 @@ standalone realwork repository, including uncommitted tracked and untracked
 changes, then create a separate worktree for that branch and link reusable
 local-state directories into it. Refuses metaproj workspaces and attached
 realwork submodules.
+For Pixi, run pixi install --frozen in the new worktree for each needed environment.
 
 Options:
   --repo PATH        Repository path. Default: current working tree.
@@ -25,7 +26,7 @@ Options:
   --branch NAME      Full branch name. Default: <kind>/<topic-slug>.
   --impl-home PATH   Impl home path. Default: <repo-root>/.imsight-arts/impl-branches/<kind>/<topic-slug>
   --path PATH        Worktree path. Default: <impl-home>/repo
-  --link-dir PATH    Extra directory to symlink if it exists and is not tracked in the new worktree.
+  --link-dir PATH    Extra untracked directory to symlink. Paths under or named .pixi are excluded.
   -h, --help         Show this help.
 EOF
 }
@@ -267,7 +268,16 @@ cleanup() {
 
 trap cleanup EXIT
 
-GIT_INDEX_FILE="$tmp_index" git -C "$repo_root" add -A
+# A .pixi/ ignore rule misses symlinks. Exclude only untracked links, preserving tracked files.
+snapshot_excludes=()
+git -C "$repo_root" ls-files --others --exclude-standard -z -- ':(glob)**/.pixi' \
+    > "$tmp_index_dir/untracked-pixi"
+while IFS= read -r -d '' path; do
+    if [[ -L "$repo_root/$path" ]]; then
+        snapshot_excludes+=(":(exclude,literal)$path")
+    fi
+done < "$tmp_index_dir/untracked-pixi"
+GIT_INDEX_FILE="$tmp_index" git -C "$repo_root" add -A -- . "${snapshot_excludes[@]}"
 tree_id="$(GIT_INDEX_FILE="$tmp_index" git -C "$repo_root" write-tree)"
 snapshot_commit="$(
     git -C "$repo_root" commit-tree \

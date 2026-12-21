@@ -14,7 +14,7 @@ When this command is invoked, execute the following steps in order.
 1. **Detect project topology and resolve the exact worktree**. Run `bash <realwork-skill-dir>/scripts/detect_project_kind.sh --repo <target>` and apply [project-topology-detection.md](../references/project-topology-detection.md). If `PROJECT_KIND` is `meta-project` or `attached-realwork`, route submodule removal to `imsight-project-mgr->meta-project-mgr->manage-realworks()` (or legacy linked-worktree migration to `meta-project-mgr`'s Git lifecycle guide). Resolve the target worktree's registered canonical path, lifecycle kind, current branch or detached commit, and explicit user authorization.
 2. **Inspect retention evidence**. Follow [inspect-worktrees.md](inspect-worktrees.md). Report tracked, untracked, ignored, and submodule state, commits not reachable from retained branches, active Git operations, locks, and worktree-specific files such as an independent `.pixi`.
 3. **Resolve what must survive**. Require the user to preserve, commit, integrate, copy out, or deliberately discard any material state whose disposition is unclear. A branch that remains reachable may be kept after the directory is removed.
-4. **Unlink owned local-state symlinks**. Identify skill-owned local-state symlinks inside the retiring worktree (such as `.claude`, `.codex`, `.gemini`, or shared `.pixi`). After authorization, unlink only those verified symlink paths inside the retiring worktree and leave their source targets untouched.
+4. **Unlink owned local-state symlinks**. After authorization, unlink only verified local links inside the retiring worktree. Apply **Lifecycle Rules** to any legacy `.pixi` link. Check agent directories such as `.claude` and `.codex` separately.
 5. **Remove through Git**. Use `git worktree remove <exact-path>` without `--force`. Stop if Git still refuses and inspect the remaining state. Never replace this step with recursive filesystem deletion.
 6. **Optionally delete the branch**. Delete a temporary worktree branch only when the user explicitly requested branch deletion and Git proves its commits remain reachable as intended. Never force-delete by default.
 7. **Verify and report**. Confirm that Git no longer registers the path, source `.pixi` and local-state targets remain untouched, and retained refs still resolve. State whether the branch and commits remain recoverable.
@@ -24,7 +24,8 @@ If the task does not map cleanly to these steps, use your native planning tool t
 ## Lifecycle Rules
 
 - Temporary in-repo worktrees become retirement candidates after their bounded task is integrated or deliberately abandoned.
-- A shared `.pixi` symlink inside a retiring worktree must be unlinked only inside the worktree; its source `.pixi` in the primary checkout must remain untouched.
+- For a legacy `.pixi` symlink, including a dangling link, verify ownership and that Git does not track it. Recheck `test -L "$worktree/.pixi"` and compare `readlink -- "$worktree/.pixi"` with the inspected target immediately before unlinking. Stop on any mismatch or unclear ownership.
+- With retirement authorized, run `unlink -- "$worktree/.pixi"` on the link itself, without a trailing slash. Never pass a resolved target to `unlink`. Verify the link is gone and the target's prior state is unchanged.
 - Removing an independent `.pixi` or ignored temporary files inside the worktree can be hard to recover; report them before removal.
 
 ## Guardrails

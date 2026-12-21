@@ -108,6 +108,10 @@ def _inspect(source: Path, target: Path, roots: set[Path], name: str) -> tuple[s
     rel = Path(name)
     if rel.is_absolute() or not rel.parts or ".." in rel.parts or str(rel) != name:
         return "blocked", "expected a literal repository-relative directory without trailing slash"
+    if ".pixi" in rel.parts:
+        if name == ".pixi" and (target / rel).is_symlink():
+            return "skip", "legacy .pixi symlink, inspect before running Pixi"
+        return "skip", "keep .pixi independent, use pixi install --frozen in the worktree if needed"
     if _PRIVATE.intersection(part.lower() for part in rel.parts):
         return "skip", "private or administrative state"
     if _DISPOSABLE.intersection(rel.parts) or rel.is_relative_to("extern/trees"):
@@ -139,10 +143,6 @@ def _inspect(source: Path, target: Path, roots: set[Path], name: str) -> tuple[s
     ignored = _ignored(target, name + "/", name)
     if name + "/" not in ignored:
         return "blocked", "worktree has no matching ignore rule"
-    if rel.name == ".pixi":
-        envs = src / "envs"
-        if envs.is_symlink() or not envs.is_dir() or not any(p.is_dir() for p in envs.iterdir()):
-            return "skip", "no local Pixi environments"
     with os.scandir(src) as entries:
         if next(entries, None) is None:
             return "skip", "empty directory"
@@ -156,7 +156,9 @@ def _main() -> int:
     parser.add_argument("--repo", type=Path, default=Path.cwd(), help="existing linked worktree")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--candidate", action="append", help="inspect only this path (repeatable)")
-    mode.add_argument("--link", action="append", help="link only this confirmed path (repeatable)")
+    mode.add_argument(
+        "--link", action="append", help="link a confirmed path except .pixi (repeatable)"
+    )
     args = parser.parse_args()
     source, target, roots = _checkouts(args.repo)
     print(json.dumps({"primary": str(source), "worktree": str(target)}))
