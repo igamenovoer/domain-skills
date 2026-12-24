@@ -49,7 +49,7 @@ If the task does not map cleanly to these steps, use your native planning tool w
 
 ## Output Contract
 
-This skill operates on a user-provided wiki root. It does not write skill-owned auxiliary artifacts under `.imsight-arts/` for normal wiki operations. Migration provenance under `org/` and `migrate/` is not part of the runtime interface.
+This skill operates on a user-provided wiki root. It does not write skill-owned auxiliary artifacts under `.imsight-arts/` for normal wiki operations.
 
 ## Subcommands
 
@@ -91,7 +91,3 @@ This skill operates on a user-provided wiki root. It does not write skill-owned 
 - `references/log-guide.md` — the `log/` folder convention.
 - `references/tooling-tips.md` — Obsidian, web viewer, qmd, and Marp setup.
 - `references/vault-root-link-resolver.md` — canonical wikilink resolver contract.
-
-## Maintenance
-
-This skill was migrated from `llm-wiki-all-in-one` and rewritten in Imsight style. The original source is preserved under `org/src/` for audit.

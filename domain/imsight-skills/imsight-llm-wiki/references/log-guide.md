@@ -66,17 +66,6 @@ grep -rh "^## \[.*\] audit" log/
 grep -rl "Claude_Code" log/
 ```
 
-## Migration from single-file `log.md`
-
-If you have an existing `log.md` (from the v1 skill), convert it:
-
-1. Parse each `## [YYYY-MM-DD] op | description` header.
-2. Group entries by date.
-3. For each date `D`, create `log/D.md` with an H1 of the date and H2s for each op — convert `[YYYY-MM-DD]` to `[HH:MM]` (use `00:00` if no time recorded).
-4. Delete the old `log.md`.
-
-This is a one-time manual operation; the skill doesn't automate it.
-
 ## What not to put in the log
 
 - **Content**: don't copy-paste chunks of the article you wrote into the log. The log is a pointer, not a diary.

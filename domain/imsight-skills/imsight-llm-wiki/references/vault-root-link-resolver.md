@@ -8,7 +8,7 @@ Canonical wikilink targets are paths relative to the vault root, without a
 [[wiki/entities/sm100|SM100]]
 [[wiki/summaries/deepgemm-source-code|DeepGEMM Source Code]]
 [[raw/refs/model-weights|model weights]]
-[[log/20260415#0012-migrate|migration log]]
+[[log/20260415#0012-ingest|ingest log]]
 [[outputs/queries/2026-04-15-kernel-summary|query output]]
 ```
 
@@ -28,10 +28,7 @@ Obsidian, and generated content share one coordinate system.
 
 ## Compatibility
 
-During migration, tools still resolve legacy article links such as
-`[[concepts/foo|Foo]]`, `[[entities/bar|Bar]]`, and
-`[[summaries/source|Source]]` to their `wiki/...` article targets. Lint reports
-these links as non-canonical; new/generated content should not emit them.
+The viewer and linter resolve older article links such as `[[concepts/foo|Foo]]`, `[[entities/bar|Bar]]` and `[[summaries/source|Source]]` under `wiki/`. Lint reports these links as non-canonical. Use explicit `wiki/...` paths in new content.
 
 Title-only or stem-only article links may resolve as compatibility links when a
 unique article exists, but they are not canonical for generated KBs.

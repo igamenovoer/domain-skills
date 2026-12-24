@@ -80,8 +80,7 @@ What this wiki deliberately excludes:
 
 ## Operations
 
-This wiki follows the llm-wiki skill's five operations: `compile`, `ingest`, `query`, `lint`, `audit`.
-Every operation appends an entry to `log/YYYYMMDD.md`.
+Use `imsight-llm-wiki` to compile, ingest, query, lint and audit this wiki. Log each operation that changes the wiki in `log/YYYYMMDD.md`.
 
 ## Naming conventions
 

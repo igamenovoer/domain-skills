@@ -418,7 +418,7 @@ def write_metadata(
     skill_root: Path,
 ) -> None:
     metadata = {
-        "managed_by": "llm-wiki-all-in-one",
+        "managed_by": "imsight-llm-wiki",
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "skill_root": str(skill_root),
         "wiki_root": str(wiki_root),

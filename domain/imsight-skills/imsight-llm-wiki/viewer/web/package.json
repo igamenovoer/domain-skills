@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Local wiki preview + audit feedback server for the llm-wiki skill.",
+  "description": "Local preview and audit feedback server for imsight-llm-wiki.",
   "scripts": {
     "build": "node build-client.mjs",
     "test": "tsx --test server/routes/search.test.ts",

@@ -1,10 +1,10 @@
 # Audit Guide — human feedback on wiki content
 
-The `audit/` directory is the human feedback surface. One file per feedback, YAML frontmatter + markdown body. Feedback is produced by the Obsidian plugin or the web viewer and **consumed by the AI during the `audit` operation**.
+The `audit/` directory holds one Markdown file per feedback item, with YAML frontmatter and a comment. Use the bundled web viewer to submit feedback or write a file manually. The [audit command](../commands/audit.md) processes open items.
 
 ## Why it exists
 
-AI-written content is wrong sometimes. Raw sources contradict each other. Feedback in chat is lost the moment the conversation ends. The audit directory gives corrections a permanent, location-anchored home that every tool (Obsidian plugin, web viewer, AI, lint script) understands.
+Each correction stays attached to the passage it concerns, even if later edits move the passage to a different line.
 
 ## Directory layout
 
@@ -34,7 +34,7 @@ anchor_text: "| **规模** | ~1,900 个文件，512,000+ 行代码 |"
 anchor_after: "\n| **语言** | TypeScript（strict 模式） |"
 severity: warn
 author: lewis
-source: obsidian-plugin
+source: web-viewer
 created: 2026-04-09T14:30:22+08:00
 status: open
 ---
@@ -60,7 +60,7 @@ status: open
 | `anchor_text` | string | yes | The exact selected text. Verbatim. |
 | `anchor_after` | string | yes | Up to ~80 chars of text immediately after the selection. Verbatim. |
 | `severity` | enum | yes | One of `info`, `suggest`, `warn`, `error`. |
-| `author` | string | yes | Free text. The Obsidian plugin defaults to the OS username; the web viewer has a config. |
+| `author` | string | yes | The viewer uses the OS username unless `--author` is set. |
 | `source` | enum | yes | One of `obsidian-plugin`, `web-viewer`, `manual`. |
 | `created` | ISO 8601 | yes | Timestamp with timezone. |
 | `status` | enum | yes | `open` for files in `audit/`, `resolved` for files in `audit/resolved/`. |
@@ -78,23 +78,23 @@ The AI should process `error` and `warn` first, then `suggest`, then `info`.
 
 Line numbers alone are fragile — any edit earlier in the file invalidates them. So every audit file carries a **text-based anchor window** alongside the line numbers.
 
-On write (Obsidian plugin / web viewer):
+When the viewer records a selection, it follows these steps.
 1. Capture `target_lines` from the selection range.
 2. Extract `anchor_text` = the exact selected characters.
 3. Extract `anchor_before` = up to 80 characters immediately before the selection start (clamped to start of file).
 4. Extract `anchor_after` = up to 80 characters immediately after the selection end (clamped to end of file).
 
-On read (AI during `audit`, audit_review.py, both tools):
+When reviewing an audit, locate the selected text in the target file.
 1. Try `target_lines` — check whether the text in that line range contains `anchor_text`.
 2. If not, search the whole file for `anchor_text`. If exactly one match, use it.
 3. If multiple matches, use `anchor_before + anchor_text + anchor_after` as a combined search key.
 4. If still no match, the anchor is **stale** — flag to the user during the `audit` op. Do not silently drop; ask whether to re-anchor, reject, or archive.
 
-This algorithm lives in the packaged `audit-shared/src/anchor.ts` library copies and is the single source of truth for all tools.
+The viewer's [anchor library](../viewer/audit-shared/src/anchor.ts) implements selection capture and resolution.
 
 ## Processing workflow (the `audit` op)
 
-See `SKILL.md` → "The five operations" → `audit` for the canonical version. In short:
+Follow the [audit workflow](../commands/audit.md) for the full decision and resolution rules.
 
 1. `python3 scripts/audit_review.py <wiki-root> --open` → get a grouped list.
 2. For each open audit:
@@ -130,6 +130,5 @@ For `rejected` audits: explain **why** — most often "out of scope per README.m
 
 - **`scripts/lint_wiki.py`** validates audit file shape and that every `target` file exists.
 - **`scripts/audit_review.py`** lists and groups audits.
-- **`plugins/obsidian-audit/`** writes audit files from inside Obsidian on selection.
 - **`viewer/web/`** writes audit files from the local web viewer on selection after deployment.
-- **`viewer/audit-shared/`** and **`plugins/obsidian-audit/audit-shared/`** — duplicated TypeScript library copies implementing the schema, anchor algorithm, id generator, and YAML (de)serialization used by the plugin and the web server.
+- **`viewer/audit-shared/`** provides the audit schema, anchor algorithm, ID generator and YAML serialization.

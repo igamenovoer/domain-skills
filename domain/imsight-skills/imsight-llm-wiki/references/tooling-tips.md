@@ -8,12 +8,11 @@ Practical setup and usage notes for the LLM Wiki stack.
 
 1. **Attachment folder**: Settings → Files and links → "Attachment folder path" → `raw/assets/`.
 2. **New file location**: Settings → Files and links → "Default location for new notes" → `wiki/concepts/`.
-3. **New link format**: Settings → Files and links → "New link format" → absolute path in vault. `llm-wiki` canonical links use vault-root targets such as `[[wiki/concepts/foo|Foo]]`.
+3. **New link format**: Settings → Files and links → "New link format" → absolute path in vault. Use [vault-root targets](vault-root-link-resolver.md) such as `[[wiki/concepts/foo|Foo]]`.
 4. **Download attachments hotkey**: Settings → Hotkeys → search "Download attachments" → bind to `Ctrl+Shift+D`. After clipping an article, hit the hotkey to download all images locally.
 
 ### Plugins to install
 
-- **`plugins/obsidian-audit/`** (this repo) — select text → add feedback → writes to `audit/`. See "Audit plugin" section below.
 - **Obsidian Web Clipper** (browser extension) — converts any webpage to Markdown and saves to your vault. Configure to save to `raw/articles/`.
 - **Dataview** (optional) — query frontmatter fields; build dynamic tables of articles by tag, date, source count.
 - **Marp** (optional) — render wiki content as slide decks directly from Obsidian.
@@ -25,36 +24,9 @@ Graph view (`Ctrl+G`) is the best way to see your wiki's shape:
 - Isolated node = orphan page (needs inbound links or removal). `lint_wiki.py` flags these.
 - Cluster = a sub-topic worth a dedicated folder-split under `wiki/concepts/`.
 
-## Audit plugin — `plugins/obsidian-audit/`
-
-Installs into a local Obsidian vault. Workflow:
-
-1. Build the plugin once:
-   ```bash
-   cd plugins/obsidian-audit
-   npm install
-   npm run build
-   ```
-2. Symlink (or copy) the plugin folder into your vault:
-   ```bash
-   npm run link -- "/path/to/your/vault"
-   ```
-3. In Obsidian, enable Community Plugins, then enable "LLM Wiki Audit".
-4. In the plugin settings, set:
-   - **Wiki root** — path relative to the vault root (usually `.`).
-   - **Audit directory** — path relative to the wiki root (default `audit`).
-   - **Author** — your name.
-
-Commands (bind to hotkeys if you like):
-- **`Audit: Add feedback on selection`** — opens a modal with severity + comment → writes an audit file.
-- **`Audit: List open feedback for current file`** — shows a notice summarising open audits targeting the current file.
-- **`Audit: Open audit folder`** — reveals `audit/` in the file explorer.
-
-The plugin uses the shared `audit-shared` library, so files it writes are byte-identical in shape to files the web viewer writes.
-
 ## Web viewer — bundled deploy helper
 
-Local Node.js server that renders the wiki with mermaid, KaTeX, and wikilinks, and lets you file feedback from your browser. Deploy it from the all-in-one skill root:
+The [bundled viewer](../commands/deploy-viewer.md) renders Mermaid diagrams, KaTeX formulas and wikilinks. You can submit [audit feedback](audit-guide.md) from the browser. Run the deployment helper from the `imsight-llm-wiki` skill root.
 
 ```bash
 python3 scripts/deploy_viewer.py \

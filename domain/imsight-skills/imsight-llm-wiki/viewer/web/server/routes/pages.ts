@@ -67,8 +67,7 @@ function safeRel(input: string): string | null {
 }
 
 function resolveMarkdownFile(wikiRoot: string, rel: string): string {
-  // Vault-root paths are canonical. The wiki/<rel> fallback preserves older
-  // article links such as ?path=concepts/foo during migration.
+  // Prefer vault-root paths and fall back to wiki/<rel> for older links such as ?path=concepts/foo.
   for (const candidate of [rel, path.posix.join("wiki", rel)]) {
     let full = path.join(wikiRoot, candidate);
     if (fs.existsSync(full) && fs.statSync(full).isDirectory()) {

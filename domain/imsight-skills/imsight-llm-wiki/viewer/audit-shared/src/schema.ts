@@ -23,7 +23,6 @@ export type Anchor = z.infer<typeof AnchorSchema>;
 
 /**
  * One feedback entry. Lives as a markdown file with YAML frontmatter.
- * Shared byte-for-byte between the Obsidian plugin and the web viewer.
  */
 export const AuditEntrySchema = z.object({
   id: z.string().regex(/^\d{8}-\d{6}-[0-9a-f]{4}$/),
