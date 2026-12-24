@@ -1,0 +1,10 @@
+Imsight Obsidian Wiki bundles the portable workflows and runtime from
+AgriciDaniel/claude-obsidian v3.1.1, commit fa71569952a20445cf2b46a35812e593fe7da8f8
+https://github.com/AgriciDaniel/claude-obsidian/tree/fa71569952a20445cf2b46a35812e593fe7da8f8
+
+Copyright (c) 2026 AgriciDaniel (AI Marketing Hub)
+Distributed under the MIT license in LICENSE. See ATTRIBUTION.md for upstream credits.
+
+The Imsight adaptation adds a parent router and scoped entrypoints, adjusts
+local paths and capability discovery, and bundles the vault tools, templates
+and their offline checks. Upstream marketplace and release tooling are excluded.

@@ -1,0 +1,130 @@
+---
+name: wiki-mode
+description: "Use when the user asks about the current wiki methodology, routing a note to a folder, or switching between Generic, LYT, PARA, and Zettelkasten."
+metadata:
+  skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
+---
+
+# Route by vault methodology
+
+## Overview
+
+This skill returns filing suggestions. It does not write knowledge pages or move existing notes.
+
+## When to Use
+
+Use for filing decisions and configuration. Existing notes stay in place when changing mode.
+
+## Workflow
+
+1. Follow **Read and route safely** for the current configuration or a suggested path.
+2. Use **Change mode** only for an explicit configuration change.
+
+For a freeform task, use the native planning tool to plan and execute steps within this workflow's scope and constraints.
+
+## Runtime and scope
+
+Use `PRODUCT_ROOT` from the [parent skill](../../SKILL.md#bundled-runtime).
+
+```bash
+CORE="$PRODUCT_ROOT/scripts/claude-obsidian.py"
+MODE_HELPER="$PRODUCT_ROOT/scripts/wiki-mode.py"
+test -f "$CORE" && test -f "$MODE_HELPER"
+```
+
+## Read and route safely
+
+If `.vault-meta/mode.json` is absent, use `generic`. If the file exists but is invalid, stop and repair it through a reviewed configuration operation before suggesting routes. Never silently substitute Generic for corrupt user configuration.
+
+Always select the vault explicitly:
+
+```bash
+python3 "$MODE_HELPER" --vault "$VAULT" get
+python3 "$MODE_HELPER" --vault "$VAULT" config
+python3 "$MODE_HELPER" --vault "$VAULT" templates
+python3 "$MODE_HELPER" --vault "$VAULT" route concept "Concept name"
+python3 "$MODE_HELPER" --vault "$VAULT" route source "Source title"
+```
+
+The helper validates the selected vault, confines paths, sanitizes names, and
+prints a suggestion only. A calling skill may override the suggestion when the
+user supplies a more specific project, area, MOC, or parent note, but it must
+still apply its eventual writes through one operation transaction.
+
+| Mode | Routing intent |
+|---|---|
+| `generic` | Type-based folders such as sources, entities, concepts, and sessions. |
+| `lyt` | Atomic notes under `wiki/notes/`, connected through MOCs. |
+| `para` | Projects, Areas, Resources, or Archives chosen by actionability. |
+| `zettelkasten` | Flat atomic notes with time-sortable, collision-resistant identifiers and explicit links. |
+
+Use the templates as structural guidance: [LYT atomic](templates/lyt/atomic-template.md),
+[LYT MOC](templates/lyt/moc-template.md), [PARA area](templates/para/area-template.md),
+[PARA project](templates/para/project-template.md),
+[PARA resource](templates/para/resource-template.md), or
+[Zettelkasten atomic](templates/zettel/atomic-template.md). They use canonical
+`type` values from `claude_obsidian/page_schema.py` and a separate flat
+`methodology_role` property:
+
+| Template | Type | Methodology role |
+|---|---|---|
+| LYT atomic | `concept` | `atomic` |
+| LYT MOC | `meta` | `moc` |
+| PARA area | `concept` | `area` |
+| PARA project | `entity` | `project` |
+| PARA resource collection | `concept` | `resource` |
+| Zettelkasten atomic | `concept` | `zettel` |
+
+A resource template describes a topic collection. Use `source` instead when the
+new page represents a particular captured source. The methodology role does not
+add a router type: pass the canonical type and respect the chosen project, area,
+or MOC destination. Structural MOCs use an explicit destination; `meta` is not a
+routable new-note type. Existing user pages, custom type vocabularies, and saved
+Dataview queries remain unchanged. Any requested migration needs its own reviewed
+plan; switching mode never rewrites existing notes.
+
+## Change mode
+
+A mode change is one configuration operation, dry-run first:
+
+1. Read the current `.vault-meta/mode.json`, or start from the helper's default
+   config when it is absent.
+2. Validate the requested mode as exactly `generic`, `lyt`, `para`, or
+   `zettelkasten`. Preserve the other mode-specific settings.
+3. Choose and retain a pinned UTC timestamp and operation ID for both commands.
+4. Preview the canonical configuration transaction; the command records the
+   current target hash and limits the write to `.vault-meta/mode.json`:
+
+   ```bash
+   python3 "$CORE" mode set "$MODE" --vault "$VAULT" \
+     --generated-at "$GENERATED_AT" --operation-id "$OPERATION_ID"
+   ```
+
+5. Show the old mode, new mode, exact changed path, and complete preview. Copy
+   its `approved_plan_sha256` only after review.
+6. Apply by regenerating that exact vault-bound plan:
+
+   ```bash
+   python3 "$CORE" mode set "$MODE" --vault "$VAULT" \
+     --generated-at "$GENERATED_AT" --operation-id "$OPERATION_ID" \
+     --approved-plan-sha256 "$APPROVAL_SHA256" --apply
+   ```
+
+Follow the [operation transaction contract](../wiki/references/operation-transactions.md).
+`scripts/wiki-mode.py` is read-only; do not bypass this workflow with a setup
+script or direct edits to `.vault-meta/mode.json`.
+
+Changing mode affects routing for future operations only. Never bulk-create
+folders, move notes, rewrite wikilinks, or migrate existing pages as a side
+effect. If migration is later requested, plan and review it as a distinct
+operation with its own hashes and transaction.
+
+## Checkpoint
+
+Observe the user's current structure, think about how they retrieve and act on
+notes, verify a few proposed routes before changing configuration, and grow by
+revisiting the mode only when real filing friction appears.
+
+## Guardrails
+
+- DO NOT move notes when switching methodology.

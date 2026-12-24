@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "product": {
+    "id": "claude-obsidian",
+    "name": "claude-obsidian",
+    "promise": "Build and maintain a local-first, source-cited, compounding Obsidian knowledge base through portable Agent Skills.",
+    "non_promises": [
+      "Automatic transcript capture",
+      "Automatic remote-model or cloud enrichment",
+      "Destructive repair without explicit approval",
+      "Guaranteed factual correctness without supporting evidence",
+      "Public publishing, pushing, tagging, or releasing without owner approval",
+      "Replacement for backups, source control, or professional advice"
+    ]
+  },
+  "supported_hosts": [
+    {
+      "id": "agent-skills-compatible",
+      "support_level": "compatible",
+      "implementation_paths": [
+        "SKILL.md",
+        "subskills"
+      ]
+    }
+  ],
+  "installation_modes": [
+    {
+      "id": "imsight-obsidian-wiki",
+      "host": "agent-skills-compatible",
+      "implementation_paths": [
+        "SKILL.md",
+        "scripts/claude-obsidian.py",
+        "templates/vault"
+      ]
+    }
+  ],
+  "privacy_defaults": {
+    "local_first": true,
+    "telemetry": "disabled",
+    "remote_egress": "explicit_consent",
+    "session_context_injection": "explicit_environment_opt_in",
+    "automatic_recovery_warning": "aggregate_status_only",
+    "transcript_capture": "disabled",
+    "source_payloads": "create_only_immutable",
+    "destructive_repairs": "explicit_consent"
+  },
+  "compatibility": {
+    "minimum_python": "3.11",
+    "vault_layout": "v1",
+    "legacy_scripts": "supported_through_v1",
+    "migration": "explicit_dry_run_first",
+    "filesystem_fallback": true,
+    "new_configuration_optional": true
+  },
+  "release_gates": [
+    {
+      "id": "capability-verification",
+      "required": true,
+      "verification": {
+        "type": "command",
+        "command": [
+          "{python}",
+          "claude_obsidian/contracts.py",
+          "--repo-root",
+          ".",
+          "--verify"
+        ]
+      }
+    }
+  ]
+}
