@@ -1,6 +1,6 @@
 ---
 name: imsight-obsidian-wiki
-description: "Use when the user names imsight-obsidian-wiki or an Imsight request concerns an Obsidian vault, including claude-obsidian setup, source ingestion, chat saves, cited queries, lint, research, search, Canvas, Bases, or Obsidian Markdown."
+description: "Use when the user names imsight-obsidian-wiki or an Imsight request concerns an Obsidian vault, including claude-obsidian setup, local Quartz viewer deployment, source ingestion, chat saves, cited queries, lint, research, search, Canvas, Bases, or Obsidian Markdown."
 metadata:
   skill_invocation_notation: "Top-level skill entrypoints use SKILL.md. Parent-scoped subskill entrypoints use SKILL-MAIN.md and are loaded explicitly through their parent; nested SKILL.md is accepted only as legacy input when SKILL-MAIN.md is absent. Skill and subskill entrypoints use bare object paths: `X` invokes skill X and `X->Y->Z` invokes subskill Z. Subcommands use parenthesized components: `X->cmd()` invokes a direct subcommand, `X->Y->cmd()` invokes a subcommand of subskill Y, and `X->parent()->child()` invokes child subcommand child exposed by parent subcommand parent. Intermediate subcommands act as object generators. Forms such as `X()` and `X->Y()` are invalid for skill or subskill entrypoints."
 ---
@@ -18,9 +18,11 @@ Use when the user names this skill, another Imsight skill routes here, or an Ims
 ## Workflow
 
 1. Honor an explicit `imsight-obsidian-wiki-><name>` or `$imsight-obsidian-wiki use <name>` selection. For a task alone, choose the most specific row in **Subskills**. For `imsight-obsidian-wiki->help()`, `use help`, or no task, handle `help()` here.
-2. Read only the selected `subskills/<name>/SKILL-MAIN.md` and the local resources its procedure requires. Use **Bundled runtime** for paths. For setup or unclear vault selection, start with `imsight-obsidian-wiki->wiki`.
+2. Read only the selected `subskills/<name>/SKILL-MAIN.md` and the local resources its procedure requires. Use **Bundled runtime** for paths.
+   - For vault setup or unclear vault selection, start with `imsight-obsidian-wiki->wiki`.
+   - For a requested browser preview, pass the selected or just-created vault to `imsight-obsidian-wiki->deploy-viewer`.
 3. Follow the selected workflow. Resolve sibling calls through the same table and load each sibling only when needed. Carry the request, vault path, evidence and approved scope in chat across handoffs.
-4. Return the subskill's answer, draft, findings or preview. After applying an approved operation, report its operation ID and exact changed paths.
+4. Return the subskill's answer, draft, findings or preview. For a running viewer, return its verified URL and controls. After applying an approved vault operation, report its operation ID and exact changed paths.
 
 For a freeform request, use the native planning tool to plan the needed steps from these subskills and their constraints, then execute the plan.
 
@@ -35,6 +37,7 @@ For a freeform request, use the native planning tool to plan the needed steps fr
 | Subskill | Question it answers | When to Route Here | Load |
 | --- | --- | --- | --- |
 | `imsight-obsidian-wiki->wiki` | How do I set up or select a vault? | Choose this for initialization, adoption, workspace selection, or help choosing an operation. | [subskills/wiki/SKILL-MAIN.md](subskills/wiki/SKILL-MAIN.md) |
+| `imsight-obsidian-wiki->deploy-viewer` | How do I open this wiki in a local browser? | The user wants to install, build or launch Quartz for an existing or newly created vault. | [subskills/deploy-viewer/SKILL-MAIN.md](subskills/deploy-viewer/SKILL-MAIN.md) |
 | `imsight-obsidian-wiki->save` | Which part of this conversation should become a note? | The user explicitly selected an answer, decision, insight, or summary to keep. | [subskills/save/SKILL-MAIN.md](subskills/save/SKILL-MAIN.md) |
 | `imsight-obsidian-wiki->wiki-ingest` | How should the vault incorporate these sources? | The input is source material or a bounded set of notes for a cited glossary or consolidation. | [subskills/wiki-ingest/SKILL-MAIN.md](subskills/wiki-ingest/SKILL-MAIN.md) |
 | `imsight-obsidian-wiki->wiki-query` | What does the vault say about this question? | The answer must come from existing notes with citations and no changes. | [subskills/wiki-query/SKILL-MAIN.md](subskills/wiki-query/SKILL-MAIN.md) |
@@ -61,11 +64,13 @@ export PYTHONDONTWRITEBYTECODE=1
 python3 "$CORE" --help
 ```
 
-The local workflows use Python 3.11+ and its standard library. Use the bundled scripts directly. No plugin, upstream checkout, Obsidian app, package install or model download is required. Use filesystem reads, local syntax references and offline search by default. The optional CLI probe uses Bash. If Bash or Obsidian is unavailable, use the filesystem directly. Where an optional integration is unavailable, report its limits and follow the local fallback. Run the workflow in the current agent unless authorized delegation is available. The worker instructions under `agents/` are optional read-only roles.
+The core vault workflows use Python 3.11+ and its standard library. Use the bundled scripts directly. The core requires no upstream checkout, Obsidian app, package install or model download. Only the optional viewer deployment uses Git, Node.js and npm to install Quartz in a separate directory chosen by the user. Ask for that directory if omitted.
+
+Use filesystem reads, local syntax references and offline search by default. The optional CLI probe uses Bash. If Bash or Obsidian is unavailable, use the filesystem directly. Where an optional integration is unavailable, report its limits and follow the local fallback. Run the workflow in the current agent unless authorized delegation is available. The worker instructions under `agents/` are optional read-only roles.
 
 For vault work, set `VAULT` to the resolved user vault. Prefer the explicit path, then `CLAUDE_OBSIDIAN_VAULT`, the nearest `.claude-obsidian.json`, then an unambiguous initialized vault at or above the working directory. Stop on ambiguous selection. For a new vault, use the requested destination. Read `wiki/hot.md` for context only after a vault workflow is requested and within that workflow's read scope.
 
-Keep read-only work in chat. Use the [transaction contract](subskills/wiki/references/operation-transactions.md) for requested writes, including the specific workflow checks for Save and Ingest. Keep setup previews and their approval hashes bound to the selected vault. Vault writes require POSIX support, including WSL on Windows.
+Keep read-only findings in chat. Use the [transaction contract](subskills/wiki/references/operation-transactions.md) for requested vault writes, including the specific workflow checks for Save and Ingest. Keep setup previews and their approval hashes bound to the selected vault. Vault writes require POSIX support, including WSL on Windows.
 
 ## Guardrails
 

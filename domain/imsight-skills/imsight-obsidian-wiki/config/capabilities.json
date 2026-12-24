@@ -116,6 +116,42 @@
       "verification_reason": "the external defuddle adapter has no bundled behavioral verifier"
     },
     {
+      "id": "deploy-viewer",
+      "tier": "extension",
+      "implementation_paths": [
+        "subskills/deploy-viewer/SKILL-MAIN.md",
+        "subskills/deploy-viewer/scripts/deploy-viewer.mjs",
+        "subskills/deploy-viewer/assets/quartz.config.yaml"
+      ],
+      "read_scope": [
+        "plugin:subskills/deploy-viewer/**",
+        "vault:wiki/**",
+        "vault:inbox/**"
+      ],
+      "write_scope": [],
+      "needs": {
+        "shell": true,
+        "network": true
+      },
+      "transaction_type": "none",
+      "confirmation": {
+        "mutation": "not_applicable",
+        "network_egress": "explicit",
+        "destructive": "forbidden"
+      },
+      "configuration": {
+        "path_requirements": [
+          {
+            "pattern": "vault:wiki/index.md",
+            "kind": "file"
+          }
+        ],
+        "external_commands": ["git", "node", "npm"]
+      },
+      "verification_command": [],
+      "verification_reason": "A live Quartz build needs a user-selected viewer directory and an authorized dependency installation outside the vault."
+    },
+    {
       "id": "obsidian-bases",
       "tier": "reference",
       "implementation_paths": [

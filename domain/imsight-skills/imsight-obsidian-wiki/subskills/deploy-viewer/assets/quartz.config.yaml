@@ -1,0 +1,39 @@
+extends: default
+configuration:
+  pageTitle: Obsidian Wiki
+  baseUrl: null
+  analytics: null
+  publishAssets: referenced
+  contentIndex:
+    enableRSS: false
+    enableSiteMap: false
+  theme:
+    fontOrigin: local
+  links:
+    markdownLinkResolution: shortest
+plugins:
+  - source: "@quartz-community/created-modified-date"
+    options:
+      priority:
+        - frontmatter
+        - filesystem
+  - source: "@quartz-community/explorer"
+    options:
+      rootFolder: wiki
+      folderDefaultState: open
+  - source: "@quartz-community/og-image"
+    enabled: false
+  - source: "@quartz-community/cname"
+    enabled: false
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/content-meta"
+    enabled: false
+  - source: "@quartz-community/footer"
+    options:
+      links: null
+layout:
+  byPageType:
+    content:
+      exclude:
+        - article-title

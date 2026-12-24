@@ -24,7 +24,8 @@ class SkillBundleTests(unittest.TestCase):
         contract = json.loads((ROOT / "config/capabilities.json").read_text(encoding="utf-8"))
         children = {p.parent.name for p in ROOT.glob("subskills/*/SKILL-MAIN.md")}
         self.assertEqual(children, {item["id"] for item in contract["capabilities"]})
-        self.assertEqual(len(children), 15)
+        self.assertEqual(len(children), 16)
+        self.assertIn("deploy-viewer", children)
         for name in children:
             path = f"subskills/{name}/SKILL-MAIN.md"
             self.assertIn(f"| `imsight-obsidian-wiki->{name}` |", parent)

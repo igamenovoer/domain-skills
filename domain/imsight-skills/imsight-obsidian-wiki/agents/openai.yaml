@@ -1,6 +1,6 @@
 interface:
   display_name: "imsight-obsidian-wiki"
-  short_description: "Work with a local Obsidian wiki using 15 bundled workflows"
+  short_description: "Manage an Obsidian wiki and preview it with Quartz"
   default_prompt: "Use $imsight-obsidian-wiki to list the available Obsidian vault workflows and help me choose one."
 policy:
   allow_implicit_invocation: false
