@@ -8,20 +8,6 @@ mode="copy"
 scope="project"
 yes=0
 
-# Houmao role entrypoints are provisioned by the Houmao agent setup flow,
-# not by this general-purpose installer.
-excluded_skills=(imsight-autodev-master imsight-autodev-slave)
-
-is_excluded() {
-  local name="$1" excluded
-  for excluded in "${excluded_skills[@]}"; do
-    if [ "$name" = "$excluded" ]; then
-      return 0
-    fi
-  done
-  return 1
-}
-
 usage() {
   cat <<'EOF'
 Usage: install-to-agents.sh [options]
@@ -48,12 +34,8 @@ Target paths:
                    (Gemini CLI also reads ~/.agents/skills as an alias)
   generic          global: ~/.agents/skills          project: .agents/skills
 
-Installs every imsight-* skill except the Houmao role entrypoints
-imsight-autodev-master and imsight-autodev-slave.
-
 In either mode, any pre-existing imsight-* entries in the destination are
-removed first, including the excluded role entrypoints. Symlinks are unlinked
-without following them, so the source tree is never deleted.
+removed first. Symlinks are unlinked without following them.
 EOF
 }
 
@@ -152,11 +134,7 @@ dest_root="$(cd "$dest_root" && pwd)"
 skills=()
 for skill_dir in "$SCRIPT_DIR"/imsight-*/; do
   [ -d "$skill_dir" ] || continue
-  name="$(basename "$skill_dir")"
-  if is_excluded "$name"; then
-    continue
-  fi
-  skills+=("$name")
+  skills+=("$(basename "$skill_dir")")
 done
 
 if [ "${#skills[@]}" -eq 0 ]; then
@@ -186,8 +164,7 @@ fi
 
 echo "Installing imsight skills for target=$target mode=$mode scope=$scope into $dest_root"
 
-# Remove all pre-existing imsight-* entries, including excluded role
-# entrypoints. rm does not follow symlinks, so targets are never deleted.
+# Remove pre-existing imsight-* entries without following symlinks.
 for entry in "$dest_root"/imsight-*; do
   [ -e "$entry" ] || [ -L "$entry" ] || continue
   rm -rf "$entry"
