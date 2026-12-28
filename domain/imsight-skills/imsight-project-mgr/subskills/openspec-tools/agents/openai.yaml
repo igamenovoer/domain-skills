@@ -1,0 +1,6 @@
+interface:
+  display_name: "OpenSpec Tools"
+  short_description: "Discuss existing requirements and propose approved specification cleanup"
+  default_prompt: "Use $imsight-project-mgr->openspec-tools->explore-cleanup() for a read-only review with the operator or $imsight-project-mgr->openspec-tools->propose-cleanup() to propose the agreed cleanup."
+policy:
+  allow_implicit_invocation: false
