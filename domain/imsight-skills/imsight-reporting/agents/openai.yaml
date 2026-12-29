@@ -1,6 +1,6 @@
 interface:
   display_name: "Imsight Reporting"
-  short_description: "Interactively scope, write, and revise evidence-grounded daily and weekly stakeholder reports"
-  default_prompt: "Use $imsight-reporting use write-day-log() or write-week-report() to list goal-ranked changes for review first, then draft and update on demand (or add 'make decisions on your own' to automate)."
+  short_description: "Scope, write, and revise daily and weekly progress reports"
+  default_prompt: "Use $imsight-reporting to propose daily or weekly highlights for review before drafting. For a day log, pair each manager question about progress toward the project goal with today's results."
 policy:
   allow_implicit_invocation: false

@@ -46,7 +46,9 @@ Allocate space and prominence according to how directly each outcome advances *t
 
 **Do:** Spotlight the four-agent CUDA evaluation harness and long-turn group-chat queues as the week's main deliverables, and either omit incidental upstream housekeeping or fold it into one brief milestone sentence.
 
-**Judgment:** In interactive reporting, presenting a concise goal-ranked candidate list—and letting the user pick which themes to spotlight, compress, or drop before drafting—is the default opening step. Automate focus selection only when the user explicitly asks you to decide on your own, supplies the exact scope, or invokes an unattended run.
+**Judgment:** For day logs, assume the manager knows the project goal and never reads the repository. Ask what they would want to know about progress toward that goal. [Pair each question with today's proposed work](../commands/write-day-log.md#manager-questions-and-todays-work) so the user can judge why it belongs in the report. A question like “Did we run the benchmark?” names an activity. “Can the current implementation meet the release target under peak load?” identifies the decision the evidence informs.
+
+Interactive reporting normally lets the user choose what to spotlight, compress, or drop before drafting. Automate focus selection only when the user explicitly delegates it, supplies the exact scope, or invokes an unattended run.
 
 ### r3 — lead-with-what-is-done
 

@@ -9,7 +9,7 @@ metadata:
 
 ## Overview
 
-Turn repository activity and project evidence into a clear, readable daily or weekly work report for stakeholders who did not follow the implementation and will not open the repository. By default, work interactively: inspect evidence first, present a concise goal-ranked list of important changes for the user to pick and discuss, then draft and revise on demand. Automate selection and draft directly only when the user asks you to decide on your own or runs an unattended workflow. Instead of checking off a rigid writing recipe, internalize the reporting mentality in [references/reporting-principles.md](references/reporting-principles.md) and apply those principles directly while selecting focus, weighing evidence, drafting, and revising.
+Turn project evidence into daily or weekly reports for stakeholders who will never open the repository. For a day log, assume the manager knows the project's goal. Before drafting, list the progress questions that manager would ask alongside the proposed items for today's work. Use the [reporting principles](references/reporting-principles.md) to select, substantiate, and explain the outcomes.
 
 ## When to Use
 
@@ -42,15 +42,15 @@ If the user's request does not map cleanly to these steps, use the native planni
 
 | Subcommand | Question it answers | Use For | Detail |
 | --- | --- | --- | --- |
-| `write-day-log` | What happened today, and what should the stakeholder report emphasize? | Gather one day's evidence, align on focus, and write or revise a stakeholder-ready daily report | [commands/write-day-log.md](commands/write-day-log.md) |
+| `write-day-log` | What does today's work tell a manager about progress toward the project goal? | Pair management questions with today's evidence, align on focus, and write or revise the day log | [commands/write-day-log.md](commands/write-day-log.md) |
 | `write-week-report` | Which outcomes and decisions matter in this week's report? | Synthesize a multi-day period by project-relevant outcomes, align on focus, and write or revise a weekly report | [commands/write-week-report.md](commands/write-week-report.md) |
 | `help` | Which operation fits this task? | Explain this reporting skill, its mentality principles, interactive workflow, and defaults | This entrypoint |
 
 ## Interactive Reporting Loop
 
-Reporting is **interactive by default**. Do not jump straight to a finished report on the first turn unless automated mode is requested.
+Reporting is **interactive by default**. For day logs, follow [Manager Questions and Today's Work](commands/write-day-log.md#manager-questions-and-todays-work) even when the user has already set the focus or waived the pause.
 
-1. **Inspect first and pitch goal-ranked changes (no draft yet)**. Gather all period evidence and present a concise, scannable candidate menu grouped by major workstream and ranked by relevance to this project's core goal (`r2`). Give each item a short selectable ID (for example `E1`, `H1`, `S1`), state its strongest proof tier (live-verified run or benchmark, implemented code, theoretical/survey note, draft, or stopped early), summarize the completed outcome or key measured result, and flag any period or revision boundaries (such as an external or orphan checkout lagging behind the reporting cutoff, or late work after the prior report's cutoff). Stop and invite the user to pick what to spotlight, compress, or omit, or to ask questions before drafting.
+1. **Inspect the evidence and propose a focus**. Rank candidates by relevance to the project goal (`r2`). Group daily items under the manager's questions and weekly items by major workstream. Give each item a short selectable ID (for example `E1`, `H1`, `S1`), state its strongest proof tier (live-verified run or benchmark, implemented code, theoretical/survey note, draft, or stopped early), summarize the completed outcome or key measured result, and flag any period or revision boundaries (such as an external or orphan checkout lagging behind the reporting cutoff, or late work after the prior report's cutoff). Stop and invite the user to pick what to spotlight, compress, or omit, or to ask questions before drafting.
 2. **Discuss and align, then draft**. When the user asks follow-up questions about a candidate item (for example, how an infrastructure change helps upcoming experiments), answer concisely from primary artifacts without prematurely writing the report. Once the user confirms the items, depth, and comparison framing, draft and deliver or save the report.
 3. **Update on demand**. Treat the delivered report as a living draft during the session. Apply follow-up user edits surgically—dropping or merging sections or comparison arms, changing comparison axes, simplifying or expanding points, adding requested diagrams (prefer standalone SVG assets linked via Markdown image syntax over raw inline `<svg>` so GitHub and Markdown viewers render them reliably), links, English titles, or user-supplied next steps and citations—without rewriting untouched sections unnecessarily. Whenever an edit removes an item, drops an arm, or changes a comparison axis, **propagate the change consistently** across the summary, background, tables (totals, denominators, and highlighted leaders), section numbering, and Next Steps while keeping evidence honesty (`r4`, `r5`, `r7`) intact.
 
